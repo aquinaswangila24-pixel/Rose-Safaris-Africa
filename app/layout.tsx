@@ -41,7 +41,8 @@ const organizationSchema = {
   "@context": "https://schema.org", "@type": "TravelAgency",
   name: "Rose Safaris Africa", url: siteUrl,
   description: "Private Kenya safaris and bespoke African journeys designed around each traveller.",
-  email: "info@rosesafarisafrica.com", areaServed: ["Kenya", "Africa"],
+  email: "Bookings@rosesafarisafrica.com", areaServed: ["Kenya", "Africa"],
+  address: { "@type": "PostalAddress", streetAddress: "Neema Business Plaza, Kamiti Road", addressLocality: "Nairobi", addressCountry: "KE" },
 };
 
 const websiteSchema = {
