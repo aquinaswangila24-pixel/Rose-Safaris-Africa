@@ -38,8 +38,8 @@ export async function POST(request: Request) {
 
     const submittedName = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
     const submittedEmail = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-    const submittedPhone = typeof body.phone === "string" ? body.phone.replace(/[\\s().-]/g, "").slice(0, 20) : "";
-    if (submittedPhone && !/^\\+[1-9]\\d{7,14}$/.test(submittedPhone)) {
+    const submittedPhone = typeof body.phone === "string" ? body.phone.replace(/[\s().-]/g, "").slice(0, 20) : "";
+    if (submittedPhone && !/^\+[1-9]\d{7,14}$/.test(submittedPhone)) {
       return NextResponse.json({ error: "Enter a valid international phone number, including its country calling code." }, { status: 400 });
     }
     const email = session?.user?.email?.trim().toLowerCase() || submittedEmail;
