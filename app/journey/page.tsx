@@ -1,6 +1,7 @@
 "use client";
 
 import SiteNav from "@/components/site-nav";
+import InternationalPhoneField from "@/components/international-phone-field";
 
 import { useEffect, useState } from "react";
 
@@ -79,6 +80,7 @@ export default function Journey() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
+          phone: data.get("phone"),
           startDate: data.get("startDate"),
           endDate: data.get("endDate"),
           guests: Number(data.get("guests")),
@@ -278,6 +280,7 @@ export default function Journey() {
               rows={5}
               placeholder="Tell us about the kind of journey you have in mind — the experiences, pace, occasion, people travelling, or anything else that matters to you..."
             />
+            <InternationalPhoneField />
             <div className="form-row">
               <input name="name" required placeholder="Your name" />
               <input name="email" type="email" required placeholder="Email address" />
