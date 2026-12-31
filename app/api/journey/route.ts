@@ -119,7 +119,7 @@ export async function POST(request: Request) {
       if (customer) {
         customer = await prisma.customer.update({
           where: { id: customer.id },
-          data: { name, userId: session.user.id },
+          data: { name, userId: session.user.id, ...(submittedPhone ? { phone: submittedPhone } : {}) },
         });
       }
     }
@@ -148,6 +148,7 @@ export async function POST(request: Request) {
           name,
           email,
           ...(session?.user?.id ? { userId: session.user.id } : {}),
+          ...(submittedPhone ? { phone: submittedPhone } : {}),
         },
       });
     }
@@ -200,6 +201,7 @@ export async function POST(request: Request) {
           enquiryId: enquiry.id,
           customerName: name,
           customerEmail: email,
+          customerPhone: submittedPhone || customer.phone || "Not provided",
           customerPhone: submittedPhone || "Not provided",
           destinations: stringArray(body.destinations).join(", ") || "Not specified",
           travelDates,
