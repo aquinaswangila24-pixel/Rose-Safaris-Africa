@@ -12,8 +12,8 @@ declare global {
   }
 }
 
-const interests = ["Wildlife", "Beaches", "Culture", "Food", "Adventure", "Photography", "Relaxation"];
-const destinations = ["Nairobi", "Maasai Mara", "Amboseli", "Samburu", "Diani", "Mombasa", "Naivasha", "Mount Kenya"];
+const interests = ["Wildlife", "Beaches", "Culture", "Food", "Dining & Nightlife", "Adventure", "Photography", "Relaxation"];
+const destinations = ["Nairobi", "Maasai Mara", "Amboseli", "Lake Nakuru", "Lake Naivasha", "Samburu", "Diani", "Mombasa", "Watamu", "Malindi", "Mount Kenya"];
 const destinationExtras = ["Nightlife & Party", "I’m not sure — help me choose", "Other destination"];
 
 export default function Journey() {
