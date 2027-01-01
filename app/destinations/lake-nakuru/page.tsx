@@ -6,7 +6,7 @@ import lakeNakuruGameImage from "./Lake Nakuru Game.jpg";
 import SiteNav from "@/components/site-nav";
 import DestinationGuide from "@/components/destination-guide";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Lake Nakuru Safaris | Private Rift Valley Journeys",description:"Explore Lake Nakuru through Rift Valley scenery, wildlife, birdlife and carefully considered stays within a private Kenya journey.",alternates:{canonical:"/destinations/lake-nakuru"}};
 
 export default function LakeNakuruPage(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Destinations",item:siteUrl+"/destinations"},{"@type":"ListItem",position:3,name:"Lake Nakuru",item:siteUrl+"/destinations/lake-nakuru"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
