@@ -4,7 +4,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import DestinationGuide from "@/components/destination-guide";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Samburu Safaris | Private Northern Kenya Journeys",description:"Plan a private Samburu journey around Northern Kenya landscapes, distinctive wildlife, intimate safari days and carefully considered stays.",alternates:{canonical:"/destinations/samburu"}};
 
 const accommodation=[
