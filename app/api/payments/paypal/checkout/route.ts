@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   // used outside the canonical Rose Safaris domain.
   if ((process.env.PAYPAL_ENVIRONMENT || "live").toLowerCase() === "live") {
     const rawHost = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").split(",")[0].trim();
-    const host = rawHost.replace(/:\\d+$/, "").toLowerCase();
+    const host = rawHost.replace(/:\d+$/, "").toLowerCase();
     if (!["rosesafarisafrica.com", "www.rosesafarisafrica.com"].includes(host)) {
       return NextResponse.json({ error: "Live PayPal checkout is available only on the Rose Safaris Africa production website." }, { status: 503 });
     }
