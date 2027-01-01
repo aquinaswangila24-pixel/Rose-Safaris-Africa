@@ -3,7 +3,7 @@ import PageGuide from "@/components/page-guide";
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Kenya Safari & Beach Holidays | Private Journeys",description:"Combine a private Kenya safari with time on the coast, from wildlife in the Mara to relaxed days around Diani and the Indian Ocean.",alternates:{canonical:"/experiences/safari-and-beach"}};
 const images=[
  {src:"./Diamonds Leisure Beach and Golf-Resort Diani.webp",alt:"Diamonds Leisure Beach and Golf Resort in Diani",label:"DIANI"},
