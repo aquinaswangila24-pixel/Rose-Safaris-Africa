@@ -440,7 +440,7 @@ export const pageContent: Record<string, PageContent> = {
         h2: "Personal bodyguards and additional security",
         p: [
           "Guests who need additional personal support can ask about bodyguard or security arrangements. These are not automatically included in the US$200 or US$500 starting packages. They require advance notice, a separate assessment of the locations and schedule, and confirmation of the provider, service scope, availability and price.",
-          "Where appropriate, Rose Safaris Africa can discuss coordinating vetted personal security providers. The written proposal will state what has actually been arranged. Security support does not replace venue admission rules, responsible behaviour or ordinary precautions when travelling in a large city."
+          "Where appropriate, Rose Safaris Africa can discuss coordinating specialist personal security providers. The written proposal will state what has actually been arranged. Security support does not replace venue admission rules, responsible behaviour or ordinary precautions when travelling in a large city."
         ],
       },
       {
