@@ -20,7 +20,7 @@ function parseEnum(value: unknown): TravelStyle | undefined {
 
 function stringArray(value: unknown) {
   if (!Array.isArray(value)) return [];
-  return value.filter((v): v is string => typeof v === "string").map((v) => v.trim()).filter(Boolean).slice(0, 20);
+  return value.filter((v): v is string => typeof v === "string").map((v) => v.trim().slice(0, 300)).filter(Boolean).slice(0, 20);
 }
 
 export async function POST(request: Request) {
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const email = session?.user?.email?.trim().toLowerCase() || submittedEmail;
     const name = session?.user?.name?.trim().slice(0, 120) || submittedName;
 
-    const guests = Number.isInteger(body.guests) ? Number(body.guests) : Number.parseInt(String(body.guests ?? ""), 10);
+    const guests = typeof body.guests === "number" ? body.guests : typeof body.guests === "string" && /^\\d+$/.test(body.guests) ? Number(body.guests) : Number.NaN;
     const normalizedGuests = Number.isInteger(guests) && guests > 0 && guests <= 100 ? guests : undefined;
     const startDate = parseDate(body.startDate ?? body.arrival);
     const endDate = parseDate(body.endDate ?? body.departure);
