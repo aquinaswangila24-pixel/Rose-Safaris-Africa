@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageGuide from "@/components/page-guide";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -15,5 +16,6 @@ export default function Page() {
  <h2>Safari conditions</h2><p>Wildlife sightings, road conditions, weather, conservation rules and local operating conditions are inherently variable. Guides and operators may adjust routes or activities for safety, conservation or operational reasons.</p>
  <h2>Luggage and personal belongings</h2><p>Customers should follow the luggage guidance provided for their itinerary, especially where small aircraft, safari vehicles or remote camps impose weight or size restrictions. Customers remain responsible for their personal belongings unless applicable law provides otherwise.</p>
  <h2>Customer conduct</h2><p>Guests are expected to follow reasonable instructions from guides, drivers, accommodation providers and activity operators, respect local communities and wildlife, and comply with applicable laws and conservation rules.</p>
- </section></main>;
+ </section>    <PageGuide id="travel-information" />
+  </main>;
 }
