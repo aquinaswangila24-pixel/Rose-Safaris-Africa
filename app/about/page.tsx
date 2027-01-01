@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import SiteNav from "@/components/site-nav";
-import PageGuide from "@/components/page-guide";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <main>
-      <SiteNav variant="back" />
+      <SiteNav variant="full" />
 
       <section className="page-hero">
         <p className="eyebrow dark">ABOUT ROSE SAFARIS AFRICA</p>
@@ -101,7 +100,6 @@ export default function About() {
         </div>
       </section>
 
-      <PageGuide id="about"/>
 <section className="statement">
         <div>
           <p className="eyebrow">READY WHEN YOU ARE</p>
