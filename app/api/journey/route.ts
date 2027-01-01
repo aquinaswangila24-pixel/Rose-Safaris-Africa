@@ -7,9 +7,9 @@ import { enforceRateLimit, requestIp } from "@/lib/rate-limit";
 import { queueNotification } from "@/lib/notifications";
 
 function parseDate(value: unknown) {
-  if (typeof value !== "string" || !value) return undefined;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? undefined : date;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? undefined : date;
 }
 
 function parseEnum(value: unknown): TravelStyle | undefined {
@@ -34,6 +34,9 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Submit a valid journey enquiry." }, { status: 400 });
+    }
     const session = await auth.api.getSession({ headers: await headers() });
 
     const submittedName = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
@@ -56,7 +59,7 @@ export async function POST(request: Request) {
     let packagePriceMinor: number | undefined;
     let packagePriceShown: boolean | undefined;
 
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+    if (!name || email.length > 254 || !/^\S+@\S+\.\S+$/.test(email)) {
       return NextResponse.json({ error: "A valid name and email are required." }, { status: 400 });
     }
 
