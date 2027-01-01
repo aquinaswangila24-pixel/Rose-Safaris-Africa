@@ -80,7 +80,7 @@ export async function POST(request: Request) {
         include: { booking: { include: { customer: true } } },
       });
       if (!payment) {
-        await recordFinanceException({ code: "PAYPAL_CAPTURE_UNMATCHED", entityType: "PayPalCapture", entityId: captureId, message: "A verified PayPal capture could not be matched to a local payment.", details: { eventId, orderId, captureId } });
+        await recordFinanceException({ code: "PAYPAL_CAPTURE_UNMATCHED", entityType: "PayPalCapture", entityId: captureId, message: "A verified PayPal capture could not be matched to a local payment.", details: { eventId, orderId, captureId: eventCaptureId } });
         return NextResponse.json({ ok: true, reviewRequired: true });
       }
 
