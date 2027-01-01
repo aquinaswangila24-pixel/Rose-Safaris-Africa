@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import SiteNav from "@/components/site-nav";
+import PageGuide from "@/components/page-guide";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Rose Safaris Africa | Bespoke Kenya Safari Journeys",
+  title: "About Us | Bespoke Kenya Safari Journeys",
   description:
     "Rose Safaris Africa designs private, bespoke Kenya safari journeys with local expertise, carefully chosen stays, seamless logistics and personal service.",
   alternates: { canonical: "/about" },
@@ -100,7 +101,8 @@ export default function About() {
         </div>
       </section>
 
-      <section className="statement">
+      <PageGuide id="about"/>
+<section className="statement">
         <div>
           <p className="eyebrow">READY WHEN YOU ARE</p>
           <h2>
