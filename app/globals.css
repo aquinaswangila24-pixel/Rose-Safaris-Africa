@@ -412,3 +412,5 @@
 .international-phone-options button { display: block; width: 100%; padding: 9px 10px; border: 0; background: transparent; color: #f8f1e5; text-align: left; cursor: pointer; }
 .international-phone-options button:hover, .international-phone-options button[aria-selected="true"] { background: rgba(205,155,75,.2); }
 .international-phone-options span { display: block; padding: 10px; color: #f8f1e5; }
+
+.phone-country-picker{position:relative;min-width:0}.phone-country-options{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:260px;overflow:auto;margin:0;padding:5px;list-style:none;background:var(--cream);border:1px solid var(--line);box-shadow:0 12px 28px rgba(23,23,19,.16)}.phone-country-options button{width:100%;display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:0;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}.phone-country-options button:hover,.phone-country-options button:focus-visible{background:#ebe5d9;outline:none}.phone-country-options strong{font-size:12px;white-space:nowrap}
