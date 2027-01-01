@@ -53,11 +53,15 @@ export async function POST(request: Request) {
       amountMinor = Number.isInteger(requestedAmount) && requestedAmount > 0 ? requestedAmount : expected;
       if (amountMinor !== expected || amountMinor <= 0 || amountMinor > locked.totalMinor) throw new Error("PAYMENT_AMOUNT_MISMATCH");
 
-      const pending = await tx.payment.findFirst({ where: { bookingId: booking.id, provider: "PAYPAL", status: "PENDING" }, orderBy: { createdAt: "desc" } });
-      if (pending) {
-        if (Date.now() - pending.createdAt.getTime() < 15 * 60 * 1000) throw new Error("PAYMENT_IN_PROGRESS");
-        await tx.payment.update({ where: { id: pending.id }, data: { status: "FAILED" } });
-      }
+      // A pending PayPal order may still be approved and captured later. Do not
+      // expire it based only on age; that could allow two live charges for one booking.
+      // Legacy Paystack attempts are also held until the historical provider is reconciled.
+      const pending = await tx.payment.findFirst({
+        where: { bookingId: booking.id, provider: { in: ["PAYPAL", "PAYSTACK"] }, status: "PENDING" },
+        orderBy: { createdAt: "desc" },
+        select: { id: true, provider: true },
+      });
+      if (pending) throw new Error(pending.provider === "PAYSTACK" ? "LEGACY_PAYSTACK_PAYMENT_PENDING" : "PAYMENT_IN_PROGRESS");
 
       const created = await tx.payment.create({
         data: {
@@ -93,6 +97,7 @@ export async function POST(request: Request) {
     const message = error instanceof Error ? error.message : "";
     if (paymentId) await prisma.payment.updateMany({ where: { id: paymentId, status: "PENDING", transactionId: localReference }, data: { status: "FAILED" } }).catch(() => undefined);
     if (message === "PAYMENT_IN_PROGRESS") return NextResponse.json({ error: "A PayPal payment is already in progress for this booking. Please check your payment status before trying again." }, { status: 409 });
+    if (message === "LEGACY_PAYSTACK_PAYMENT_PENDING") return NextResponse.json({ error: "An earlier Paystack payment is still awaiting confirmation. Please verify or contact Rose Safaris Africa before starting another payment, to avoid a duplicate charge." }, { status: 409 });
     if (message === "BOOKING_NOT_PAYABLE") return NextResponse.json({ error: "This booking is no longer available for payment." }, { status: 409 });
     if (message === "PAYMENT_AMOUNT_MISMATCH") return NextResponse.json({ error: "Please pay the current deposit or remaining balance shown for this booking." }, { status: 400 });
     console.error("PayPal checkout initialization failed", { message });
