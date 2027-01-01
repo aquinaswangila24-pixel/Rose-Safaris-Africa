@@ -135,7 +135,7 @@ export default function Journey() {
             const departures = fixedDepartures.filter((departure) => departure.packageCode === journey.packageCode);
             const isSelected = selectedPackage === journey.packageCode;
             return <article className={isSelected ? "journey-proposition selected" : "journey-proposition"} key={journey.packageCode}>
-              <div className="journey-proposition-top"><span>{journey.category}</span><strong>{journey.showPrice&&journey.priceMinor!==null?<>From ${(journey.priceMinor / 100).toLocaleString("en-US")}</>:"Request a quotation"}</strong></div>
+              <div className="journey-proposition-top"><span>{journey.category}</span><strong>{journey.showPrice&&journey.priceMinor!==null?<>From US${(journey.priceMinor / 100).toLocaleString("en-US")}</>:"Request a quotation"}</strong></div>
               <h3>{journey.title}</h3>
               <p>{journey.summary}</p>
               <div className="journey-proposition-route">{journey.route}</div>
@@ -199,7 +199,7 @@ export default function Journey() {
           {selectedPackage ? (
             <div className="form-section journey-selected-package">
               <label>Selected Rose journey</label>
-              <div className="journey-selection-line"><strong>{selectedJourney?.title}</strong><span>{selectedJourney?.showPrice&&selectedJourney.priceMinor!==null?"$"+(selectedJourney.priceMinor / 100).toLocaleString("en-US"):"Request a quotation"}</span></div>
+              <div className="journey-selection-line"><strong>{selectedJourney?.title}</strong><span>{selectedJourney?.showPrice&&selectedJourney.priceMinor!==null?"US$"+(selectedJourney.priceMinor / 100).toLocaleString("en-US"):"Request a quotation"}</span></div>
               <input type="hidden" name="startDate" value={selectedDeparture.split("|")[0]} />
               <input type="hidden" name="endDate" value={selectedDeparture.split("|")[1]} />
             </div>
