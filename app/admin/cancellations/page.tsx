@@ -59,6 +59,7 @@ type Item = {
     currency: string;
     travelStart?: string | null;
     customer: { name: string; email: string };
+    payments?: { provider: string; status: string }[];
   };
 };
 
@@ -164,7 +165,9 @@ export default function Cancellations() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/cancellations/paystack-refund", {
+      const provider = item.booking.payments?.[0]?.provider === "PAYPAL" ? "PAYPAL" : "PAYSTACK";
+      const endpoint = provider === "PAYPAL" ? "/api/cancellations/paypal-refund" : "/api/cancellations/paystack-refund";
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ cancellationRequestId: item.id }),
@@ -173,8 +176,8 @@ export default function Cancellations() {
 
       setMessage(
         response.ok
-          ? "Paystack refund submitted. Review the allocation ledger below for each payment."
-          : (data.error ?? "Unable to initiate Paystack refund."),
+          ? "Payment-provider refund submitted. Review the allocation ledger below for each payment."
+          : (data.error ?? "Unable to initiate the payment-provider refund."),
       );
 
       if (response.ok) await load();
@@ -187,9 +190,9 @@ export default function Cancellations() {
     const hasProviderReference =
       Boolean(refund.providerRefundId) ||
       (refund.allocations ?? []).some((allocation) => Boolean(allocation.providerRefundId));
-    if (refund.provider !== "PAYSTACK" || !hasProviderReference) {
+    if (!["PAYSTACK", "PAYPAL"].includes(refund.provider) || !hasProviderReference) {
       setMessage(
-        "This refund has no Paystack refund reference available for reconciliation.",
+        "This refund has no provider refund reference available for reconciliation.",
       );
       return;
     }
@@ -198,7 +201,8 @@ export default function Cancellations() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/cancellations/paystack-refund/reconcile", {
+      const endpoint = refund.provider === "PAYPAL" ? "/api/cancellations/paypal-refund/reconcile" : "/api/cancellations/paystack-refund/reconcile";
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refundId: refund.id }),
@@ -208,7 +212,7 @@ export default function Cancellations() {
       setMessage(
         response.ok
           ? `Provider status reconciled: ${data.refund?.providerStatus ?? "updated"}.`
-          : (data.error ?? "Unable to reconcile the Paystack refund."),
+          : (data.error ?? "Unable to reconcile the payment-provider refund."),
       );
 
       if (response.ok) await load();
@@ -255,7 +259,7 @@ export default function Cancellations() {
               const allocations = refund?.allocations ?? [];
               const canReconcile =
                 refund != null &&
-                refund.provider === "PAYSTACK" &&
+                ["PAYSTACK", "PAYPAL"].includes(refund.provider) &&
                 REFUND_ACTIONABLE_STATUSES.has(refund.status) &&
                 (Boolean(refund.providerRefundId) || allocations.some((allocation) => Boolean(allocation.providerRefundId)));
               const allocatedMinor = allocations.reduce((sum, a) => sum + a.amountMinor, 0);
@@ -325,7 +329,7 @@ export default function Cancellations() {
                                 <p>Payment ID: {allocation.paymentId}</p>
                                 <p>Paystack transaction: {allocation.providerTransactionReference}</p>
                                 <p>
-                                  Paystack refund ID:{" "}
+                                  Provider refund ID:{" "}
                                   {allocation.providerRefundId ?? "Not assigned"}
                                 </p>
                                 <p>
@@ -401,7 +405,7 @@ export default function Cancellations() {
                           disabled={busyRefundId === item.id}
                           onClick={() => void initiateRefund(item)}
                         >
-                          {busyRefundId === item.id ? "Initiating…" : "Initiate Paystack refund"}
+                          {busyRefundId === item.id ? "Initiating…" : "Initiate payment-provider refund"}
                         </button>
                         <button className="text-button" onClick={() => void update(item, "REFUNDED")}>
                           Record manual refund

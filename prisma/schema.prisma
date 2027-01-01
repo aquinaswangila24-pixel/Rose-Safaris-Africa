@@ -43,11 +43,13 @@ enum PaymentStatus {
 enum PaymentMethod {
   CARD
   BANK_TRANSFER
+  PAYPAL
 }
 
 enum PaymentProvider {
   MANUAL
   PAYSTACK
+  PAYPAL
   PESAPAL
   FLUTTERWAVE
   INTASEND
@@ -234,6 +236,7 @@ model Payment {
   currency      String
   providerAmountMinor Int?
   providerCurrency String?
+  providerCaptureId String? @unique
   fxRateBps     Int?
   method        PaymentMethod
   provider      PaymentProvider @default(MANUAL)

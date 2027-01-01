@@ -58,6 +58,7 @@ export async function GET(request: Request) {
             status: true,
             processedAt: true,
             createdAt: true,
+            allocations: { select: { id: true, paymentId: true, amountMinor: true, currency: true, providerTransactionReference: true, providerRefundId: true, providerStatus: true, status: true, processedAt: true, createdAt: true } },
           },
         },
         booking: {
@@ -69,6 +70,7 @@ export async function GET(request: Request) {
             balanceMinor: true,
             currency: true,
             travelStart: true,
+            payments: { where: { status: "PAID" }, orderBy: { createdAt: "desc" }, select: { provider: true, status: true } },
             customer: { select: { name: true, email: true } },
           },
         },

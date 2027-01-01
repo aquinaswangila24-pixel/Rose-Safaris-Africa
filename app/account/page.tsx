@@ -39,7 +39,7 @@ export default function Account(){
   if(!r.ok){setError(d.error??"Unable to load your journey.");return}
   const nextBookings=(d.bookings??[]) as Booking[];
   const pendingReferences=[...new Set(nextBookings.flatMap(b=>b.payments
-    .filter(p=>(p.status==="PENDING"||p.status==="FAILED")&&p.provider==="PAYSTACK"&&p.transactionId)
+    .filter(p=>(p.status==="PENDING"||p.status==="FAILED")&&["PAYSTACK","PAYPAL"].includes(p.provider || "")&&p.transactionId)
     .map(p=>p.transactionId as string)))];
   if(pendingReferences.length){
    await Promise.allSettled(pendingReferences.map(async reference=>{
@@ -102,11 +102,11 @@ export default function Account(){
     return;
    }
    if(d?.payment?.status==="FAILED"){
-    setPaymentMessage("Paystack reports that this payment was not completed. Your booking remains unchanged.");
+    setPaymentMessage("The payment provider reports that this payment was not completed. Your booking remains unchanged.");
     await load();
     return;
    }
-   setPaymentMessage("The payment is still awaiting confirmation. We checked Paystack just now; please try again shortly.");
+   setPaymentMessage("The payment is still awaiting confirmation. Please try again shortly.");
   }catch(e){
    setError(e instanceof Error?e.message:"We could not verify this payment right now.");
   }finally{
@@ -276,7 +276,7 @@ export default function Account(){
            <p>No payments recorded yet.</p>
           ) : (
            booking.payments.map((p,i)=>{
-            const canVerify=(p.status==="PENDING"||p.status==="FAILED")&&p.provider==="PAYSTACK"&&!!p.transactionId;
+            const canVerify=(p.status==="PENDING"||p.status==="FAILED")&&["PAYSTACK","PAYPAL"].includes(p.provider || "")&&!!p.transactionId;
             return (
              <article className="admin-list-item payment-history-row" key={i}>
               <div>
@@ -287,7 +287,7 @@ export default function Account(){
                <strong>{money(p.amountMinor,p.currency)}</strong>
                {canVerify&&(
                 <button type="button" className="text-button" disabled={verifyingReference===p.transactionId} onClick={()=>verifyPayment(p.transactionId as string)}>
-                 {verifyingReference===p.transactionId?"Checking Paystack…":p.status==="FAILED"?"Try verification again":"Verify payment"}
+                 {verifyingReference===p.transactionId?"Checking payment…":p.provider==="PAYPAL"?"Refresh payment status":p.status==="FAILED"?"Try verification again":"Verify payment"}
                 </button>
                )}
               </div>
