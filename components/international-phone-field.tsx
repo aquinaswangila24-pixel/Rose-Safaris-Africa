@@ -9,25 +9,37 @@ export default function InternationalPhoneField() {
   const options = useMemo(() => countries as Country[], []);
   const [selectedIso2, setSelectedIso2] = useState("KE");
   const [countrySearch, setCountrySearch] = useState("Kenya (+254)");
+  const [countryValid, setCountryValid] = useState(true);
   const [nationalNumber, setNationalNumber] = useState("");
   const country = options.find((item) => item.iso2 === selectedIso2) ?? options.find((item) => item.iso2 === "KE")!;
   const digits = nationalNumber.replace(/[^0-9]/g, "");
-  const internationalNumber = digits ? country.dialCode + digits.replace(/^0+/, "") : "";
+  // Italy and San Marino retain a leading zero in their international numbers.
+  const nationalDigits = ["IT", "SM"].includes(country.iso2) ? digits : digits.replace(/^0+/, "");
+  const internationalNumber = countryValid && nationalDigits ? country.dialCode + nationalDigits : "";
   const suggestions = options.map((item) => `${item.name} (${item.dialCode})`);
 
-  function chooseCountry(value: string) {
+  function chooseCountry(value: string, input?: HTMLInputElement) {
     setCountrySearch(value);
     const query = value.trim().toLocaleLowerCase();
     const exactLabel = options.find((item) => `${item.name} (${item.dialCode})`.toLocaleLowerCase() === query);
-    const exactCode = options.find((item) => item.dialCode.toLocaleLowerCase() === query);
-    const codePrefix = /^\+\d+$/.test(query)
-      ? options.filter((item) => query.startsWith(item.dialCode)).sort((a, b) => b.dialCode.length - a.dialCode.length)[0]
-      : undefined;
     const countryName = options.find((item) => item.name.toLocaleLowerCase() === query);
-    const match = exactLabel ?? exactCode ?? codePrefix ?? countryName;
+    const dialMatches = options.filter((item) => item.dialCode.toLocaleLowerCase() === query);
+    const exactCode = dialMatches.length === 1 ? dialMatches[0] : undefined;
+    const match = exactLabel ?? countryName ?? exactCode;
+    const valid = Boolean(match);
+    setCountryValid(valid);
+    input?.setCustomValidity(valid ? "" : "Choose a country from the suggestions so we use the correct calling code.");
     if (match) {
       setSelectedIso2(match.iso2);
       setCountrySearch(`${match.name} (${match.dialCode})`);
+    }
+  }
+
+  function restoreCountry(input?: HTMLInputElement) {
+    if (!countryValid) {
+      setCountrySearch(`${country.name} (${country.dialCode})`);
+      setCountryValid(true);
+      input?.setCustomValidity("");
     }
   }
 
@@ -41,9 +53,12 @@ export default function InternationalPhoneField() {
           list="journey-phone-country-options"
           autoComplete="country-name"
           aria-label="Search country or calling code"
+          aria-invalid={!countryValid}
+          aria-describedby="journey-phone-help"
           placeholder="Search country or code"
           value={countrySearch}
-          onChange={(event) => chooseCountry(event.target.value)}
+          onChange={(event) => chooseCountry(event.target.value, event.currentTarget)}
+          onBlur={(event) => restoreCountry(event.currentTarget)}
           required
         />
         <datalist id="journey-phone-country-options">
@@ -62,7 +77,9 @@ export default function InternationalPhoneField() {
         />
       </div>
       <input type="hidden" name="phone" value={internationalNumber} />
-      <p className="fine">Search for your country or calling code, then enter your number. We save it in international format ({country.dialCode}).</p>
+      <p id="journey-phone-help" className="fine">
+        Search and select your country or its full calling code, then enter your national number. We save it in international format ({country.dialCode}).
+      </p>
     </div>
   );
 }
