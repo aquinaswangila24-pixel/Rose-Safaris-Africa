@@ -3,7 +3,7 @@ import PageGuide from "@/components/page-guide";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Private Kenya Safaris | Bespoke Safari Journeys in Kenya",description:"Plan a private Kenya safari tour around your pace, interests and travel style. Explore Maasai Mara, Amboseli, Nairobi, the Kenyan coast and beyond with Rose Safaris Africa.",alternates:{canonical:"/kenya-safaris"}};
 
 const destinations=[["Maasai Mara","Wildlife, big landscapes and private safari days.","/destinations/maasai-mara"],["Nairobi","Food, culture and a considered introduction to Kenya.","/destinations/nairobi"],["Diani Coast","Indian Ocean beaches, coastal culture and slower days.","/destinations/diani"],["Kenya Highlands","Nature, walking and quieter routes beyond the classic circuit.","/journey"]];
