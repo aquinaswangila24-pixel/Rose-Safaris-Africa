@@ -58,6 +58,7 @@ export async function GET(request: Request) {
             status: true,
             processedAt: true,
             createdAt: true,
+            allocations: { select: { id: true, paymentId: true, amountMinor: true, currency: true, providerTransactionReference: true, providerRefundId: true, providerStatus: true, status: true, processedAt: true, createdAt: true } },
           },
         },
         booking: {
