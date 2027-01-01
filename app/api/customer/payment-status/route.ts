@@ -11,7 +11,6 @@ import { serializableTransaction } from "@/lib/serializable-transaction";
 import { CANCELLATION_POLICY_PATH, CURRENT_CANCELLATION_POLICY_VERSION, CURRENT_TERMS_VERSION, TERMS_PATH } from "@/lib/policies";
 
 export async function GET(request: Request) {
-  const requestedReference = new URL(request.url).searchParams.get("reference")?.trim().slice(0, 200);
   console.info("Customer payment status reconciliation checkpoint");
   const limit = await enforceRateLimit(`payment-status:${requestIp(request)}`, 30, 60);
   if (!limit.allowed) {
@@ -160,6 +159,8 @@ export async function GET(request: Request) {
           captureStatus: capture?.status,
         });
       }
+    }
+
     if (["PENDING", "FAILED"].includes(payment.status) && payment.provider === "PAYSTACK") {
       const secret = process.env.PAYSTACK_SECRET_KEY;
       if (!secret) {
