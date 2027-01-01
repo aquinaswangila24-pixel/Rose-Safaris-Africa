@@ -319,8 +319,6 @@ export const guides: Guide[] = [
     related: [
       { label: "Kenya entry requirements", href: "/travel-guides/kenya-entry-requirements" },
       { label: "Travel information", href: "/travel-information" },
-      { label: "Official Kenya eTA portal", href: "https://etakenya.go.ke" },
-      { label: "Official inbound insurance portal", href: "https://insurance.ecitizen.go.ke/dashboard/travel" },
       { label: "First-time safari guide", href: "/travel-guides/first-time-kenya-safari" },
     ],
   },
@@ -601,6 +599,8 @@ export const guides: Guide[] = [
       { q: "When should I apply for the eTA?", a: "Apply well ahead of travel, rather than at the last minute, to allow for any processing delay." },
     ],
     related: [
+      { label: "Official Kenya eTA portal", href: "https://etakenya.go.ke" },
+      { label: "Official inbound insurance portal", href: "https://insurance.ecitizen.go.ke/dashboard/travel" },
       { label: "Travel information", href: "/travel-information" },
       { label: "Packing list", href: "/travel-guides/kenya-safari-packing-list" },
       { label: "First-time safari guide", href: "/travel-guides/first-time-kenya-safari" },
