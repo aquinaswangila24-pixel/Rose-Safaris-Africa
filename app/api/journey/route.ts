@@ -5,12 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { TravelStyle } from "@prisma/client";
 import { enforceRateLimit, requestIp } from "@/lib/rate-limit";
 import { queueNotification } from "@/lib/notifications";
+import { isValidE164Phone, parseGuestCount, parseIsoDate } from "@/lib/journey-validation";
 
-function parseDate(value: unknown) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
-  const date = new Date(`${value}T00:00:00.000Z`);
-  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? undefined : date;
-}
 
 function parseEnum(value: unknown): TravelStyle | undefined {
   if (typeof value !== "string") return undefined;
@@ -42,16 +38,15 @@ export async function POST(request: Request) {
     const submittedName = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
     const submittedEmail = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     const submittedPhone = typeof body.phone === "string" ? body.phone.replace(/[\s().-]/g, "").slice(0, 20) : "";
-    if (!submittedPhone || !/^\+[1-9]\d{7,14}$/.test(submittedPhone)) {
+    if (!isValidE164Phone(submittedPhone)) {
       return NextResponse.json({ error: "Enter a valid international phone number, including its country calling code." }, { status: 400 });
     }
     const email = session?.user?.email?.trim().toLowerCase() || submittedEmail;
     const name = session?.user?.name?.trim().slice(0, 120) || submittedName;
 
-    const guests = typeof body.guests === "number" ? body.guests : typeof body.guests === "string" && /^\d+$/.test(body.guests) ? Number(body.guests) : Number.NaN;
-    const normalizedGuests = Number.isInteger(guests) && guests > 0 && guests <= 100 ? guests : undefined;
-    const startDate = parseDate(body.startDate ?? body.arrival);
-    const endDate = parseDate(body.endDate ?? body.departure);
+    const normalizedGuests = parseGuestCount(body.guests);
+    const startDate = parseIsoDate(body.startDate ?? body.arrival);
+    const endDate = parseIsoDate(body.endDate ?? body.departure);
     const travelStyle = parseEnum(body.travelStyle ?? body.style);
     const journeyType = body.journeyType === "CURATED_PACKAGE" ? "CURATED_PACKAGE" : "CUSTOM";
     const packageCode = journeyType === "CURATED_PACKAGE" && typeof body.packageCode === "string" ? body.packageCode : undefined;
@@ -77,7 +72,7 @@ export async function POST(request: Request) {
       month: "2-digit",
       day: "2-digit",
     }).format(new Date());
-    const todayInNairobiDate = parseDate(todayInNairobi);
+    const todayInNairobiDate = parseIsoDate(todayInNairobi);
 
     if (todayInNairobiDate && startDate < todayInNairobiDate) {
       return NextResponse.json({ error: "Travel start date must be today or later." }, { status: 400 });
