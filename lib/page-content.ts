@@ -616,7 +616,7 @@ export const pageContent: Record<string, PageContent> = {
           "Use insect repellent and cover up in the evenings",
           "Drink bottled or filtered water",
           "Follow your guide’s instructions around wildlife",
-          "Take out comprehensive travel insurance, including medical evacuation",
+          "Arrange the mandatory Kenyan inbound travel health insurance if it applies to you, and consider separate comprehensive cover for medical evacuation, cancellation and baggage",
         ],
       },
       {
