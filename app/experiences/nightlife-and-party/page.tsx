@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageGuide from "@/components/page-guide";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Kenya Nightlife & Party Trips | Nairobi & Coast",description:"Plan a private Kenya nightlife and party-focused journey across Nairobi and the coast, with the route shaped around your group and interests.",alternates:{canonical:"/experiences/nightlife-and-party"}};
 export default function NightlifeParty(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Experiences",item:siteUrl+"/experiences"},{"@type":"ListItem",position:3,name:"Nightlife & Party",item:siteUrl+"/experiences/nightlife-and-party"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
 <section className="page-hero"><p className="eyebrow dark">KENYA NIGHTLIFE & PARTY</p><h1>Kenya after dark.<br/><em>Your way.</em></h1><p>A private city-and-coast journey for travellers who want music, nightlife, social energy and time to explore Kenya beyond the safari circuit.</p></section>
