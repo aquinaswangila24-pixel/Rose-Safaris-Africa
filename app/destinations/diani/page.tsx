@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
+import DestinationGuide from "@/components/destination-guide";
 
 const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
 
@@ -46,5 +47,6 @@ export default function DianiPage(){
     </div></section>
 
     <section className="dark-section section"><p className="eyebrow">KENYA, CONNECTED</p><h2>Wildlife first.<br/><em>Or coast first.</em></h2><div className="lead"><p>Tell us how you want the journey to feel and how much time you have. We can shape the balance between safari, city and coast.</p><Link className="button button-light" href="/journey">Plan a Diani journey →</Link></div></section>
+      <DestinationGuide slug="diani" />
   </main>
 }
