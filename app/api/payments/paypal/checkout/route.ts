@@ -71,7 +71,7 @@ export async function POST(request: Request) {
           providerAmountMinor: amountMinor,
           providerCurrency: BOOKING_CURRENCY,
           fxRateBps: 10000,
-          method: "CARD",
+          method: "PAYPAL",
           provider: "PAYPAL",
           status: "PENDING",
           transactionId: localReference,
