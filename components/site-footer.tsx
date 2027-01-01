@@ -4,6 +4,7 @@ const exploreLinks=[
   ["/kenya-safaris","Kenya Safaris"],
   ["/destinations","Destinations"],
   ["/experiences","Experiences"],
+  ["/experiences/nightlife-and-party","Nightlife & Party"],
   ["/travel-guides","Travel Guides"],
   ["/faq","Frequently Asked Questions"],
   ["/about","About Rose Safaris"],

@@ -98,8 +98,8 @@ export const pageContent: Record<string, PageContent> = {
     heading: "Kenya experiences, and how to choose between them",
     sections: [
       {
-        h2: "Five ways to experience Kenya",
-        p: ["Every journey is private and built around you, but most start from one of these themes. You can also combine them."],
+        h2: "Six ways to experience Kenya",
+        p: ["Most journeys start from one of these themes and are then built around you. You can also combine them."],
         ul: [
           "Private Kenya safaris: a flexible route with your own vehicle and guide",
           "Wildlife safaris: more time in the field, with a focus on animals and photography",
@@ -130,7 +130,7 @@ export const pageContent: Record<string, PageContent> = {
     ],
     faqs: [
       { q: "Can I combine different experiences?", a: "Yes. Many journeys combine a wildlife safari with a beach stay, and honeymoon or family trips often include both." },
-      { q: "Do you offer group departures?", a: "Our focus is private travel for your own party. Tell us the size of your group and we will plan around it." },
+      { q: "Do you offer group departures?", a: "Yes. Shared trips to the Maasai Mara and other parks have starting prices on our home page. Most of our other journeys are private, planned around the size of your group." },
       { q: "Which experience is best for a first visit to Kenya?", a: "Most first-time visitors choose a private safari in the Maasai Mara, often with Amboseli or the coast." },
     ],
     links: [
@@ -712,6 +712,8 @@ export const pageContent: Record<string, PageContent> = {
     faqs: [
       { q: "Is the journey planner a booking?", a: "No. It is a way to share your ideas so we can prepare an itinerary and quote. A booking is made once you confirm a proposal." },
       { q: "Can I plan if I do not know my exact dates?", a: "Yes. Give us a month or season and we can suggest what is best at that time." },
+      { q: "How much is the deposit?", a: "The standard deposit is 30% of the total, with the balance due 60 days before departure. Bookings made within 60 days of travel normally need full payment." },
+      { q: "Are park entrance fees included?", a: "They are not included in the shared-trip starting prices on our home page. For tailored journeys, your quote lists what is included." },
       { q: "How do I choose between regions?", a: "Start with the experience you want, then check the season for each region. Our destination and best-time guides explain the trade-offs." },
     ],
     links: [
@@ -751,6 +753,9 @@ export const pageContent: Record<string, PageContent> = {
     ],
     faqs: [
       { q: "Do I need to know exactly where I want to go?", a: "No. Tell us your interests and time of year, and we will suggest routes." },
+      { q: "Do I pay anything to make an enquiry?", a: "No. We confirm your itinerary and price with you before any payment." },
+      { q: "How long is a quote valid?", a: "Seven days, unless the quote says otherwise." },
+      { q: "How do I cancel a booking?", a: "Email bookings@rosesafarisafrica.com with your booking reference. Our cancellation policy explains the charges for each notice period." },
     ],
     links: [
       { label: "Kenya Safaris overview", href: "/kenya-safaris" },

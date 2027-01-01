@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Verify Email | Rose Safaris Africa",
+  title: "Verify Email",
   robots: { index: false, follow: false },
 };
 

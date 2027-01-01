@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageGuide from "@/components/page-guide";
 import SiteNav from "@/components/site-nav";
 
 export const metadata: Metadata = {
@@ -32,6 +33,8 @@ export default function DestinationsPage() {
       <div className="section-head"><div><p className="eyebrow">THE STAY IS PART OF THE JOURNEY</p><h2>Choose the landscape.<br/><em>Then choose the feeling.</em></h2></div></div>
       <div className="lead"><p>Safari camps, lodges, beachfront retreats, boutique stays and private accommodation can all change the character of a journey. We consider accommodation alongside the route, pace and reason for travelling.</p><p>For properties, recommendations are made around your dates and requirements and confirmed subject to availability.</p><Link className="button button-light" href="/luxury-lodges">Explore curated stays →</Link></div>
     </section>
+
+    <PageGuide id="destinations" />
 
     <section className="statement"><div><p className="eyebrow">ROSE SAFARIS AFRICA</p><h2>One destination<br/><em>or a journey across Kenya.</em></h2><p>Combine safari, city and coast, or stay focused on one place. Tell us what matters and we will shape the route and stay style around it.</p><Link className="button button-light" href="/journey">Design your journey →</Link></div></section>
   </main>;

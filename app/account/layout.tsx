@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "My Journey | Rose Safaris Africa",
+  title: "My Journey",
   robots: { index: false, follow: false },
 };
 

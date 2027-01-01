@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import SiteNav from "@/components/site-nav";
 
 export const metadata: Metadata = {
-  title: "Privacy & Data Protection | Rose Safaris Africa",
+  title: "Privacy & Data Protection",
   description: "Learn how Rose Safaris Africa handles personal information for enquiries, bookings, payments and travel services.",
   alternates: { canonical: "/privacy" },
 };
 export default function Page() {
   return (
     <main>
-      <nav className="nav solid">
-        <Link className="brand" href="/">ROSE <span>SAFARIS AFRICA</span></Link>
-        <Link className="text-link dark-link" href="/">← Home</Link>
-      </nav>
+      <SiteNav variant="back" />
       <section className="legal-page">
         <p className="eyebrow dark">CUSTOMER INFORMATION</p>
         <h1>Privacy & Data Protection Policy</h1>

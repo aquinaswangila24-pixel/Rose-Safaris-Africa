@@ -4,7 +4,7 @@ import AdminSidebar from "@/components/admin-sidebar";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: "Operations | Rose Safaris Africa",
+  title: "Operations",
   robots: { index: false, follow: false },
 };
 

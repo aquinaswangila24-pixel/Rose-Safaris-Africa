@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import SiteNav from "@/components/site-nav";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Cancellation & Refund Policy",
+  description: "Rose Safaris Africa cancellation charges by notice period, how to cancel in writing, and how refunds and date changes are assessed.",
+  alternates: { canonical: "/cancellation-policy" },
+};
+
 
 export default function Page() {
   return <main><SiteNav variant="back" /><section className="legal-page"><p className="eyebrow dark">CUSTOMER INFORMATION</p><h1>Cancellation & Refund Policy</h1><p className="legal-lead">A clear framework for changing or cancelling a Rose Safaris Africa journey.</p><p className="fine">Effective version: 2026-09-23</p>
