@@ -2,8 +2,7 @@ import Link from "next/link";
 import Faq from "@/components/faq";
 import { destinationContent } from "@/lib/destination-content";
 
-const siteUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/$/, "");
-
+const siteUrl = "https://rosesafarisafrica.com";
 export default function DestinationGuide({ slug }: { slug: string }) {
   const d = destinationContent[slug];
   if (!d) return null;
