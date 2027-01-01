@@ -287,7 +287,7 @@ export default function Account(){
                <strong>{money(p.amountMinor,p.currency)}</strong>
                {canVerify&&(
                 <button type="button" className="text-button" disabled={verifyingReference===p.transactionId} onClick={()=>verifyPayment(p.transactionId as string)}>
-                 {verifyingReference===p.transactionId?"Checking payment…":p.status==="FAILED"?"Try verification again":"Verify payment"}
+                 {verifyingReference===p.transactionId?"Checking payment…":p.provider==="PAYPAL"?"Refresh payment status":p.status==="FAILED"?"Try verification again":"Verify payment"}
                 </button>
                )}
               </div>
