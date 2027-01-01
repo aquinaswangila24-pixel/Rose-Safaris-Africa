@@ -3,7 +3,7 @@ import SiteNav from "@/components/site-nav";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Rose Safaris Africa | Bespoke Kenya Safari Journeys",
+  title: "About Us | Bespoke Kenya Safari Journeys",
   description:
     "Rose Safaris Africa designs private, bespoke Kenya safari journeys with local expertise, carefully chosen stays, seamless logistics and personal service.",
   alternates: { canonical: "/about" },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <main>
-      <SiteNav variant="back" />
+      <SiteNav variant="full" />
 
       <section className="page-hero">
         <p className="eyebrow dark">ABOUT ROSE SAFARIS AFRICA</p>
@@ -100,7 +100,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="statement">
+<section className="statement">
         <div>
           <p className="eyebrow">READY WHEN YOU ARE</p>
           <h2>

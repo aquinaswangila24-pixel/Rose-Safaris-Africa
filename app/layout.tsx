@@ -3,10 +3,11 @@ import Script from "next/script";
 import "./globals.css";
 import AdminAwareSiteFooter from "@/components/admin-site-footer";
 
-const siteUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/$/, "");
+const siteUrl = "https://rosesafarisafrica.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: {
     default: "Rose Safaris Africa | Private Kenya Safaris & Bespoke Journeys",
     template: "%s | Rose Safaris Africa",
@@ -41,7 +42,8 @@ const organizationSchema = {
   "@context": "https://schema.org", "@type": "TravelAgency",
   name: "Rose Safaris Africa", url: siteUrl,
   description: "Private Kenya safaris and bespoke African journeys designed around each traveller.",
-  email: "info@rosesafarisafrica.com", areaServed: ["Kenya", "Africa"],
+  email: "Bookings@rosesafarisafrica.com", areaServed: ["Kenya", "Africa"],
+  address: { "@type": "PostalAddress", streetAddress: "Neema Business Plaza, Kamiti Road", addressLocality: "Nairobi", addressCountry: "KE" },
 };
 
 const websiteSchema = {

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
+import DestinationGuide from "@/components/destination-guide";
 import destinationWildlife from "./Animals from the Porch View of Ngutuni Lodge Ngutuni Lodge is a luxury safari lodge.webp";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Tsavo Safaris | Private Kenya Wilderness Journeys",description:"Explore Tsavo through vast wilderness, red-earth landscapes, wildlife and carefully considered safari stays on a private Kenya journey.",alternates:{canonical:"/destinations/tsavo"}};
 
 export default function TsavoPage(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Destinations",item:siteUrl+"/destinations"},{"@type":"ListItem",position:3,name:"Tsavo",item:siteUrl+"/destinations/tsavo"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
@@ -17,4 +18,5 @@ export default function TsavoPage(){const breadcrumb={"@context":"https://schema
 <div><Image src="/images/accommodation/tsavo/Voi Safari Lodge.webp" alt="Voi Safari Lodge in Tsavo" width={1200} height={800} style={{width:"100%",height:"auto",aspectRatio:"3/2",objectFit:"cover"}}/><span>LODGE</span><h3>Voi Safari Lodge</h3><p>A practical southern Tsavo option that can work naturally within a wider route.</p></div>
 </div></section>
 <section className="section"><div className="section-head"><div><p className="eyebrow dark">WHO IT SUITS</p><h2>For travellers drawn to<br/><em>space and scale.</em></h2></div></div><div className="lead"><p>Tsavo can work well for couples, families and travellers who want a less compressed safari rhythm. Its location can also make it a useful bridge between inland safari and the Kenyan coast.</p></div></section>
-<section className="dark-section section"><p className="eyebrow">DESIGN THE ROUTE</p><h2>Wilderness first.<br/><em>Coast afterwards.</em></h2><div className="lead"><p>Combine Tsavo with <Link className="text-link" href="/destinations/diani">Diani</Link>, <Link className="text-link" href="/destinations/nairobi">Nairobi</Link> or another safari region to create a journey with contrast.</p><Link className="button button-light" href="/journey">Plan a Tsavo journey →</Link></div></section></main>}
+<section className="dark-section section"><p className="eyebrow">DESIGN THE ROUTE</p><h2>Wilderness first.<br/><em>Coast afterwards.</em></h2><div className="lead"><p>Combine Tsavo with <Link className="text-link" href="/destinations/diani">Diani</Link>, <Link className="text-link" href="/destinations/nairobi">Nairobi</Link> or another safari region to create a journey with contrast.</p><Link className="button button-light" href="/journey">Plan a Tsavo journey →</Link></div></section>    <DestinationGuide slug="tsavo" />
+  </main>}

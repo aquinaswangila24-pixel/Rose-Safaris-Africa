@@ -5,12 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { TravelStyle } from "@prisma/client";
 import { enforceRateLimit, requestIp } from "@/lib/rate-limit";
 import { queueNotification } from "@/lib/notifications";
+import { isValidE164Phone, parseGuestCount, parseIsoDate } from "@/lib/journey-validation";
 
-function parseDate(value: unknown) {
-  if (typeof value !== "string" || !value) return undefined;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? undefined : date;
-}
 
 function parseEnum(value: unknown): TravelStyle | undefined {
   if (typeof value !== "string") return undefined;
@@ -20,7 +16,7 @@ function parseEnum(value: unknown): TravelStyle | undefined {
 
 function stringArray(value: unknown) {
   if (!Array.isArray(value)) return [];
-  return value.filter((v): v is string => typeof v === "string").map((v) => v.trim()).filter(Boolean).slice(0, 20);
+  return value.filter((v): v is string => typeof v === "string").map((v) => v.trim().slice(0, 300)).filter(Boolean).slice(0, 20);
 }
 
 export async function POST(request: Request) {
@@ -34,17 +30,23 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Submit a valid journey enquiry." }, { status: 400 });
+    }
     const session = await auth.api.getSession({ headers: await headers() });
 
     const submittedName = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
     const submittedEmail = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const submittedPhone = typeof body.phone === "string" ? body.phone.replace(/[\s().-]/g, "").slice(0, 20) : "";
+    if (!isValidE164Phone(submittedPhone)) {
+      return NextResponse.json({ error: "Enter a valid international phone number, including its country calling code." }, { status: 400 });
+    }
     const email = session?.user?.email?.trim().toLowerCase() || submittedEmail;
     const name = session?.user?.name?.trim().slice(0, 120) || submittedName;
 
-    const guests = Number.isInteger(body.guests) ? Number(body.guests) : Number.parseInt(String(body.guests ?? ""), 10);
-    const normalizedGuests = Number.isInteger(guests) && guests > 0 && guests <= 100 ? guests : undefined;
-    const startDate = parseDate(body.startDate ?? body.arrival);
-    const endDate = parseDate(body.endDate ?? body.departure);
+    const normalizedGuests = parseGuestCount(body.guests);
+    const startDate = parseIsoDate(body.startDate ?? body.arrival);
+    const endDate = parseIsoDate(body.endDate ?? body.departure);
     const travelStyle = parseEnum(body.travelStyle ?? body.style);
     const journeyType = body.journeyType === "CURATED_PACKAGE" ? "CURATED_PACKAGE" : "CUSTOM";
     const packageCode = journeyType === "CURATED_PACKAGE" && typeof body.packageCode === "string" ? body.packageCode : undefined;
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
     let packagePriceMinor: number | undefined;
     let packagePriceShown: boolean | undefined;
 
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+    if (!name || email.length > 254 || !/^\S+@\S+\.\S+$/.test(email)) {
       return NextResponse.json({ error: "A valid name and email are required." }, { status: 400 });
     }
 
@@ -60,15 +62,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Your journey request must use the email address on your account." }, { status: 403 });
     }
 
-    if ((body.startDate ?? body.arrival) && !startDate || (body.endDate ?? body.departure) && !endDate) {
-      return NextResponse.json({ error: "Travel dates must be valid." }, { status: 400 });
+    if (!startDate || !endDate) {
+      return NextResponse.json({ error: "Choose both your arrival and departure dates." }, { status: 400 });
     }
 
-    if (startDate && endDate && endDate < startDate) {
+    const todayInNairobi = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Nairobi",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    const todayInNairobiDate = parseIsoDate(todayInNairobi);
+
+    if (todayInNairobiDate && startDate < todayInNairobiDate) {
+      return NextResponse.json({ error: "Travel start date must be today or later." }, { status: 400 });
+    }
+
+    if (endDate < startDate) {
       return NextResponse.json({ error: "Travel end date cannot be before the start date." }, { status: 400 });
     }
 
-    if (body.guests !== undefined && normalizedGuests === undefined) {
+    if (normalizedGuests === undefined) {
       return NextResponse.json({ error: "Guest count must be a whole number between 1 and 100." }, { status: 400 });
     }
 
@@ -115,7 +129,7 @@ export async function POST(request: Request) {
       if (customer) {
         customer = await prisma.customer.update({
           where: { id: customer.id },
-          data: { name, userId: session.user.id },
+          data: { name, userId: session.user.id, ...(submittedPhone ? { phone: submittedPhone } : {}) },
         });
       }
     }
@@ -136,7 +150,7 @@ export async function POST(request: Request) {
     if (customer) {
       customer = await prisma.customer.update({
         where: { id: customer.id },
-        data: { name },
+        data: { name, ...(submittedPhone ? { phone: submittedPhone } : {}) },
       });
     } else {
       customer = await prisma.customer.create({
@@ -144,6 +158,7 @@ export async function POST(request: Request) {
           name,
           email,
           ...(session?.user?.id ? { userId: session.user.id } : {}),
+          ...(submittedPhone ? { phone: submittedPhone } : {}),
         },
       });
     }
@@ -166,7 +181,7 @@ export async function POST(request: Request) {
       },
     });
 
-    const siteUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/+$/, "");
+    const siteUrl = "https://rosesafarisafrica.com";
     const portalUrl = new URL("/account", siteUrl).toString();
     const adminUrl = new URL("/admin/enquiries", siteUrl).toString();
     const travelDates = startDate
@@ -196,6 +211,7 @@ export async function POST(request: Request) {
           enquiryId: enquiry.id,
           customerName: name,
           customerEmail: email,
+          customerPhone: submittedPhone || customer.phone || "Not provided",
           destinations: stringArray(body.destinations).join(", ") || "Not specified",
           travelDates,
           guests: normalizedGuests ?? "Not specified",

@@ -1,6 +1,7 @@
 "use client";
 
 import SiteNav from "@/components/site-nav";
+import InternationalPhoneField from "@/components/international-phone-field";
 
 import { useEffect, useState } from "react";
 
@@ -11,8 +12,8 @@ declare global {
   }
 }
 
-const interests = ["Wildlife", "Beaches", "Culture", "Food", "Adventure", "Photography", "Relaxation"];
-const destinations = ["Nairobi", "Maasai Mara", "Amboseli", "Samburu", "Diani", "Mombasa", "Naivasha", "Mount Kenya"];
+const interests = ["Wildlife", "Beaches", "Culture", "Food", "Dining & Nightlife", "Adventure", "Photography", "Relaxation"];
+const destinations = ["Nairobi", "Maasai Mara", "Amboseli", "Lake Nakuru", "Lake Naivasha", "Samburu", "Diani", "Mombasa", "Watamu", "Malindi", "Mount Kenya"];
 const destinationExtras = ["Nightlife & Party", "I’m not sure — help me choose", "Other destination"];
 
 export default function Journey() {
@@ -79,6 +80,7 @@ export default function Journey() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
+          phone: data.get("phone"),
           startDate: data.get("startDate"),
           endDate: data.get("endDate"),
           guests: Number(data.get("guests")),
@@ -133,7 +135,7 @@ export default function Journey() {
             const departures = fixedDepartures.filter((departure) => departure.packageCode === journey.packageCode);
             const isSelected = selectedPackage === journey.packageCode;
             return <article className={isSelected ? "journey-proposition selected" : "journey-proposition"} key={journey.packageCode}>
-              <div className="journey-proposition-top"><span>{journey.category}</span><strong>{journey.showPrice&&journey.priceMinor!==null?<>${(journey.priceMinor / 100).toLocaleString("en-US")} <small>PP</small></>:"Request a quotation"}</strong></div>
+              <div className="journey-proposition-top"><span>{journey.category}</span><strong>{journey.showPrice&&journey.priceMinor!==null?<>From US${(journey.priceMinor / 100).toLocaleString("en-US")}</>:"Request a quotation"}</strong></div>
               <h3>{journey.title}</h3>
               <p>{journey.summary}</p>
               <div className="journey-proposition-route">{journey.route}</div>
@@ -141,7 +143,7 @@ export default function Journey() {
                 <div className="journey-inclusions-heading">
                   <span className="eyebrow dark">{journey.showPrice?"ONE CLEAR PRICE":"A PRIVATE JOURNEY"}</span>
                   <strong>Journey details</strong>
-                  <p>{journey.showPrice?"Review what is included in this per-person journey price before making an enquiry.":"Explore the journey details, then request a personal quotation from our team."}</p>
+                  <p>{journey.showPrice?"Review the published starting price and what is included before making an enquiry.":"Explore the journey details, then request a personal quotation from our team."}</p>
                 </div>
                 <details>
                   <summary>View inclusions &amp; exclusions</summary>
@@ -197,7 +199,7 @@ export default function Journey() {
           {selectedPackage ? (
             <div className="form-section journey-selected-package">
               <label>Selected Rose journey</label>
-              <div className="journey-selection-line"><strong>{selectedJourney?.title}</strong><span>{selectedJourney?.showPrice&&selectedJourney.priceMinor!==null?"$"+(selectedJourney.priceMinor / 100).toLocaleString("en-US")+" pp":"Request a quotation"}</span></div>
+              <div className="journey-selection-line"><strong>{selectedJourney?.title}</strong><span>{selectedJourney?.showPrice&&selectedJourney.priceMinor!==null?"US$"+(selectedJourney.priceMinor / 100).toLocaleString("en-US"):"Request a quotation"}</span></div>
               <input type="hidden" name="startDate" value={selectedDeparture.split("|")[0]} />
               <input type="hidden" name="endDate" value={selectedDeparture.split("|")[1]} />
             </div>
@@ -278,6 +280,7 @@ export default function Journey() {
               rows={5}
               placeholder="Tell us about the kind of journey you have in mind — the experiences, pace, occasion, people travelling, or anything else that matters to you..."
             />
+            <InternationalPhoneField />
             <div className="form-row">
               <input name="name" required placeholder="Your name" />
               <input name="email" type="email" required placeholder="Email address" />

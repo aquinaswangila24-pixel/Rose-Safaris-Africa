@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/$/, "");
+const baseUrl = "https://rosesafarisafrica.com";
 
 const routes = [
   "/",
   "/about",
+  "/faq",
   "/experiences",
+  "/experiences/7-day-kenya-safari",
   "/experiences/wildlife-safaris",
   "/experiences/safari-and-beach",
   "/experiences/private-kenya-safaris",
@@ -31,6 +33,12 @@ const routes = [
   "/travel-guides/how-many-days-kenya-safari",
   "/travel-guides/kenya-safari-packing-list",
   "/travel-guides/first-time-kenya-safari",
+  "/travel-guides/great-migration-kenya",
+  "/travel-guides/big-five-kenya",
+  "/travel-guides/kenya-vs-tanzania-safari",
+  "/travel-guides/kenya-entry-requirements",
+  "/travel-guides/kenya-safari-itineraries",
+  "/travel-guides/kenya-beach-guide-diani-watamu-malindi",
   "/journey",
   "/luxury-lodges",
   "/contact",

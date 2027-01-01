@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
+import DestinationGuide from "@/components/destination-guide";
 import nairobiImage from "./Nairobi.jpg";
 import nairobiNationalPark from "./Nairobi National Park.jpg";
 import rubyNightclub from "./Ruby Nighclub.jpg";
 import nairobiNationalMuseum from "./Nairobi National Museum.jpg";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
-
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={
   title:"Nairobi Travel & Safaris | Private Kenya City Journeys",
   description:"Explore Nairobi with Rose Safaris Africa, from food, art and culture to wildlife and carefully considered city stays before or after your Kenya safari.",
@@ -50,5 +50,6 @@ export default function NairobiPage(){
     </section>
 
     <section className="dark-section section"><p className="eyebrow">DESIGN THE JOURNEY</p><h2>Nairobi can be<br/><em>the beginning, not the end.</em></h2><div className="lead"><p>Tell us what you want from the city and where you want to go next. We can shape Nairobi around safari, coast, nightlife, culture or a wider private Kenya journey.</p><Link className="button button-light" href="/journey">Plan your Nairobi journey →</Link></div></section>
+      <DestinationGuide slug="nairobi" />
   </main>;
 }

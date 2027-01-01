@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/require-admin";
+import { parseIsoDate } from "@/lib/journey-validation";
+
+
+function nairobiToday() {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  return new Date(`${parts}T00:00:00.000Z`);
+}
 
 export async function GET() {
   const auth = await requireAdmin();
@@ -15,11 +22,12 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const packageCode = typeof body.packageCode === "string" ? body.packageCode : "";
-    const startDate = new Date(body.startDate);
-    const endDate = new Date(body.endDate);
+    const startDate = parseIsoDate(body.startDate);
+    const endDate = parseIsoDate(body.endDate);
     const packageExists = await prisma.curatedJourney.findFirst({ where: { packageCode }, select: { packageCode: true } });
     if (!packageExists) return NextResponse.json({ error: "Select an active curated journey." }, { status: 400 });
-    if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime()) || endDate <= startDate) return NextResponse.json({ error: "Enter valid departure dates." }, { status: 400 });
+    if (!startDate || !endDate || endDate <= startDate) return NextResponse.json({ error: "Enter valid departure dates." }, { status: 400 });
+    if (startDate < nairobiToday()) return NextResponse.json({ error: "Departure date must be today or later in Nairobi time." }, { status: 400 });
     const departure = await prisma.curatedDeparture.create({ data: { packageCode, startDate, endDate } });
     return NextResponse.json({ departure }, { status: 201 });
   } catch (error) {
@@ -39,13 +47,16 @@ export async function PATCH(request: Request) {
     if (body.startDate !== undefined || body.endDate !== undefined) {
       const current = await prisma.curatedDeparture.findUnique({ where: { id: body.id } });
       if (!current) return NextResponse.json({ error: "Departure not found." }, { status: 404 });
-      const startDate = body.startDate !== undefined ? new Date(body.startDate) : current.startDate;
-      const endDate = body.endDate !== undefined ? new Date(body.endDate) : current.endDate;
-      if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime()) || endDate <= startDate) {
+      const parsedStart = body.startDate !== undefined ? parseIsoDate(body.startDate) : current.startDate;
+      const parsedEnd = body.endDate !== undefined ? parseIsoDate(body.endDate) : current.endDate;
+      if (!parsedStart || !parsedEnd || parsedEnd <= parsedStart) {
         return NextResponse.json({ error: "Enter valid departure dates." }, { status: 400 });
       }
-      data.startDate = startDate;
-      data.endDate = endDate;
+      if ((body.startDate !== undefined || body.endDate !== undefined) && parsedStart < nairobiToday()) {
+        return NextResponse.json({ error: "Departure date must be today or later in Nairobi time." }, { status: 400 });
+      }
+      data.startDate = parsedStart;
+      data.endDate = parsedEnd;
     }
     if (Object.keys(data).length === 0) return NextResponse.json({ error: "No changes supplied." }, { status: 400 });
     try {

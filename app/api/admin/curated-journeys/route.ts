@@ -18,7 +18,7 @@ function parse(body: Record<string, unknown>) {
   const showPrice = typeof body.showPrice === "boolean" ? body.showPrice : true;
   const inclusions = cleanList(body.inclusions);
   const exclusions = cleanList(body.exclusions);
-  if (!title || !category || !summary || !route || !priceMinor) return { error: "Complete the title, category, summary, route and a valid per-person price." as const };
+  if (!title || !category || !summary || !route || !priceMinor) return { error: "Complete the title, category, summary, route and a valid internal reference price." as const };
   return { data: { title, category, summary, route, priceMinor, showPrice, inclusions, exclusions } };
 }
 

@@ -17,6 +17,7 @@ export default function SiteNav({variant="full",backHref="/",backLabel="← Home
       <Link href="/kenya-safaris">Kenya Safaris</Link>
       <Link href="/destinations">Destinations</Link>
       <Link href="/experiences">Experiences</Link>
+      <Link href="/about">About</Link>
       <Link href="/travel-guides">Travel Guides</Link>
     </div>:<Link className="text-link dark-link nav-back-link" href={backHref}>{backLabel}</Link>}
     <div className="navlinks">

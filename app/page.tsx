@@ -10,8 +10,38 @@ export default function Home() {
   return <main>
     <SiteNav variant="full" />
     <section className="hero"><div className="hero-overlay"/><div className="hero-content"><p className="eyebrow">PRIVATE JOURNEYS · KENYA & AFRICA</p><h1>Kenya,<br/><em>on your terms.</em></h1><p className="hero-copy">Private vehicles. Personal service. Extraordinary experiences — planned around the way you want to travel.</p><div className="actions"><Link className="button button-light" href="/experiences">Explore experiences</Link><Link className="button button-outline" href="/journey">Design your journey</Link></div></div><div className="hero-caption">MAASAI MARA · KENYA</div></section>
+    <section className="section safari-starting-prices">
+      <div className="section-head"><div><p className="eyebrow dark">A PLACE TO BEGIN</p><h2>Safari journeys,<br/><em>with clear starting points.</em></h2></div><p className="lead">Choose a shared departure or a longer private journey. We confirm availability, accommodation and the final itinerary with you before booking.</p></div>
+      <div className="feature-grid">
+        <div><span>SHARED · ONE DAY</span><h3>Maasai Mara day trip</h3><p>A shared day in the Maasai Mara. Contact us for current departure details.</p><strong>From US$250</strong></div>
+        <div><span>SHARED · 3 DAYS / 2 NIGHTS</span><h3>Maasai Mara group safari</h3><p>A three-day, two-night shared Maasai Mara journey with return Land Cruiser transport, two nights’ full-board accommodation, two game drives and 1 litre of drinking water.</p><strong>From US$500</strong><p className="fine">Park entrance fees and balloon safaris are not included. The US$500 starting rate applies to this Maasai Mara offer. Shared and private journeys can also be arranged for Amboseli, Lake Nakuru and Kenya’s coast, with each route’s duration, inclusions and price confirmed separately.</p></div>
+        <div><span>PRIVATE · 7 DAYS / 6 NIGHTS</span><h3>Four-destination Kenya safari</h3><p>A private seven-day, six-night route through the Maasai Mara, Lake Nakuru, Lake Naivasha and Amboseli, with a professional driver-guide, private transport and curated stays.</p><strong>From US$3,000</strong><p><Link className="dark-link" href="/experiences/7-day-kenya-safari">Explore the seven-day itinerary →</Link></p></div>
+        <div><span>PRIVATE · 7 DAYS / 6 NIGHTS</span><h3>Kenya safari with bush flights</h3><p>A private seven-day, six-night four-region safari with bush flights, professional guiding and curated stays. The flight routing and final sequence are confirmed against availability.</p><strong>From US$5,500</strong><p><Link className="dark-link" href="/experiences/7-day-kenya-safari">View the road itinerary and discuss the flight option →</Link></p></div>
+      </div>
+      <p className="fine">All prices are starting rates, not final quotes. Park entrance fees and balloon safaris are excluded unless expressly stated in a written itinerary. Final pricing depends on dates, availability, accommodation and traveller requirements.</p>
+      <Link className="button button-dark" href="/journey">Plan My Trip →</Link>
+    </section>
     <div className="trust-strip"><span>Private journeys</span><span>Local coordination</span><span>Professional drivers</span><span>One seamless booking</span></div><section className="intro section"><p className="eyebrow dark">ROSE SAFARIS AFRICA</p><h2>Your journey.<br/><em>Our logistics.</em></h2><p className="lead">From the moment you arrive, we coordinate the details that make travel effortless — private transport, professional drivers, stays and memorable local experiences.</p><div className="feature-grid"><div><span>01</span><h3>Private transport</h3><p>Your own vehicle and professional driver, arranged around your itinerary.</p></div><div><span>02</span><h3>Curated stays</h3><p>Hotels, lodges and camps selected to suit your route and travel style.</p></div><div><span>03</span><h3>Local experiences</h3><p>Wildlife, food, culture, coast and adventure — combined your way.</p></div></div></section>
     <section id="destinations" className="dark-section section"><div className="section-head"><div><p className="eyebrow">EXPLORE KENYA</p><h2>Go where<br/><em>you feel drawn.</em></h2></div><div className="actions"><Link className="text-link" href="/kenya-safaris">Explore Kenya safaris →</Link><Link className="text-link" href="/destinations">All destinations →</Link><Link className="text-link" href="/experiences">All experiences →</Link></div></div><div className="destination-grid">{destinations.map((d)=><Link className="destination-card" href={d.href} key={d.name} style={{backgroundImage:"url("+d.image+")"}}><div><p>{d.type}</p><h3>{d.name}</h3><span>Explore {d.name} →</span></div></Link>)}</div></section>
+    <section className="section destination-discovery" aria-labelledby="destination-discovery-title">
+      <div className="section-head"><div><p className="eyebrow dark">EXPLORE BEYOND THE FIRST STOP</p><h2 id="destination-discovery-title">Eleven ways<br/><em>to discover Kenya.</em></h2></div><p className="lead">From the open plains of the Mara to the Indian Ocean coast and the quieter north, explore the regions that can shape your journey.</p></div>
+      <div className="feature-grid">
+        {[
+          ["Maasai Mara","Wildlife-rich plains and classic safari country.","/destinations/maasai-mara"],
+          ["Amboseli","Elephants, open skies and views towards Kilimanjaro.","/destinations/amboseli"],
+          ["Samburu","Northern landscapes and distinctive wildlife.","/destinations/samburu"],
+          ["Tsavo","Vast wilderness and red-earth country.","/destinations/tsavo"],
+          ["Laikipia","Conservancies, varied landscapes and quieter stays.","/destinations/laikipia"],
+          ["Lake Nakuru","Rift Valley scenery and important rhino habitat.","/destinations/lake-nakuru"],
+          ["Lake Naivasha","Freshwater landscapes and lakeside experiences.","/destinations/lake-naivasha"],
+          ["Nairobi","Urban culture, food, art and wildlife experiences.","/destinations/nairobi"],
+          ["Diani Coast","Indian Ocean beaches and coastal culture.","/destinations/diani"],
+          ["Watamu","Marine experiences and a relaxed coastal setting.","/destinations/watamu"],
+          ["Malindi","Swahili heritage and Indian Ocean stays.","/destinations/malindi"]
+        ].map(([name,description,href])=><div key={href}><h3>{name}</h3><p>{description}</p><Link className="text-link dark-link" href={href}>Explore {name} →</Link></div>)}
+      </div>
+      <p className="fine">Not sure which regions belong together? <Link className="dark-link" href="/about">Learn about our approach</Link> or <Link className="dark-link" href="/journey">tell us what you want from your trip</Link>.</p>
+    </section>
     <section id="how-it-works" className="process section"><div className="section-head"><div><p className="eyebrow dark">HOW IT WORKS</p><h2>Simple for you.<br/><em>Seamless behind the scenes.</em></h2></div></div><div className="steps">{["Tell us how you want to travel.","We design and confirm your itinerary.","Secure your journey online.","Arrive. We handle the details."].map((s,i)=><div className="step" key={s}><span>0{i+1}</span><h3>{s}</h3></div>)}</div></section>
     <section id="about" className="statement"><div><p className="eyebrow">THE ROSE APPROACH</p><h2>Not a package.<br/><em>A journey made yours.</em></h2><p>We combine the freedom of private travel with the reassurance of having one local team coordinating the moving parts.</p><Link className="button button-light" href="/contact">Contact Us</Link></div></section>
   </main>;

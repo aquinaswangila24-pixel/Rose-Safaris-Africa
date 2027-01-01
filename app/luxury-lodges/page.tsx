@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageGuide from "@/components/page-guide";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 
@@ -59,5 +60,6 @@ export default function LuxuryLodgesPage() {
     </section>
 
     <section className="statement"><div><p className="eyebrow">ROSE SAFARIS AFRICA</p><h2>Tell us what<br/><em>luxury means to you.</em></h2><p>Share your dates, destinations, group and preferences. We will use the brief to shape a considered Kenya journey and recommend stays available for your travel period.</p><Link className="button button-light" href="/journey">Design your journey →</Link></div></section>
+      <PageGuide id="luxury-lodges" />
   </main>;
 }
