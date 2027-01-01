@@ -194,8 +194,33 @@ export async function POST(request: Request) {
 
     if (eventType.startsWith("CUSTOMER.DISPUTE.")) {
       const disputeId = typeof resource.dispute_id === "string" ? resource.dispute_id : typeof resource.id === "string" ? resource.id : eventId;
+      if (eventType === "CUSTOMER.DISPUTE.RESOLVED") {
+        const resolved = await prisma.financeException.updateMany({
+          where: { entityType: "PayPalDispute", entityId: disputeId, status: "OPEN" },
+          data: { status: "RESOLVED", resolvedAt: new Date(), resolutionNote: "PayPal reported that the customer dispute was resolved.", lastDetectedAt: new Date() },
+        });
+        if (resolved.count === 0) {
+          await prisma.financeException.upsert({
+            where: { code_entityType_entityId: { code: "PAYPAL_DISPUTE_RESOLVED", entityType: "PayPalDispute", entityId: disputeId } },
+            create: {
+              code: "PAYPAL_DISPUTE_RESOLVED",
+              severity: "INFO",
+              status: "RESOLVED",
+              entityType: "PayPalDispute",
+              entityId: disputeId,
+              message: "PayPal reported that the customer dispute was resolved.",
+              details: { eventId, eventType, resource },
+              resolvedAt: new Date(),
+              resolutionNote: "Resolved by PayPal webhook.",
+            },
+            update: { status: "RESOLVED", resolvedAt: new Date(), lastDetectedAt: new Date(), details: { eventId, eventType, resource } },
+          });
+        }
+        await writeAuditLog({ action: "PAYPAL_DISPUTE_RESOLVED", entityType: "PayPalDispute", entityId: disputeId, metadata: { eventId, eventType } });
+        return NextResponse.json({ ok: true, resolved: true });
+      }
       await recordFinanceException({
-        code: `PAYPAL_${eventType.replace(/[^A-Z0-9]+/g, "_")}`,
+        code: "PAYPAL_DISPUTE_REVIEW",
         entityType: "PayPalDispute",
         entityId: disputeId,
         message: "A PayPal customer dispute requires review in the PayPal Resolution Centre.",
