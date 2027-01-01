@@ -4,7 +4,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 
 export const metadata: Metadata = {
-  title: "Luxury Lodges & Curated Stays in Kenya | Rose Safaris Africa",
+  title: "Luxury Lodges & Curated Stays in Kenya",
   description: "Discover carefully considered safari camps, lodges, city hotels and coastal stays across Kenya for a private journey.",
   alternates: { canonical: "/luxury-lodges" },
 };

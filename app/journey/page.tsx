@@ -3,7 +3,8 @@
 import SiteNav from "@/components/site-nav";
 import InternationalPhoneField from "@/components/international-phone-field";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { startingPackages } from "@/lib/starting-packages";
 
 declare global {
   interface Window {
@@ -13,7 +14,7 @@ declare global {
 }
 
 const interests = ["Wildlife", "Beaches", "Culture", "Food", "Dining & Nightlife", "Adventure", "Photography", "Relaxation"];
-const destinations = ["Nairobi", "Maasai Mara", "Amboseli", "Lake Nakuru", "Lake Naivasha", "Samburu", "Diani", "Mombasa", "Watamu", "Malindi", "Mount Kenya"];
+const destinations = ["Nairobi", "Maasai Mara", "Amboseli", "Lake Nakuru", "Lake Naivasha", "Samburu", "Laikipia", "Tsavo", "Diani", "Mombasa", "Watamu", "Malindi", "Mount Kenya"];
 const destinationExtras = ["Nightlife & Party", "I’m not sure — help me choose", "Other destination"];
 
 export default function Journey() {
@@ -26,6 +27,20 @@ export default function Journey() {
   const [journeys, setJourneys] = useState<{packageCode:string;title:string;priceMinor:number|null;showPrice:boolean;category:string;summary:string;route:string;inclusions:string[];exclusions:string[]}[]>([]);
   const [configuredJourneyCount, setConfiguredJourneyCount] = useState(0);
   const [fixedDepartures, setFixedDepartures] = useState<{packageCode:string;start:string;end:string;label:string}[]>([]);
+
+  const notesRef = useRef<HTMLTextAreaElement>(null);
+
+  // Arriving from a home page package: pre-fill the enquiry so the team knows which trip it is about.
+  useEffect(() => {
+    const trip = new URLSearchParams(window.location.search).get("trip");
+    const pkg = startingPackages.find((item) => item.slug === trip);
+    if (!pkg) return;
+    setSelected((s) => s.includes(pkg.destination) ? s : [...s, pkg.destination]);
+    if (notesRef.current && !notesRef.current.value) {
+      notesRef.current.value = `I’m interested in the ${pkg.title} (${pkg.length.toLowerCase()}, from ${pkg.price}).`;
+    }
+    document.getElementById("journey-form")?.scrollIntoView();
+  }, []);
 
   useEffect(() => {
     fetch("/api/curated-journeys").then((r) => r.json()).then((d) => {
@@ -276,6 +291,7 @@ export default function Journey() {
             <label htmlFor="journey-notes">Tell us about the journey you would like to have (optional)</label>
             <textarea
               id="journey-notes"
+              ref={notesRef}
               name="notes"
               rows={5}
               placeholder="Tell us about the kind of journey you have in mind — the experiences, pace, occasion, people travelling, or anything else that matters to you..."

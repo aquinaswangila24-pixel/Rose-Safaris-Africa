@@ -1,7 +1,15 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import SiteNav from "@/components/site-nav";
+
+export const metadata: Metadata = {
+  title: "Booking & Payment Policy",
+  description: "Rose Safaris Africa deposits, balance due dates, payment methods, currency and bank charges, and how payments are confirmed.",
+  alternates: { canonical: "/payment-policy" },
+};
+
 
 export default function Page() {
- return <main><nav className="nav solid"><Link className="brand" href="/">ROSE <span>SAFARIS AFRICA</span></Link><Link className="text-link dark-link" href="/">← Home</Link></nav><section className="legal-page"><p className="eyebrow dark">CUSTOMER INFORMATION</p><h1>Booking & Payment Policy</h1><p className="legal-lead">How quotes become confirmed journeys and how payments are handled.</p>
+ return <main><SiteNav variant="back" /><section className="legal-page"><p className="eyebrow dark">CUSTOMER INFORMATION</p><h1>Booking & Payment Policy</h1><p className="legal-lead">How quotes become confirmed journeys and how payments are handled.</p>
  <h2>1. Quote validity</h2><p>Unless a quote states otherwise, a quotation is valid for 7 days. Prices and availability are not guaranteed until the required payment has been received and booking confirmation has been issued.</p>
  <h2>2. Standard payment schedule</h2><p>The standard booking deposit is 30% of the total booking price. The remaining balance is due 60 days before departure. Bookings made within 60 days of departure normally require full payment.</p>
  <h2>3. Payment methods</h2><p>Available payment methods are shown during the booking process or in the booking confirmation. Online card payments may be processed through our hosted payment provider. Payment transaction references may be retained for reconciliation and customer support.</p>

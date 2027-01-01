@@ -1,6 +1,12 @@
 import SiteNav from "@/components/site-nav";
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+import { maraPackages, parkPackages } from "@/lib/starting-packages";
+import nightlifeImage from "@/app/destinations/nairobi/Ruby Nighclub.jpg";
 import nairobiImage from "@/app/destinations/nairobi/Nairobi.jpg";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 const destinations = [
   { name: "Maasai Mara", type: "Wildlife · Safari · Photography", href: "/destinations/maasai-mara", image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85" },
   { name: "Diani Coast", type: "Ocean · Culture · Relaxation", href: "/destinations/diani", image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=85" },
@@ -12,11 +18,17 @@ export default function Home() {
     <section className="hero"><div className="hero-overlay"/><div className="hero-content"><p className="eyebrow">PRIVATE JOURNEYS · KENYA & AFRICA</p><h1>Kenya,<br/><em>on your terms.</em></h1><p className="hero-copy">Private vehicles. Personal service. Extraordinary experiences — planned around the way you want to travel.</p><div className="actions"><Link className="button button-light" href="/experiences">Explore experiences</Link><Link className="button button-outline" href="/journey">Design your journey</Link></div></div><div className="hero-caption">MAASAI MARA · KENYA</div></section>
     <section className="section safari-starting-prices">
       <div className="section-head"><div><p className="eyebrow dark">A PLACE TO BEGIN</p><h2>Safari journeys,<br/><em>with clear starting points.</em></h2></div><p className="lead">Choose a shared departure or a longer private journey. We confirm availability, accommodation and the final itinerary with you before booking.</p></div>
-      <div className="feature-grid">
-        <div><span>SHARED · ONE DAY</span><h3>Maasai Mara day trip</h3><p>A shared day in the Maasai Mara. Contact us for current departure details.</p><strong>From US$250</strong><p><Link className="button button-dark" style={{marginTop:18}} href="/journey">Enquire about this trip →</Link></p></div>
-        <div><span>SHARED · 3 DAYS / 2 NIGHTS</span><h3>Maasai Mara group safari</h3><p>A three-day, two-night shared Maasai Mara journey with return Land Cruiser transport, two nights’ full-board accommodation, two game drives and 1 litre of drinking water.</p><strong>From US$500</strong><p><Link className="button button-dark" style={{marginTop:18}} href="/journey">Enquire about this trip →</Link></p><p className="fine">Park entrance fees and balloon safaris are not included. The US$500 starting rate applies to this Maasai Mara offer. Shared and private journeys can also be arranged for Amboseli, Lake Nakuru and Kenya’s coast, with each route’s duration, inclusions and price confirmed separately.</p></div>
+      <div className="feature-grid package-grid">
+        {maraPackages.map((pkg)=><div key={pkg.slug}><h3>{pkg.title}</h3><p>{pkg.summary}</p><strong>From {pkg.price}</strong><p><Link className="button button-dark" style={{marginTop:18}} href={`/journey?trip=${pkg.slug}`}>Enquire about this trip →</Link></p></div>)}
         <div><span>PRIVATE · 7 DAYS / 6 NIGHTS</span><h3>Four-destination Kenya safari</h3><p>A private seven-day, six-night route through the Maasai Mara, Lake Nakuru, Lake Naivasha and Amboseli, with a professional driver-guide, private transport and curated stays.</p><strong>From US$3,000</strong><p><Link className="button button-dark" style={{marginTop:18}} href="/experiences/7-day-kenya-safari">Explore itinerary →</Link></p></div>
         <div><span>PRIVATE · 7 DAYS / 6 NIGHTS</span><h3>Kenya safari with bush flights</h3><p>A private seven-day, six-night four-region safari with bush flights, professional guiding and curated stays. The flight routing and final sequence are confirmed against availability.</p><strong>From US$5,500</strong><p><Link className="button button-dark" style={{marginTop:18}} href="/experiences/7-day-kenya-safari">Explore itinerary & flight option →</Link></p></div>
+      </div>
+      <div className="park-packages">
+        <p className="eyebrow dark">MORE PARKS</p>
+        <h3 className="park-packages-title">Shared safaris across Kenya’s parks</h3>
+        <div className="feature-grid">
+          {parkPackages.map((pkg)=><div key={pkg.slug}><p className="package-length">{pkg.length}</p><h3>{pkg.title}</h3><p>{pkg.summary}</p><strong>From {pkg.price} per person</strong><p><Link className="button button-dark" style={{marginTop:18}} href={`/journey?trip=${pkg.slug}`}>Plan this trip →</Link></p><Link className="text-link dark-link" href={pkg.guideHref}>About {pkg.destination} →</Link></div>)}
+        </div>
       </div>
       <p className="fine">All prices are starting rates, not final quotes. Park entrance fees and balloon safaris are excluded unless expressly stated in a written itinerary. Final pricing depends on dates, availability, accommodation and traveller requirements.</p>
       <Link className="button button-dark" href="/journey">Plan My Trip →</Link>
@@ -41,6 +53,12 @@ export default function Home() {
         ].map(([name,description,href])=><div key={href}><h3>{name}</h3><p>{description}</p><Link className="text-link dark-link" href={href}>Explore {name} →</Link></div>)}
       </div>
       <p className="fine">Not sure which regions belong together? <Link className="dark-link" href="/about">Learn about our approach</Link> or <Link className="dark-link" href="/journey">tell us what you want from your trip</Link>.</p>
+    </section>
+    <section className="dark-section section" aria-labelledby="home-nightlife-title">
+      <div className="nightlife-feature">
+        <Image src={nightlifeImage} alt="Nairobi nightlife at Ruby nightclub" sizes="(max-width:800px) 86vw, 42vw" />
+        <div><p className="eyebrow">NAIROBI & THE COAST</p><h2 id="home-nightlife-title">Kenya<br/><em>after dark.</em></h2><p>Dinner, rooftops, live music and clubs, with transport, food and drinks arranged around your group. Nights out start from US$200 per day, or from US$500 with a private car and personal driver.</p><div className="actions"><Link className="button button-light" href="/experiences/nightlife-and-party">Explore nightlife packages →</Link></div></div>
+      </div>
     </section>
     <section id="how-it-works" className="process section"><div className="section-head"><div><p className="eyebrow dark">HOW IT WORKS</p><h2>Simple for you.<br/><em>Seamless behind the scenes.</em></h2></div></div><div className="steps">{["Tell us how you want to travel.","We design and confirm your itinerary.","Secure your journey online.","Arrive. We handle the details."].map((s,i)=><div className="step" key={s}><span>0{i+1}</span><h3>{s}</h3></div>)}</div></section>
     <section id="about" className="statement"><div><p className="eyebrow">THE ROSE APPROACH</p><h2>Not a package.<br/><em>A journey made yours.</em></h2><p>We combine the freedom of private travel with the reassurance of having one local team coordinating the moving parts.</p><Link className="button button-light" href="/contact">Contact Us</Link></div></section>

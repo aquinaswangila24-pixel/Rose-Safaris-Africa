@@ -43,6 +43,7 @@ export default function DianiPage(){
     <section className="section"><div className="section-head"><div><p className="eyebrow dark">PLANNING THE COAST</p><h2>Make room for<br/><em>the slower chapter.</em></h2></div></div><div className="lead">
       <p>The right balance depends on how much time you have and whether the coast is the main event or the final chapter after safari. Consider leaving enough unplanned time for the destination rather than filling every day with activities.</p>
       <p>For a combined route, Diani pairs naturally with wildlife-focused destinations such as the <Link className="dark-link" href="/destinations/maasai-mara">Maasai Mara</Link> or <Link className="dark-link" href="/destinations/amboseli">Amboseli</Link>, with Nairobi useful as an arrival or departure point.</p>
+      <p>For dinner, beach bars and music after dark, see our <Link className="dark-link" href="/experiences/nightlife-and-party">nightlife packages</Link> for Diani and the rest of the coast.</p>
     </div></section>
 
     <section className="dark-section section"><p className="eyebrow">KENYA, CONNECTED</p><h2>Wildlife first.<br/><em>Or coast first.</em></h2><div className="lead"><p>Tell us how you want the journey to feel and how much time you have. We can shape the balance between safari, city and coast.</p><Link className="button button-light" href="/journey">Plan a Diani journey →</Link></div></section>

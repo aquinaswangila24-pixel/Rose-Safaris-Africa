@@ -4,7 +4,7 @@ import SiteNav from "@/components/site-nav";
 
 const siteUrl = "https://rosesafarisafrica.com";
 export const metadata: Metadata = {
-  title: "Kenya Safari Travel Guides | Rose Safaris Africa",
+  title: "Kenya Safari Travel Guides",
   description: "Practical Kenya safari travel guides covering timing, planning, destinations and how to shape a private journey.",
   alternates: { canonical: "/travel-guides" },
 };

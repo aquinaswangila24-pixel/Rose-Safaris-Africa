@@ -7,7 +7,6 @@ const siteUrl = "https://rosesafarisafrica.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
   title: {
     default: "Rose Safaris Africa | Private Kenya Safaris & Bespoke Journeys",
     template: "%s | Rose Safaris Africa",
