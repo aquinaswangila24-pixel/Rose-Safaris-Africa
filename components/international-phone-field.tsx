@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import countries from "@/lib/country-calling-codes.json";
 
 type Country = { name: string; iso2: string; dialCode: string };
@@ -8,6 +8,7 @@ type Country = { name: string; iso2: string; dialCode: string };
 export default function InternationalPhoneField() {
   const options = useMemo(() => countries as Country[], []);
   const kenya = options.find((item) => item.iso2 === "KE")!;
+  const countryInput = useRef<HTMLInputElement>(null);
   const [country, setCountry] = useState<Country>(kenya);
   const [countrySearch, setCountrySearch] = useState(`${kenya.name} (${kenya.dialCode})`);
   const [countryValid, setCountryValid] = useState(true);
@@ -35,6 +36,7 @@ export default function InternationalPhoneField() {
     setCountry(selected);
     setCountrySearch(`${selected.name} (${selected.dialCode})`);
     setCountryValid(true);
+    if (countryInput.current) countryInput.current.setCustomValidity("");
     setShowOptions(false);
   }
 
@@ -50,6 +52,7 @@ export default function InternationalPhoneField() {
         options.filter((candidate) => candidate.dialCode.toLocaleLowerCase() === query).length === 1)
     );
     if (exact) chooseCountry(exact);
+    else countryInput.current?.setCustomValidity("Select a country from the results before submitting.");
   }
 
   return (
@@ -58,6 +61,7 @@ export default function InternationalPhoneField() {
       <div className="form-row">
         <div className="phone-country-picker">
           <input
+            ref={countryInput}
             id="journey-phone-country"
             type="search"
             autoComplete="off"
@@ -70,7 +74,10 @@ export default function InternationalPhoneField() {
             value={countrySearch}
             onFocus={() => setShowOptions(true)}
             onChange={(event) => searchCountry(event.target.value)}
-            onBlur={() => window.setTimeout(() => setShowOptions(false), 120)}
+            onBlur={(event) => {
+              const next = event.relatedTarget;
+              if (!(next instanceof Node) || !event.currentTarget.parentElement?.contains(next)) setShowOptions(false);
+            }}
             required
           />
           {showOptions && filteredOptions.length > 0 && (
