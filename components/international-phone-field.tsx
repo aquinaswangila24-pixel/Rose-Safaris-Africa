@@ -20,7 +20,7 @@ export default function InternationalPhoneField() {
     const query = value.trim().toLocaleLowerCase();
     const exactLabel = options.find((item) => `${item.name} (${item.dialCode})`.toLocaleLowerCase() === query);
     const exactCode = options.find((item) => item.dialCode.toLocaleLowerCase() === query);
-    const codePrefix = /^\\+\\d+$/.test(query)
+    const codePrefix = /^\+\d+$/.test(query)
       ? options.filter((item) => query.startsWith(item.dialCode)).sort((a, b) => b.dialCode.length - a.dialCode.length)[0]
       : undefined;
     const countryName = options.find((item) => item.name.toLocaleLowerCase() === query);
