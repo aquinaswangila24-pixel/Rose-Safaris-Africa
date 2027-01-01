@@ -3,7 +3,7 @@ import PageGuide from "@/components/page-guide";
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Kenya Honeymoon Safaris | Private Romantic Journeys",description:"Plan a private Kenya honeymoon combining safari, beautiful stays, the coast and unhurried time together.",alternates:{canonical:"/experiences/honeymoon-safaris"}};
 const images=[
  {src:"./Eden Village Beaches.jpg",alt:"Eden Village beach in Watamu",label:"WATAMU"},
