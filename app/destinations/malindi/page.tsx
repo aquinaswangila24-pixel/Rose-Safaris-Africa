@@ -4,7 +4,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import DestinationGuide from "@/components/destination-guide";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Malindi Beach Holidays | Private Kenya Coast Journeys",description:"Discover Malindi through Indian Ocean days, Swahili coastal character, marine experiences and carefully considered stays.",alternates:{canonical:"/destinations/malindi"}};
 
 const accommodation=[
