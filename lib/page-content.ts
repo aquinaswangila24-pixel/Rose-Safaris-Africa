@@ -591,7 +591,7 @@ export const pageContent: Record<string, PageContent> = {
             ["Time zone", "East Africa Time (UTC+3), with no daylight saving"],
             ["Electricity", "240V, 50Hz, with UK-style three-pin (Type G) sockets"],
             ["Connectivity", "Good mobile coverage in towns, patchier in parks and remote camps"],
-            ["Entry", "Most visitors need an eTA. See our entry requirements guide"],
+            ["Entry", "eTA requirements depend on nationality and circumstances. Eligible non-Kenyan visitors also need prescribed inbound travel health insurance unless exempt. See our entry requirements guide."],
           ],
         },
       },
@@ -745,10 +745,11 @@ export const siteFaqGroups: { title: string; items: FaqItem[] }[] = [
   {
     title: "Entry, health and safety",
     items: [
-      { q: "Do I need a visa for Kenya?", a: "Most visitors apply online for an Electronic Travel Authorisation (eTA) before travelling. Check the official portal for your nationality." },
+      { q: "Do I need a visa for Kenya?", a: "Entry authorisation depends on your nationality and circumstances. Check the official Kenyan eTA portal for the current requirements that apply to your passport and itinerary." },
+      { q: "Is inbound travel health insurance mandatory for Kenya?", a: "From 5 October 2026, eligible non-Kenyan travellers entering Kenya for less than 12 months must obtain the prescribed Kenyan inbound travel health insurance unless exempt. Each eligible traveller, including children, needs individual cover. Existing foreign travel insurance does not replace this requirement. Confirm exemptions and arrange cover through the official eTA or eCitizen insurance portal before departure." },
       { q: "Do I need vaccinations?", a: "Requirements depend on where you travel from and your health. A yellow fever certificate may be required if you arrive from an affected country, and a doctor or travel clinic can advise on malaria prevention and routine vaccinations." },
       { q: "Is Kenya safe?", a: "Safari tourism is well established and most visitors have trouble-free trips. Check your government’s travel advice and use trusted transport." },
-      { q: "Do I need travel insurance?", a: "Yes, we strongly recommend comprehensive insurance covering medical treatment, evacuation, cancellation and baggage." },
+      { q: "Should I also buy comprehensive travel insurance?", a: "Yes. In addition to any mandatory Kenyan inbound travel health insurance that applies to you, we recommend comprehensive cover for cancellation, baggage, medical treatment and evacuation." },
     ],
   },
   {
