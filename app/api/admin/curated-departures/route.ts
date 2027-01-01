@@ -1,12 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/require-admin";
+import { parseIsoDate } from "@/lib/journey-validation";
 
-function parseDate(value: unknown) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
-  const date = new Date(`${value}T00:00:00.000Z`);
-  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? undefined : date;
-}
 
 function nairobiToday() {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -26,8 +22,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const packageCode = typeof body.packageCode === "string" ? body.packageCode : "";
-    const startDate = parseDate(body.startDate);
-    const endDate = parseDate(body.endDate);
+    const startDate = parseIsoDate(body.startDate);
+    const endDate = parseIsoDate(body.endDate);
     const packageExists = await prisma.curatedJourney.findFirst({ where: { packageCode }, select: { packageCode: true } });
     if (!packageExists) return NextResponse.json({ error: "Select an active curated journey." }, { status: 400 });
     if (!startDate || !endDate || endDate <= startDate) return NextResponse.json({ error: "Enter valid departure dates." }, { status: 400 });
@@ -51,8 +47,8 @@ export async function PATCH(request: Request) {
     if (body.startDate !== undefined || body.endDate !== undefined) {
       const current = await prisma.curatedDeparture.findUnique({ where: { id: body.id } });
       if (!current) return NextResponse.json({ error: "Departure not found." }, { status: 404 });
-      const parsedStart = body.startDate !== undefined ? parseDate(body.startDate) : current.startDate;
-      const parsedEnd = body.endDate !== undefined ? parseDate(body.endDate) : current.endDate;
+      const parsedStart = body.startDate !== undefined ? parseIsoDate(body.startDate) : current.startDate;
+      const parsedEnd = body.endDate !== undefined ? parseIsoDate(body.endDate) : current.endDate;
       if (!parsedStart || !parsedEnd || parsedEnd <= parsedStart) {
         return NextResponse.json({ error: "Enter valid departure dates." }, { status: 400 });
       }
