@@ -1,0 +1,207 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { verifyPayPalWebhook, getPayPalOrder } from "@/lib/paypal";
+import { settlePayment } from "@/lib/payment-settlement";
+import { assessBookingPaymentIntegrity } from "@/lib/booking-payment-integrity";
+import { writeAuditLog } from "@/lib/audit";
+import { queueNotification } from "@/lib/notifications";
+import { CANCELLATION_POLICY_PATH, CURRENT_CANCELLATION_POLICY_VERSION, CURRENT_TERMS_VERSION, TERMS_PATH } from "@/lib/policies";
+
+export const runtime = "nodejs";
+const MAX_WEBHOOK_BYTES = 256 * 1024;
+
+async function readBody(request: Request) {
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > MAX_WEBHOOK_BYTES) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > MAX_WEBHOOK_BYTES) { await reader.cancel(); return null; }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(bytes);
+}
+
+function minor(value: unknown) {
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed * 100) : null;
+}
+
+async function recordFinanceException(input: { code: string; entityType: string; entityId: string; bookingId?: string; message: string; details: unknown }) {
+  await prisma.financeException.upsert({
+    where: { code_entityType_entityId: { code: input.code, entityType: input.entityType, entityId: input.entityId } },
+    create: {
+      code: input.code,
+      severity: "HIGH",
+      status: "OPEN",
+      entityType: input.entityType,
+      entityId: input.entityId,
+      bookingId: input.bookingId,
+      message: input.message,
+      details: input.details as any,
+    },
+    update: { lastDetectedAt: new Date(), status: "OPEN", details: input.details as any, message: input.message },
+  });
+}
+
+export async function POST(request: Request) {
+  const raw = await readBody(request);
+  if (raw === null) return NextResponse.json({ error: "Webhook payload too large." }, { status: 413 });
+  let event: any;
+  try { event = JSON.parse(raw || "{}"); } catch { return NextResponse.json({ error: "Invalid webhook payload." }, { status: 400 }); }
+
+  try {
+    const verified = await verifyPayPalWebhook(request.headers, event);
+    if (!verified) return NextResponse.json({ error: "Invalid PayPal webhook signature." }, { status: 401 });
+
+    const eventType = typeof event.event_type === "string" ? event.event_type : "";
+    const eventId = typeof event.id === "string" ? event.id : "";
+    const resource = event.resource || {};
+
+    if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
+      const captureId = typeof resource.id === "string" ? resource.id : "";
+      const orderId = resource.supplementary_data?.related_ids?.order_id;
+      if (!captureId || typeof orderId !== "string") return NextResponse.json({ error: "Capture event is missing identifiers." }, { status: 400 });
+
+      const payment = await prisma.payment.findFirst({
+        where: { transactionId: orderId, provider: "PAYPAL" },
+        include: { booking: { include: { customer: true } } },
+      });
+      if (!payment) {
+        await recordFinanceException({ code: "PAYPAL_CAPTURE_UNMATCHED", entityType: "PayPalCapture", entityId: captureId, message: "A verified PayPal capture could not be matched to a local payment.", details: { eventId, orderId, captureId } });
+        return NextResponse.json({ ok: true, reviewRequired: true });
+      }
+
+      const order = await getPayPalOrder(orderId);
+      const unit = order.purchase_units?.[0];
+      const remoteAmount = minor(resource.amount?.value);
+      if (
+        order.status !== "COMPLETED" ||
+        unit?.custom_id !== payment.bookingId ||
+        unit?.invoice_id !== payment.id ||
+        String(unit?.amount?.currency_code || "").toUpperCase() !== payment.currency.toUpperCase() ||
+        String(unit?.amount?.value || "") !== (payment.amountMinor / 100).toFixed(2) ||
+        remoteAmount !== payment.amountMinor ||
+        String(resource.amount?.currency_code || "").toUpperCase() !== payment.currency.toUpperCase()
+      ) {
+        await recordFinanceException({ code: "PAYPAL_CAPTURE_MISMATCH", entityType: "Payment", entityId: payment.id, bookingId: payment.bookingId, message: "PayPal capture details do not match the booking payment ledger.", details: { eventId, orderId, captureId, remoteAmount, currency: resource.amount?.currency_code } });
+        return NextResponse.json({ ok: true, reviewRequired: true });
+      }
+
+      const result = await prisma.$transaction(async (tx) => {
+        const current = await tx.payment.findUnique({ where: { id: payment.id } });
+        if (!current) throw new Error("PAYMENT_NOT_FOUND");
+        if (current.status === "PAID") {
+          if (current.providerCaptureId && current.providerCaptureId !== captureId) throw new Error("CAPTURE_ID_MISMATCH");
+          return { duplicate: true, remainingMinor: 0, fullyPaid: false };
+        }
+        if (current.provider !== "PAYPAL" || current.transactionId !== orderId) throw new Error("PROVIDER_MISMATCH");
+        const booking = await tx.booking.findUnique({ where: { id: current.bookingId } });
+        if (!booking || booking.status === "CANCELLED") throw new Error("BOOKING_NOT_PAYABLE");
+        const paidPayments = await tx.payment.findMany({ where: { bookingId: booking.id, status: "PAID" }, select: { amountMinor: true, currency: true } });
+        const integrity = assessBookingPaymentIntegrity({
+          totalMinor: booking.totalMinor,
+          depositMinor: booking.depositMinor,
+          balanceMinor: booking.balanceMinor,
+          bookingCurrency: booking.currency,
+          paidPayments,
+        });
+        if (!integrity.ok) throw new Error(integrity.error);
+        const settled = settlePayment({
+          bookingTotalMinor: booking.totalMinor,
+          bookingDepositMinor: booking.depositMinor,
+          bookingBalanceMinor: booking.balanceMinor,
+          alreadyPaidMinor: integrity.paidMinor,
+          incomingAmountMinor: current.amountMinor,
+        });
+        await tx.payment.update({ where: { id: current.id }, data: { status: "PAID", providerCaptureId: captureId, receivedAt: resource.create_time ? new Date(resource.create_time) : new Date() } });
+        await tx.booking.update({ where: { id: booking.id }, data: { balanceMinor: settled.remainingMinor, status: settled.fullyPaid ? "CONFIRMED" : booking.status } });
+        return { duplicate: false, remainingMinor: settled.remainingMinor, fullyPaid: settled.fullyPaid };
+      }, { isolationLevel: "Serializable" });
+
+      if (!result.duplicate) {
+        const baseUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/$/, "");
+        const policyPayload = {
+          termsUrl: `${baseUrl}${TERMS_PATH}`,
+          cancellationUrl: `${baseUrl}${CANCELLATION_POLICY_PATH}`,
+          policyVersion: `Terms ${CURRENT_TERMS_VERSION}; Cancellation ${CURRENT_CANCELLATION_POLICY_VERSION}`,
+        };
+        await queueNotification({
+          type: "PAYMENT_RECEIVED",
+          recipientEmail: payment.booking.customer.email,
+          recipientName: payment.booking.customer.name,
+          subject: "Payment received by Rose Safaris Africa",
+          payload: { bookingReference: payment.booking.reference, remainingFormatted: `${payment.currency} ${(result.remainingMinor / 100).toFixed(2)}`, portalUrl: `${baseUrl}/account`, ...policyPayload },
+          dedupeKey: `PAYMENT_RECEIVED:${payment.id}`,
+        }).catch((error) => console.error("PayPal webhook notification error", error));
+        if (result.fullyPaid) {
+          await queueNotification({
+            type: "BOOKING_CONFIRMED",
+            recipientEmail: payment.booking.customer.email,
+            recipientName: payment.booking.customer.name,
+            subject: "Your Rose Safaris Africa booking is confirmed",
+            payload: { bookingReference: payment.booking.reference, portalUrl: `${baseUrl}/account`, ...policyPayload },
+            dedupeKey: `BOOKING_CONFIRMED:${payment.booking.id}`,
+          }).catch((error) => console.error("PayPal booking confirmation notification error", error));
+        }
+        await writeAuditLog({ action: "PAYPAL_PAYMENT_CAPTURED", entityType: "Payment", entityId: payment.id, metadata: { eventId, orderId, captureId, amountMinor: payment.amountMinor, currency: payment.currency } });
+      }
+      return NextResponse.json({ ok: true, duplicate: result.duplicate });
+    }
+
+    if (eventType === "PAYMENT.CAPTURE.DENIED" || eventType === "PAYMENT.CAPTURE.DECLINED") {
+      const orderId = resource.supplementary_data?.related_ids?.order_id;
+      if (typeof orderId === "string") {
+        await prisma.payment.updateMany({ where: { transactionId: orderId, provider: "PAYPAL", status: "PENDING" }, data: { status: "FAILED" } });
+      }
+      return NextResponse.json({ ok: true });
+    }
+
+    if (eventType === "PAYMENT.CAPTURE.REFUNDED" || eventType === "PAYMENT.CAPTURE.REVERSED") {
+      const captureId = typeof resource.id === "string" ? resource.id : event.resource?.supplementary_data?.related_ids?.capture_id;
+      if (typeof captureId === "string") {
+        const payment = await prisma.payment.findFirst({ where: { providerCaptureId: captureId }, include: { booking: true } });
+        if (payment) await recordFinanceException({
+          code: eventType === "PAYMENT.CAPTURE.REFUNDED" ? "PAYPAL_REFUND_WEBHOOK_REVIEW" : "PAYPAL_CAPTURE_REVERSAL",
+          entityType: "Payment",
+          entityId: payment.id,
+          bookingId: payment.bookingId,
+          message: eventType === "PAYMENT.CAPTURE.REFUNDED" ? "PayPal reports a capture refund; reconcile it against the approved refund ledger." : "PayPal reports a capture reversal; finance review is required.",
+          details: { eventId, captureId, resource },
+        });
+      }
+      return NextResponse.json({ ok: true, reviewRequired: true });
+    }
+
+    if (eventType.startsWith("CUSTOMER.DISPUTE.")) {
+      const disputeId = typeof resource.dispute_id === "string" ? resource.dispute_id : typeof resource.id === "string" ? resource.id : eventId;
+      await recordFinanceException({
+        code: `PAYPAL_${eventType.replace(/[^A-Z0-9]+/g, "_")}`,
+        entityType: "PayPalDispute",
+        entityId: disputeId,
+        message: "A PayPal customer dispute requires review in the PayPal Resolution Centre.",
+        details: { eventId, eventType, resource },
+      });
+      return NextResponse.json({ ok: true, reviewRequired: true });
+    }
+
+    // Approval and order lifecycle notifications are informational only.
+    // Payment settlement is deliberately based on a verified capture event.
+    return NextResponse.json({ ok: true, ignored: true, eventType });
+  } catch (error) {
+    console.error("PayPal webhook processing failed", { eventType: event.event_type, eventId: event.id, message: error instanceof Error ? error.message : "unknown" });
+    return NextResponse.json({ error: "Unable to process PayPal webhook." }, { status: 500 });
+  }
+}
