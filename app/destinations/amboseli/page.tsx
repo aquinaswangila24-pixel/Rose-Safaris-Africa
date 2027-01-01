@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
+import DestinationGuide from "@/components/destination-guide";
 import amboseliMountain from "./A view of mt. Kilmanjaro from Amboseli.jpg";
 import amboseliWildlife from "./Amboseli.webp";
 const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
@@ -20,4 +21,5 @@ export default function AmboseliPage(){const breadcrumb={"@context":"https://sch
 <div><Image src="/images/accommodation/amboseli/Tawi.jpg" alt="Tawi lodge near Amboseli" width={1200} height={800} style={{width:"100%",height:"auto",aspectRatio:"3/2",objectFit:"cover"}}/><span>STAY</span><h3>Tawi</h3><p>A private-feeling accommodation option to consider as part of the wider route, subject to availability.</p></div>
 </div></section>
 <section className="section"><div className="section-head"><div><p className="eyebrow dark">WHO IT SUITS</p><h2>A strong choice for<br/><em>space, scenery and wildlife.</em></h2></div></div><div className="lead"><p>Amboseli can work well for couples, families, photographers and first-time safari travellers who want a distinctive landscape without building the entire journey around one park. It can also provide a natural contrast to Nairobi, the Maasai Mara or the coast.</p><p>When planning the route, consider your arrival and departure times, the number of safari days you want and whether you prefer to move between regions or spend longer in fewer places.</p></div></section>
-<section className="dark-section section"><p className="eyebrow">DESIGN THE ROUTE</p><h2>Amboseli can stand alone<br/><em>or sit within a wider Kenya journey.</em></h2><div className="lead"><p>Explore <Link className="text-link" href="/destinations/maasai-mara">Maasai Mara</Link>, <Link className="text-link" href="/destinations/nairobi">Nairobi</Link> and the <Link className="text-link" href="/destinations/diani">Diani Coast</Link>, then tell us how you want the journey to feel.</p><Link className="button button-light" href="/journey">Plan an Amboseli safari →</Link></div></section></main>}
+<section className="dark-section section"><p className="eyebrow">DESIGN THE ROUTE</p><h2>Amboseli can stand alone<br/><em>or sit within a wider Kenya journey.</em></h2><div className="lead"><p>Explore <Link className="text-link" href="/destinations/maasai-mara">Maasai Mara</Link>, <Link className="text-link" href="/destinations/nairobi">Nairobi</Link> and the <Link className="text-link" href="/destinations/diani">Diani Coast</Link>, then tell us how you want the journey to feel.</p><Link className="button button-light" href="/journey">Plan an Amboseli safari →</Link></div></section>    <DestinationGuide slug="amboseli" />
+  </main>}
