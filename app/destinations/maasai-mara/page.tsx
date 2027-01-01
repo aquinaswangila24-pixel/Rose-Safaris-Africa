@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
+import DestinationGuide from "@/components/destination-guide";
 
 import maraSky from "./Dark sky at Maasai Mara.jpg";
 import maraElephants from "./Herd-of-elephants-at-maasai-mara.jpg";
@@ -67,5 +68,6 @@ export default function MaasaiMaraPage(){
     </div></section>
 
     <section className="statement"><div><p className="eyebrow">ROSE SAFARIS AFRICA</p><h2>Maasai Mara,<br/><em>your way.</em></h2><p>Tell us when you would like to travel, who is coming and what you hope to experience. We will use that brief to shape the journey and recommend stays subject to availability.</p><Link className="button button-light" href="/journey">Plan a Maasai Mara safari</Link></div></section>
+      <DestinationGuide slug="maasai-mara" />
   </main>
 }
