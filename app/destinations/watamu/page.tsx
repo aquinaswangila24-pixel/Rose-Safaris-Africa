@@ -5,7 +5,7 @@ import SiteNav from "@/components/site-nav";
 import DestinationGuide from "@/components/destination-guide";
 import watamuCoast from "./📍Cristal Bay, Watamu, Kenya.jpg";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Watamu Beach Holidays | Private Kenya Coast Journeys",description:"Plan a private Watamu coastal journey around beaches, marine experiences, local character and carefully considered boutique stays.",alternates:{canonical:"/destinations/watamu"}};
 
 const accommodation=[
