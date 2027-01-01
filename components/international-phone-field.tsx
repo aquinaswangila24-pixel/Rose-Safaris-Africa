@@ -5,6 +5,14 @@ import countries from "@/lib/country-calling-codes.json";
 
 type Country = { name: string; iso2: string; dialCode: string };
 
+function normalizeSearch(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase()
+    .trim();
+}
+
 export default function InternationalPhoneField() {
   const options = useMemo(() => countries as Country[], []);
   const kenya = options.find((item) => item.iso2 === "KE")!;
@@ -16,15 +24,20 @@ export default function InternationalPhoneField() {
   const [nationalNumber, setNationalNumber] = useState("");
 
   const filteredOptions = useMemo(() => {
-    const query = countrySearch.trim().toLocaleLowerCase();
-    if (!query || query === `${country.name} (${country.dialCode})`.toLocaleLowerCase()) {
-      return options.slice(0, 8);
-    }
-    return options.filter((item) =>
-      item.name.toLocaleLowerCase().includes(query) ||
-      item.iso2.toLocaleLowerCase() === query ||
-      item.dialCode.toLocaleLowerCase().startsWith(query)
-    ).slice(0, 8);
+    const query = normalizeSearch(countrySearch);
+    const selectedLabel = normalizeSearch(`${country.name} (${country.dialCode})`);
+    if (!query || query === selectedLabel) return options;
+
+    const digits = query.replace(/[^0-9]/g, "");
+    return options.filter((item) => {
+      const name = normalizeSearch(item.name);
+      const iso2 = item.iso2.toLocaleLowerCase();
+      const dialDigits = item.dialCode.replace(/[^0-9]/g, "");
+      return name.includes(query) ||
+        iso2 === query ||
+        iso2.startsWith(query) ||
+        (digits.length > 0 && dialDigits.startsWith(digits));
+    });
   }, [countrySearch, country, options]);
 
   const digits = nationalNumber.replace(/[^0-9]/g, "");
@@ -44,15 +57,18 @@ export default function InternationalPhoneField() {
     setCountrySearch(value);
     setCountryValid(false);
     setShowOptions(true);
-    const query = value.trim().toLocaleLowerCase();
-    const exact = options.find((item) =>
-      `${item.name} (${item.dialCode})`.toLocaleLowerCase() === query ||
-      item.name.toLocaleLowerCase() === query ||
-      (item.dialCode.toLocaleLowerCase() === query &&
-        options.filter((candidate) => candidate.dialCode.toLocaleLowerCase() === query).length === 1)
+    const query = normalizeSearch(value);
+    const digitsQuery = query.replace(/[^0-9]/g, "");
+    const exactMatches = options.filter((item) =>
+      normalizeSearch(item.name) === query ||
+      item.iso2.toLocaleLowerCase() === query ||
+      (digitsQuery.length > 0 && item.dialCode.replace(/[^0-9]/g, "") === digitsQuery)
     );
-    if (exact) chooseCountry(exact);
-    else countryInput.current?.setCustomValidity("Select a country from the results before submitting.");
+    if (exactMatches.length === 1) {
+      chooseCountry(exactMatches[0]);
+    } else if (countryInput.current) {
+      countryInput.current.setCustomValidity("Select a country from the results before submitting.");
+    }
   }
 
   return (
@@ -80,9 +96,9 @@ export default function InternationalPhoneField() {
             }}
             required
           />
-          {showOptions && filteredOptions.length > 0 && (
+          {showOptions && (
             <ul id="journey-phone-country-options" className="phone-country-options" role="listbox">
-              {filteredOptions.map((item) => (
+              {filteredOptions.length > 0 ? filteredOptions.map((item) => (
                 <li key={item.iso2}>
                   <button
                     type="button"
@@ -94,7 +110,11 @@ export default function InternationalPhoneField() {
                     <span>{item.name}</span><strong>{item.dialCode}</strong>
                   </button>
                 </li>
-              ))}
+              )) : (
+                <li className="phone-country-empty" role="option" aria-disabled="true">
+                  No matching country. Try its full name, two-letter code, or calling code.
+                </li>
+              )}
             </ul>
           )}
         </div>
@@ -112,7 +132,7 @@ export default function InternationalPhoneField() {
       </div>
       <input type="hidden" name="phone" value={internationalNumber} />
       <p id="journey-phone-help" className="fine">
-        Kenya is selected by default. Search for any country or calling code to change it. Your number is saved in international format ({country.dialCode}).
+        Kenya is selected by default. Search by country name, ISO code, or calling code (for example, United Kingdom, GB, or +44). Your number is saved in international format ({country.dialCode}).
       </p>
       {!countryValid && <p className="form-message" role="status">Select a country from the results before submitting.</p>}
     </div>
