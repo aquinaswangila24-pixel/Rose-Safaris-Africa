@@ -5,7 +5,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import wildTsavo from "./Wild-Tsavo.webp";
 import lewaLaikipia from "./Lewa Wilderness Laikipia.jpg";
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Kenya Wildlife Safaris | Private Safari Journeys",description:"Explore private Kenya wildlife safaris designed around wildlife viewing, landscapes, photography and your preferred pace.",alternates:{canonical:"/experiences/wildlife-safaris"}};
 export default function WildlifeSafaris(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Experiences",item:siteUrl+"/experiences"},{"@type":"ListItem",position:3,name:"Wildlife Safaris",item:siteUrl+"/experiences/wildlife-safaris"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
 <section className="page-hero"><p className="eyebrow dark">KENYA WILDLIFE SAFARIS</p><h1>Follow the wild.<br/><em>Keep your own pace.</em></h1><p>Private wildlife journeys across Kenya, shaped around the places, landscapes and experiences you want to spend time with.</p></section>
