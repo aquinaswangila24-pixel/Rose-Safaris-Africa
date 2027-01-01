@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const submittedName = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
     const submittedEmail = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     const submittedPhone = typeof body.phone === "string" ? body.phone.replace(/[\s().-]/g, "").slice(0, 20) : "";
-    if (submittedPhone && !/^\+[1-9]\d{7,14}$/.test(submittedPhone)) {
+    if (!submittedPhone || !/^\+[1-9]\d{7,14}$/.test(submittedPhone)) {
       return NextResponse.json({ error: "Enter a valid international phone number, including its country calling code." }, { status: 400 });
     }
     const email = session?.user?.email?.trim().toLowerCase() || submittedEmail;
@@ -64,15 +64,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Your journey request must use the email address on your account." }, { status: 403 });
     }
 
-    if ((body.startDate ?? body.arrival) && !startDate || (body.endDate ?? body.departure) && !endDate) {
-      return NextResponse.json({ error: "Travel dates must be valid." }, { status: 400 });
+    if (!startDate || !endDate) {
+      return NextResponse.json({ error: "Choose both your arrival and departure dates." }, { status: 400 });
     }
 
-    if (startDate && endDate && endDate < startDate) {
+    if (endDate < startDate) {
       return NextResponse.json({ error: "Travel end date cannot be before the start date." }, { status: 400 });
     }
 
-    if (body.guests !== undefined && normalizedGuests === undefined) {
+    if (normalizedGuests === undefined) {
       return NextResponse.json({ error: "Guest count must be a whole number between 1 and 100." }, { status: 400 });
     }
 
@@ -171,7 +171,7 @@ export async function POST(request: Request) {
       },
     });
 
-    const siteUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/+$/, "");
+    const siteUrl = "https://rosesafarisafrica.com";
     const portalUrl = new URL("/account", siteUrl).toString();
     const adminUrl = new URL("/admin/enquiries", siteUrl).toString();
     const travelDates = startDate
