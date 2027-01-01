@@ -6,7 +6,7 @@ import lakeNaivashaFlamingosImage from "./Lake Naivasha  pink flamingos.jpg";
 import SiteNav from "@/components/site-nav";
 import DestinationGuide from "@/components/destination-guide";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Lake Naivasha Escapes | Private Kenya Rift Valley Journeys",description:"Plan a private Lake Naivasha stay around the Rift Valley landscape, lake experiences, wildlife and carefully considered accommodation.",alternates:{canonical:"/destinations/lake-naivasha"}};
 
 export default function LakeNaivashaPage(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Destinations",item:siteUrl+"/destinations"},{"@type":"ListItem",position:3,name:"Lake Naivasha",item:siteUrl+"/destinations/lake-naivasha"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
