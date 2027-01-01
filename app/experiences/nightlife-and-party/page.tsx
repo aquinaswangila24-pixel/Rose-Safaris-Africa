@@ -95,7 +95,7 @@ export default function NightlifeParty() {
     <section className="section">
       <div className="section-head"><div><p className="eyebrow dark">PERSONAL SECURITY & PEACE OF MIND</p><h2>Additional support,<br /><em>when it is appropriate.</em></h2></div></div>
       <div className="lead">
-        <p>Some guests ask for an additional level of personal support, particularly for private events, high-profile visits or complex group arrangements. On request, we can discuss coordinating vetted personal security or bodyguard services through appropriate providers. These arrangements require advance notice and a separate discussion of the locations, schedule, group needs and service scope.</p>
+        <p>Some guests ask for an additional level of personal support, particularly for private events, high-profile visits or complex group arrangements. On request, we can discuss coordinating specialist personal security or bodyguard services through appropriate providers. These arrangements require advance notice and a separate discussion of the locations, schedule, group needs and service scope.</p>
         <p>Security personnel are not included by default in either published nightlife package, and availability cannot be assumed until confirmed. We will identify what is and is not covered in the written proposal. We do not present security as a substitute for sensible precautions, venue rules or local guidance.</p>
       </div>
     </section>
