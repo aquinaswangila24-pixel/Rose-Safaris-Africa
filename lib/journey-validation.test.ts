@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isValidE164Phone, parseGuestCount, parseIsoDate } from "@/lib/journey-validation";
+import { isValidE164Phone, parseGuestCount, parseIsoDate } from "./journey-validation";
 
 test("parseIsoDate accepts real ISO calendar dates", () => {
   assert.equal(parseIsoDate("2028-02-29")?.toISOString(), "2028-02-29T00:00:00.000Z");
