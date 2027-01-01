@@ -554,13 +554,13 @@ export const guides: Guide[] = [
       "What visitors need to enter Kenya: the Electronic Travel Authorisation (eTA), passport validity, yellow fever certificate and travel insurance. Check official sources before travelling.",
     listing: "eTA, passport validity, vaccinations and what to check before flying.",
     lead:
-      "Most visitors need an Electronic Travel Authorisation (eTA) before travelling to Kenya. Rules change, so always confirm the current requirements with official sources before you book flights.",
+      "Entry authorisation requirements depend on nationality and travel circumstances. Check Kenya’s official eTA guidance for your passport and itinerary before booking or travelling.",
     published: "2026-01-15",
     modified: "2026-12-17",
     sections: [
       {
         h2: "Electronic Travel Authorisation (eTA)",
-        p: ["Kenya replaced its visa-on-arrival system with an online eTA for most nationalities, and visitors should apply through the official government portal before travel. Citizens of some countries, including members of the East African Community, are exempt. Fees, processing times and exemptions can change, so check the official portal for the latest information and avoid unofficial websites."],
+        p: ["Kenya uses an Electronic Travel Authorisation (eTA) process for many visitors, but exemptions and requirements depend on nationality and travel circumstances. Check the official government portal for the current rules that apply to your passport and itinerary, including fees and processing times. Use the official portal rather than an intermediary website."],
       },
       {
         h2: "Passport requirements",
@@ -591,7 +591,7 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
-      { q: "Do I need a visa for Kenya?", a: "Most visitors now apply for an eTA online before travelling, instead of getting a visa on arrival. Check the official government portal for your nationality." },
+      { q: "Do I need a visa for Kenya?", a: "Entry authorisation depends on your nationality and circumstances. Check the official Kenyan eTA portal for the current requirements that apply to your passport and itinerary." },
       { q: "Do I need a yellow fever vaccination?", a: "It may be required if you are arriving from, or have recently been in, a country where yellow fever occurs. Check current requirements with your doctor and the official sources." },
       { q: "When should I apply for the eTA?", a: "Apply well ahead of travel, rather than at the last minute, to allow for any processing delay." },
     ],
