@@ -2,7 +2,7 @@ import SiteNav from "@/components/site-nav";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { maraPackages, parkPackages } from "@/lib/starting-packages";
+import { maraPackages, nightlifePackages, parkPackages } from "@/lib/starting-packages";
 import nightlifeImage from "@/app/destinations/nairobi/Ruby Nighclub.jpg";
 import nairobiImage from "@/app/destinations/nairobi/Nairobi.jpg";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -29,6 +29,15 @@ export default function Home() {
         <div className="feature-grid">
           {parkPackages.map((pkg)=><div key={pkg.slug}><p className="package-length">{pkg.length}</p><h3>{pkg.title}</h3><p>{pkg.summary}</p><strong>From {pkg.price} per person</strong><p><Link className="button button-dark" style={{marginTop:18}} href={`/journey?trip=${pkg.slug}`}>Plan this trip →</Link></p><Link className="text-link dark-link" href={pkg.guideHref}>About {pkg.destination} →</Link></div>)}
         </div>
+      </div>
+      <div className="park-packages" id="nightlife-packages">
+        <p className="eyebrow dark">NIGHTLIFE · NAIROBI & THE COAST</p>
+        <h3 className="park-packages-title">Nights out from US$200 per day</h3>
+        <p className="package-intro">Choose the essential package, step up to a private car and driver from US$500 per day, or have a night customized around your group. Every package covers planning the evening with you, getting there and getting back.</p>
+        <div className="feature-grid nightlife-packages">
+          {nightlifePackages.map((pkg)=><div key={pkg.slug}><h3>{pkg.title}</h3><strong>{pkg.price}</strong><p>{pkg.summary}</p><p className="package-includes-label">{pkg.slug==="nightlife-custom"?"What it can include":"What’s included"}</p><ul className="package-includes">{pkg.includes.map((item)=><li key={item}>{item}</li>)}</ul><p>{pkg.note}</p><Link className="button button-dark" href={`/journey?trip=${pkg.slug}`}>{pkg.slug==="nightlife-custom"?"Request a custom quote →":"Enquire about this package →"}</Link></div>)}
+        </div>
+        <p className="fine">Food, drinks and rides are not unlimited. We confirm the allowance, hours, group size and any extra charges in writing before you commit. Personal security is not part of the US$200 or US$500 packages. <Link className="dark-link" href="/experiences/nightlife-and-party">Read the full nightlife details</Link>.</p>
       </div>
       <p className="fine">All prices are starting rates, not final quotes. Park entrance fees and balloon safaris are excluded unless expressly stated in a written itinerary. Final pricing depends on dates, availability, accommodation and traveller requirements.</p>
       <Link className="button button-dark" href="/journey">Plan My Trip →</Link>

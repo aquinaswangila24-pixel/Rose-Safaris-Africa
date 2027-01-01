@@ -89,3 +89,69 @@ export const parkPackages: StartingPackage[] = [
 ];
 
 export const startingPackages = [...maraPackages, ...parkPackages];
+
+// Nightlife packages are priced per day rather than per trip. Inclusions must
+// stay in line with the full terms on /experiences/nightlife-and-party.
+export type NightlifePackage = {
+  slug: string;
+  title: string;
+  price: string;
+  summary: string;
+  includes: string[];
+  note: string;
+};
+
+export const nightlifePackages: NightlifePackage[] = [
+  {
+    slug: "nightlife-essential",
+    title: "Essential night out",
+    price: "From US$200 per day",
+    summary: "The key arrangements for a night out, organised for you without booking a dedicated vehicle and driver.",
+    includes: [
+      "Uber to your selected club",
+      "Uber back at the end of the night",
+      "Food and drinks, as agreed for your package",
+      "Pickup point, venue and return ride planned with you beforehand",
+    ],
+    note: "Best if you have one main venue in mind and are comfortable travelling by Uber.",
+  },
+  {
+    slug: "nightlife-private",
+    title: "Private car & driver",
+    price: "From US$500 per day",
+    summary: "A more personal evening, with transport that stays arranged around you instead of separate rides between stops.",
+    includes: [
+      "Private car for the agreed hours",
+      "Personal driver",
+      "Food and drinks, as agreed for your package",
+      "Collection, route, venue order and return planned with you beforehand",
+    ],
+    note: "Best for groups, or for visiting more than one venue in a night.",
+  },
+  {
+    slug: "nightlife-custom",
+    title: "Customized & VIP",
+    price: "Priced to your plan",
+    summary: "An evening built from scratch for birthdays, celebrations, corporate hosting, larger groups or extra privacy.",
+    includes: [
+      "Your own itinerary, with several venues if you like",
+      "Private dining on request",
+      "Extra transport coordination for groups",
+      "Personal security on request, quoted separately",
+    ],
+    note: "Tell us the occasion, group size and budget, and we will send a written quote.",
+  },
+];
+
+// What the journey planner pre-fills for /journey?trip=<slug>.
+export function findTripEnquiry(slug: string | null) {
+  const trip = startingPackages.find((item) => item.slug === slug);
+  if (trip) {
+    return { destination: trip.destination, message: `I’m interested in the ${trip.title} (${trip.length.toLowerCase()}, from ${trip.price}).` };
+  }
+  const night = nightlifePackages.find((item) => item.slug === slug);
+  if (night) {
+    return { destination: "Nightlife & Party", message: `I’m interested in the ${night.title} nightlife package (${night.price.replace(/^[A-Z]/, (c) => c.toLowerCase())}).` };
+  }
+  return null;
+}

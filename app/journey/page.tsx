@@ -4,7 +4,7 @@ import SiteNav from "@/components/site-nav";
 import InternationalPhoneField from "@/components/international-phone-field";
 
 import { useEffect, useRef, useState } from "react";
-import { startingPackages } from "@/lib/starting-packages";
+import { findTripEnquiry } from "@/lib/starting-packages";
 
 declare global {
   interface Window {
@@ -33,11 +33,11 @@ export default function Journey() {
   // Arriving from a home page package: pre-fill the enquiry so the team knows which trip it is about.
   useEffect(() => {
     const trip = new URLSearchParams(window.location.search).get("trip");
-    const pkg = startingPackages.find((item) => item.slug === trip);
-    if (!pkg) return;
-    setSelected((s) => s.includes(pkg.destination) ? s : [...s, pkg.destination]);
+    const enquiry = findTripEnquiry(trip);
+    if (!enquiry) return;
+    setSelected((s) => s.includes(enquiry.destination) ? s : [...s, enquiry.destination]);
     if (notesRef.current && !notesRef.current.value) {
-      notesRef.current.value = `I’m interested in the ${pkg.title} (${pkg.length.toLowerCase()}, from ${pkg.price}).`;
+      notesRef.current.value = enquiry.message;
     }
     document.getElementById("journey-form")?.scrollIntoView();
   }, []);
