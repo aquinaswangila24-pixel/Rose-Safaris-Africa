@@ -549,14 +549,14 @@ export const guides: Guide[] = [
   {
     slug: "kenya-entry-requirements",
     title: "Kenya entry requirements: eTA, passport and health",
-    metaTitle: "Kenya Entry Requirements | eTA, Passport & Vaccination Guide",
+    metaTitle: "Kenya Entry Requirements | eTA, Insurance & Health Guide",
     description:
       "Kenya entry guidance covering eTA eligibility, passport validity, mandatory inbound travel health insurance, yellow fever requirements and official sources to check before departure.",
     listing: "eTA, passport validity, vaccinations and what to check before flying.",
     lead:
       "Entry requirements depend on nationality and travel circumstances. Eligible non-Kenyan visitors staying in Kenya for less than 12 months must also arrange the prescribed inbound travel health insurance, unless exempt. Check the official eTA and eCitizen portals before departure.",
     published: "2026-01-15",
-    modified: "2026-12-17",
+    modified: "2027-01-01",
     sections: [
       {
         h2: "Electronic Travel Authorisation (eTA)",
