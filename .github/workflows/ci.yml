@@ -73,4 +73,8 @@ jobs:
         run: npm test
 
       - name: Production build
+        env:
+          BETTER_AUTH_SECRET: "ci-only-build-placeholder-not-a-production-credential"
+          BETTER_AUTH_URL: "https://ci.invalid"
+          BETTER_AUTH_TRUSTED_ORIGINS: "https://ci.invalid"
         run: npm run build
