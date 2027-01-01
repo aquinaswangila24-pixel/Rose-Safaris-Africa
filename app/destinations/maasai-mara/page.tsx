@@ -7,8 +7,7 @@ import DestinationGuide from "@/components/destination-guide";
 import maraSky from "./Dark sky at Maasai Mara.jpg";
 import maraElephants from "./Herd-of-elephants-at-maasai-mara.jpg";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
-
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Luxury Maasai Mara Safaris | Private Safari Journeys",description:"Explore a privately planned Maasai Mara journey with carefully considered safari stays, private transport and time shaped around your interests.",alternates:{canonical:"/destinations/maasai-mara"}};
 
 const stays=[
