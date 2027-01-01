@@ -6,7 +6,7 @@ import SiteNav from "@/components/site-nav";
 import kilimanjaroTruck from "./Spectacular View of mt.Kilmanjaro from Amboseli.jpg";
 import naivashaHippos from "./𝘓𝘢𝘬𝘦 𝘕𝘢𝘪𝘷𝘢𝘴𝘩𝘢 Hippos.jpg";
 import nakuruGuest from "./Rose Safari Africa Guest at Nakuru Lodge with a View of Lake Nakuru.jpg";
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Private Kenya Safaris | Bespoke Safari Journeys",description:"Private Kenya safaris designed around your dates, interests, group and preferred pace, with a journey shaped by Rose Safaris Africa.",alternates:{canonical:"/experiences/private-kenya-safaris"}};
 export default function PrivateKenyaSafaris(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Experiences",item:siteUrl+"/experiences"},{"@type":"ListItem",position:3,name:"Private Kenya Safaris",item:siteUrl+"/experiences/private-kenya-safaris"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
 <section className="page-hero"><p className="eyebrow dark">PRIVATE KENYA SAFARIS</p><h1>Your Kenya.<br/><em>Not a package.</em></h1><p>A private journey built around your dates, interests, group and the way you want to travel.</p></section>
