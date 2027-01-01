@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { verifyPayPalWebhook, getPayPalOrder } from "@/lib/paypal";
+import { verifyPayPalWebhook, getPayPalOrder, capturePayPalOrder } from "@/lib/paypal";
 import { settlePayment } from "@/lib/payment-settlement";
 import { assessBookingPaymentIntegrity } from "@/lib/booking-payment-integrity";
 import { writeAuditLog } from "@/lib/audit";
@@ -70,10 +70,10 @@ export async function POST(request: Request) {
     const eventId = typeof event.id === "string" ? event.id : "";
     const resource = event.resource || {};
 
-    if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
-      const captureId = typeof resource.id === "string" ? resource.id : "";
-      const orderId = resource.supplementary_data?.related_ids?.order_id;
-      if (!captureId || typeof orderId !== "string") return NextResponse.json({ error: "Capture event is missing identifiers." }, { status: 400 });
+    if (eventType === "PAYMENT.CAPTURE.COMPLETED" || eventType === "CHECKOUT.ORDER.APPROVED") {
+      const eventCaptureId = eventType === "PAYMENT.CAPTURE.COMPLETED" && typeof resource.id === "string" ? resource.id : null;
+      const orderId = eventType === "CHECKOUT.ORDER.APPROVED" ? resource.id : resource.supplementary_data?.related_ids?.order_id;
+      if (typeof orderId !== "string" || !orderId) return NextResponse.json({ error: "PayPal order event is missing its order identifier." }, { status: 400 });
 
       const payment = await prisma.payment.findFirst({
         where: { transactionId: orderId, provider: "PAYPAL" },
@@ -85,18 +85,25 @@ export async function POST(request: Request) {
       }
 
       const order = await getPayPalOrder(orderId);
-      const unit = order.purchase_units?.[0];
-      const remoteAmount = minor(resource.amount?.value);
+      const capturedOrder = order.status === "APPROVED" ? await capturePayPalOrder(orderId, payment.id) : order;
+      const unit = capturedOrder.purchase_units?.[0];
+      const capture = unit?.payments?.captures?.[0];
+      const captureId = typeof capture?.id === "string" ? capture.id : "";
+      const remoteAmount = minor(capture?.amount?.value);
+      const remoteCurrency = String(capture?.amount?.currency_code || "").toUpperCase();
       if (
-        order.status !== "COMPLETED" ||
+        capturedOrder.status !== "COMPLETED" ||
+        !captureId ||
+        (eventCaptureId && eventCaptureId !== captureId) ||
+        capture?.status !== "COMPLETED" ||
         unit?.custom_id !== payment.bookingId ||
         unit?.invoice_id !== payment.id ||
         String(unit?.amount?.currency_code || "").toUpperCase() !== payment.currency.toUpperCase() ||
         String(unit?.amount?.value || "") !== (payment.amountMinor / 100).toFixed(2) ||
         remoteAmount !== payment.amountMinor ||
-        String(resource.amount?.currency_code || "").toUpperCase() !== payment.currency.toUpperCase()
+        remoteCurrency !== payment.currency.toUpperCase()
       ) {
-        await recordFinanceException({ code: "PAYPAL_CAPTURE_MISMATCH", entityType: "Payment", entityId: payment.id, bookingId: payment.bookingId, message: "PayPal capture details do not match the booking payment ledger.", details: { eventId, orderId, captureId, remoteAmount, currency: resource.amount?.currency_code } });
+        await recordFinanceException({ code: "PAYPAL_CAPTURE_MISMATCH", entityType: "Payment", entityId: payment.id, bookingId: payment.bookingId, message: "PayPal capture details do not match the booking payment ledger.", details: { eventId, orderId, captureId, remoteAmount, currency: remoteCurrency } });
         return NextResponse.json({ ok: true, reviewRequired: true });
       }
 
@@ -126,7 +133,7 @@ export async function POST(request: Request) {
           alreadyPaidMinor: integrity.paidMinor,
           incomingAmountMinor: current.amountMinor,
         });
-        await tx.payment.update({ where: { id: current.id }, data: { status: "PAID", providerCaptureId: captureId, receivedAt: resource.create_time ? new Date(resource.create_time) : new Date() } });
+        await tx.payment.update({ where: { id: current.id }, data: { status: "PAID", providerCaptureId: captureId, receivedAt: capture.create_time ? new Date(capture.create_time) : new Date() } });
         await tx.booking.update({ where: { id: booking.id }, data: { balanceMinor: settled.remainingMinor, status: settled.fullyPaid ? "CONFIRMED" : booking.status } });
         return { duplicate: false, remainingMinor: settled.remainingMinor, fullyPaid: settled.fullyPaid };
       }, { isolationLevel: "Serializable" });
