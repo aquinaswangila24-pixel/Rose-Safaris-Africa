@@ -7,7 +7,7 @@ import laikipiaWildlife from "./Laikipia-Home-to-the-Black-Panther.jpg";
 import lewaWilderness from "./Lewa Wilderness.jpg";
 import mpalaResearch from "./Mpala Research Centre, Ol Jogi Wildlife Conservancy.jpg";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Laikipia Safaris | Private Conservancy Journeys in Kenya",description:"Discover Laikipia through private conservancy landscapes, wildlife, walking and carefully considered stays within a bespoke Kenya journey.",alternates:{canonical:"/destinations/laikipia"}};
 
 export default function LaikipiaPage(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Destinations",item:siteUrl+"/destinations"},{"@type":"ListItem",position:3,name:"Laikipia",item:siteUrl+"/destinations/laikipia"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
