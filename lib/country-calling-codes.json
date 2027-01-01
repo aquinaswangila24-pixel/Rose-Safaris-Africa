@@ -822,7 +822,7 @@
   {
     "name": "Northern Cyprus",
     "iso2": "XC",
-    "dialCode": "+90392"
+    "dialCode": "+90"
   },
   {
     "name": "Northern Mariana Islands",
@@ -932,7 +932,7 @@
   {
     "name": "Saint Helena, Ascension and Tristan da Cunha",
     "iso2": "SH",
-    "dialCode": "+2"
+    "dialCode": "+290"
   },
   {
     "name": "Saint Kitts and Nevis",
@@ -1047,7 +1047,7 @@
   {
     "name": "South Ossetia",
     "iso2": "XO",
-    "dialCode": "+99534"
+    "dialCode": "+995"
   },
   {
     "name": "South Sudan",
@@ -1217,7 +1217,7 @@
   {
     "name": "Vatican City",
     "iso2": "VA",
-    "dialCode": "+3"
+    "dialCode": "+39"
   },
   {
     "name": "Venezuela",
@@ -1237,7 +1237,7 @@
   {
     "name": "Western Sahara",
     "iso2": "EH",
-    "dialCode": "+2"
+    "dialCode": "+212"
   },
   {
     "name": "Yemen",
