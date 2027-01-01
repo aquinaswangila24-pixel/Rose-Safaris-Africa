@@ -319,6 +319,8 @@ export const guides: Guide[] = [
     related: [
       { label: "Kenya entry requirements", href: "/travel-guides/kenya-entry-requirements" },
       { label: "Travel information", href: "/travel-information" },
+      { label: "Official Kenya eTA portal", href: "https://etakenya.go.ke" },
+      { label: "Official inbound insurance portal", href: "https://insurance.ecitizen.go.ke/dashboard/travel" },
       { label: "First-time safari guide", href: "/travel-guides/first-time-kenya-safari" },
     ],
   },
@@ -551,30 +553,32 @@ export const guides: Guide[] = [
     title: "Kenya entry requirements: eTA, passport and health",
     metaTitle: "Kenya Entry Requirements | eTA, Passport & Vaccination Guide",
     description:
-      "What visitors need to enter Kenya: the Electronic Travel Authorisation (eTA), passport validity, yellow fever certificate and travel insurance. Check official sources before travelling.",
+      "Kenya entry guidance covering eTA eligibility, passport validity, mandatory inbound travel health insurance, yellow fever requirements and official sources to check before departure.",
     listing: "eTA, passport validity, vaccinations and what to check before flying.",
     lead:
-      "Entry authorisation requirements depend on nationality and travel circumstances. Check Kenya’s official eTA guidance for your passport and itinerary before booking or travelling.",
+      "Entry requirements depend on nationality and travel circumstances. Eligible non-Kenyan visitors staying in Kenya for less than 12 months must also arrange the prescribed inbound travel health insurance, unless exempt. Check the official eTA and eCitizen portals before departure.",
     published: "2026-01-15",
     modified: "2026-12-17",
     sections: [
       {
         h2: "Electronic Travel Authorisation (eTA)",
-        p: ["Kenya uses an Electronic Travel Authorisation (eTA) process for many visitors, but exemptions and requirements depend on nationality and travel circumstances. Check the official government portal for the current rules that apply to your passport and itinerary, including fees and processing times. Use the official portal rather than an intermediary website."],
+        p: ["Kenya uses an Electronic Travel Authorisation (eTA) process for many visitors, but exemptions depend on nationality and travel circumstances. Check the official government portal for the rules, fees and processing guidance that apply to your passport and itinerary. Use the official portal rather than an intermediary website."],
       },
       {
         h2: "Passport requirements",
         p: ["Your passport should generally be valid for at least six months from your arrival date and have enough blank pages. Check the exact rules for your nationality before you travel."],
       },
       {
-        h2: "Vaccinations and health",
+        h2: "Health and mandatory inbound travel insurance",
+        p: ["From 5 October 2026, eligible non-Kenyan travellers entering Kenya for a stay of less than 12 months must hold the prescribed Kenyan inbound travel health insurance, unless they fall within a stated exemption. Each eligible traveller, including each child, needs individual cover. The published exemptions include Kenyan citizens, holders of valid Kenyan residence status, citizens of East African Community Partner States, asylum seekers, holders of diplomatic, official or service passports, qualifying crew members and transit passengers who do not clear immigration. Confirm the current rules for your circumstances before departure."],
         ul: [
-          "A yellow fever certificate may be required if you arrive from a country with yellow fever transmission",
+          "Obtain the prescribed inbound policy through the official eTA or eCitizen insurance portal; existing foreign travel insurance does not replace this statutory cover",
+          "Consider separate comprehensive travel insurance for cancellation, baggage and any additional medical or evacuation needs",
+          "A yellow fever certificate is required if you arrive from a country with yellow fever transmission",
           "Malaria is present in many parts of Kenya, and travellers should speak to a travel clinic about prevention",
           "Routine vaccinations should be up to date",
-          "Take out travel insurance that covers medical care and evacuation",
         ],
-        after: ["We are not medical professionals, so please get personal advice from a doctor or travel clinic well before departure."],
+        after: ["We are not medical professionals, so please get personal advice from a doctor or travel clinic well before departure. Check the official portals for current insurance eligibility, exemptions and policy details."],
       },
       {
         h2: "Other things to know",
@@ -592,6 +596,7 @@ export const guides: Guide[] = [
     ],
     faqs: [
       { q: "Do I need a visa for Kenya?", a: "Entry authorisation depends on your nationality and circumstances. Check the official Kenyan eTA portal for the current requirements that apply to your passport and itinerary." },
+      { q: "Is inbound travel health insurance mandatory for Kenya?", a: "From 5 October 2026, eligible non-Kenyan travellers entering Kenya for less than 12 months must obtain the prescribed Kenyan inbound travel health insurance unless exempt. Each eligible traveller, including children, needs individual cover. Existing foreign travel insurance does not replace this requirement. Confirm exemptions and arrange cover through the official eTA or eCitizen insurance portal before departure." },
       { q: "Do I need a yellow fever vaccination?", a: "It may be required if you are arriving from, or have recently been in, a country where yellow fever occurs. Check current requirements with your doctor and the official sources." },
       { q: "When should I apply for the eTA?", a: "Apply well ahead of travel, rather than at the last minute, to allow for any processing delay." },
     ],
