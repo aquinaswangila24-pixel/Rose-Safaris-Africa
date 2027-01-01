@@ -126,7 +126,7 @@ export async function GET(request: Request) {
         });
 
         if (settlement) {
-          const baseUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\\/$/, "");
+          const baseUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/$/, "");
           const policyPayload = {
             termsUrl: `${baseUrl}${TERMS_PATH}`,
             cancellationUrl: `${baseUrl}${CANCELLATION_POLICY_PATH}`,
