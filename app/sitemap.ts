@@ -5,6 +5,7 @@ const baseUrl = "https://rosesafarisafrica.com";
 const routes = [
   "/",
   "/about",
+  "/faq",
   "/experiences",
   "/experiences/wildlife-safaris",
   "/experiences/safari-and-beach",
