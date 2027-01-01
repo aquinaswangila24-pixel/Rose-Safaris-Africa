@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
-
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata: Metadata = {
   title: "Kenya Safari Travel Guides | Rose Safaris Africa",
   description: "Practical Kenya safari travel guides covering timing, planning, destinations and how to shape a private journey.",
