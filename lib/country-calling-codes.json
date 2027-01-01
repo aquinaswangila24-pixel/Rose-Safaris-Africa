@@ -2,1256 +2,3661 @@
   {
     "name": "Abkhazia",
     "iso2": "XA",
-    "dialCode": "+7"
+    "dialCode": "+7840"
+  },
+  {
+    "name": "Abkhazia",
+    "iso2": "XA",
+    "dialCode": "+7940"
   },
   {
     "name": "Afghanistan",
     "iso2": "AF",
-    "dialCode": "+9"
+    "dialCode": "+93"
   },
   {
     "name": "Åland Islands",
     "iso2": "AX",
-    "dialCode": "+3"
+    "dialCode": "+35818"
   },
   {
     "name": "Albania",
     "iso2": "AL",
-    "dialCode": "+3"
+    "dialCode": "+355"
   },
   {
     "name": "Algeria",
     "iso2": "DZ",
-    "dialCode": "+2"
+    "dialCode": "+213"
   },
   {
     "name": "American Samoa",
     "iso2": "AS",
-    "dialCode": "+1"
+    "dialCode": "+1684"
   },
   {
     "name": "Andorra",
     "iso2": "AD",
-    "dialCode": "+3"
+    "dialCode": "+376"
   },
   {
     "name": "Angola",
     "iso2": "AO",
-    "dialCode": "+2"
+    "dialCode": "+244"
   },
   {
     "name": "Anguilla",
     "iso2": "AI",
-    "dialCode": "+1"
+    "dialCode": "+1264"
   },
   {
     "name": "Antigua and Barbuda",
     "iso2": "AG",
-    "dialCode": "+1"
+    "dialCode": "+1268"
   },
   {
     "name": "Argentina",
     "iso2": "AR",
-    "dialCode": "+5"
+    "dialCode": "+54"
   },
   {
     "name": "Armenia",
     "iso2": "AM",
-    "dialCode": "+3"
+    "dialCode": "+374"
   },
   {
     "name": "Aruba",
     "iso2": "AW",
-    "dialCode": "+2"
+    "dialCode": "+297"
   },
   {
     "name": "Australia",
     "iso2": "AU",
-    "dialCode": "+6"
+    "dialCode": "+61"
   },
   {
     "name": "Austria",
     "iso2": "AT",
-    "dialCode": "+4"
+    "dialCode": "+43"
   },
   {
     "name": "Azerbaijan",
     "iso2": "AZ",
-    "dialCode": "+9"
+    "dialCode": "+994"
   },
   {
     "name": "Bahamas",
     "iso2": "BS",
-    "dialCode": "+1"
+    "dialCode": "+1242"
   },
   {
     "name": "Bahrain",
     "iso2": "BH",
-    "dialCode": "+9"
+    "dialCode": "+973"
   },
   {
     "name": "Bangladesh",
     "iso2": "BD",
-    "dialCode": "+8"
+    "dialCode": "+880"
   },
   {
     "name": "Barbados",
     "iso2": "BB",
-    "dialCode": "+1"
+    "dialCode": "+1246"
   },
   {
     "name": "Belarus",
     "iso2": "BY",
-    "dialCode": "+3"
+    "dialCode": "+375"
   },
   {
     "name": "Belgium",
     "iso2": "BE",
-    "dialCode": "+3"
+    "dialCode": "+32"
   },
   {
     "name": "Belize",
     "iso2": "BZ",
-    "dialCode": "+5"
+    "dialCode": "+501"
   },
   {
     "name": "Benin",
     "iso2": "BJ",
-    "dialCode": "+2"
+    "dialCode": "+229"
   },
   {
     "name": "Bermuda",
     "iso2": "BM",
-    "dialCode": "+1"
+    "dialCode": "+1441"
   },
   {
     "name": "Bhutan",
     "iso2": "BT",
-    "dialCode": "+9"
+    "dialCode": "+975"
   },
   {
     "name": "Bolivia",
     "iso2": "BO",
-    "dialCode": "+5"
+    "dialCode": "+591"
   },
   {
     "name": "Bosnia and Herzegovina",
     "iso2": "BA",
-    "dialCode": "+3"
+    "dialCode": "+387"
   },
   {
     "name": "Botswana",
     "iso2": "BW",
-    "dialCode": "+2"
+    "dialCode": "+267"
   },
   {
     "name": "Bouvet Island",
     "iso2": "BV",
-    "dialCode": "+4"
+    "dialCode": "+47"
   },
   {
     "name": "Brazil",
     "iso2": "BR",
-    "dialCode": "+5"
+    "dialCode": "+55"
   },
   {
     "name": "British Indian Ocean Territory",
     "iso2": "IO",
-    "dialCode": "+2"
+    "dialCode": "+246"
   },
   {
     "name": "British Virgin Islands",
     "iso2": "VG",
-    "dialCode": "+1"
+    "dialCode": "+1284"
   },
   {
     "name": "Brunei",
     "iso2": "BN",
-    "dialCode": "+6"
+    "dialCode": "+673"
   },
   {
     "name": "Bulgaria",
     "iso2": "BG",
-    "dialCode": "+3"
+    "dialCode": "+359"
   },
   {
     "name": "Burkina Faso",
     "iso2": "BF",
-    "dialCode": "+2"
+    "dialCode": "+226"
   },
   {
     "name": "Burundi",
     "iso2": "BI",
-    "dialCode": "+2"
+    "dialCode": "+257"
   },
   {
     "name": "Cambodia",
     "iso2": "KH",
-    "dialCode": "+8"
+    "dialCode": "+855"
   },
   {
     "name": "Cameroon",
     "iso2": "CM",
-    "dialCode": "+2"
+    "dialCode": "+237"
   },
   {
     "name": "Canada",
     "iso2": "CA",
-    "dialCode": "+1"
+    "dialCode": "+1204"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1226"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1236"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1249"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1250"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1257"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1263"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1289"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1306"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1343"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1354"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1365"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1367"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1368"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1382"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1387"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1403"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1416"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1418"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1428"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1431"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1437"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1438"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1450"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1468"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1474"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1506"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1514"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1519"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1548"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1579"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1581"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1584"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1587"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1600"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1604"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1613"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1622"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1633"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1639"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1644"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1647"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1655"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1672"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1677"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1683"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1688"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1705"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1709"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1742"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1753"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1778"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1780"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1782"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1807"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1819"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1825"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1867"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1873"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1879"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1902"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1905"
+  },
+  {
+    "name": "Canada",
+    "iso2": "CA",
+    "dialCode": "+1942"
   },
   {
     "name": "Cape Verde",
     "iso2": "CV",
-    "dialCode": "+2"
+    "dialCode": "+238"
   },
   {
     "name": "Caribbean Netherlands",
     "iso2": "BQ",
-    "dialCode": "+5"
+    "dialCode": "+599"
   },
   {
     "name": "Cayman Islands",
     "iso2": "KY",
-    "dialCode": "+1"
+    "dialCode": "+1345"
   },
   {
     "name": "Central African Republic",
     "iso2": "CF",
-    "dialCode": "+2"
+    "dialCode": "+236"
   },
   {
     "name": "Chad",
     "iso2": "TD",
-    "dialCode": "+2"
+    "dialCode": "+235"
   },
   {
     "name": "Chile",
     "iso2": "CL",
-    "dialCode": "+5"
+    "dialCode": "+56"
   },
   {
     "name": "China",
     "iso2": "CN",
-    "dialCode": "+8"
+    "dialCode": "+86"
   },
   {
     "name": "Christmas Island",
     "iso2": "CX",
-    "dialCode": "+6"
+    "dialCode": "+61"
   },
   {
     "name": "Cocos (Keeling) Islands",
     "iso2": "CC",
-    "dialCode": "+6"
+    "dialCode": "+61"
   },
   {
     "name": "Colombia",
     "iso2": "CO",
-    "dialCode": "+5"
+    "dialCode": "+57"
   },
   {
     "name": "Comoros",
     "iso2": "KM",
-    "dialCode": "+2"
+    "dialCode": "+269"
   },
   {
     "name": "Congo",
     "iso2": "CG",
-    "dialCode": "+2"
+    "dialCode": "+242"
   },
   {
     "name": "Cook Islands",
     "iso2": "CK",
-    "dialCode": "+6"
+    "dialCode": "+682"
   },
   {
     "name": "Costa Rica",
     "iso2": "CR",
-    "dialCode": "+5"
+    "dialCode": "+506"
   },
   {
     "name": "Croatia",
     "iso2": "HR",
-    "dialCode": "+3"
+    "dialCode": "+385"
   },
   {
     "name": "Cuba",
     "iso2": "CU",
-    "dialCode": "+5"
+    "dialCode": "+53"
   },
   {
     "name": "Curaçao",
     "iso2": "CW",
-    "dialCode": "+5"
+    "dialCode": "+599"
   },
   {
     "name": "Cyprus",
     "iso2": "CY",
-    "dialCode": "+3"
+    "dialCode": "+357"
   },
   {
     "name": "Czechia",
     "iso2": "CZ",
-    "dialCode": "+4"
+    "dialCode": "+420"
   },
   {
     "name": "Denmark",
     "iso2": "DK",
-    "dialCode": "+4"
+    "dialCode": "+45"
   },
   {
     "name": "Djibouti",
     "iso2": "DJ",
-    "dialCode": "+2"
+    "dialCode": "+253"
   },
   {
     "name": "Dominica",
     "iso2": "DM",
-    "dialCode": "+1"
+    "dialCode": "+1767"
   },
   {
     "name": "Dominican Republic",
     "iso2": "DO",
-    "dialCode": "+1"
+    "dialCode": "+1809"
+  },
+  {
+    "name": "Dominican Republic",
+    "iso2": "DO",
+    "dialCode": "+1829"
+  },
+  {
+    "name": "Dominican Republic",
+    "iso2": "DO",
+    "dialCode": "+1849"
   },
   {
     "name": "DR Congo",
     "iso2": "CD",
-    "dialCode": "+2"
+    "dialCode": "+243"
   },
   {
     "name": "Ecuador",
     "iso2": "EC",
-    "dialCode": "+5"
+    "dialCode": "+593"
   },
   {
     "name": "Egypt",
     "iso2": "EG",
-    "dialCode": "+2"
+    "dialCode": "+20"
   },
   {
     "name": "El Salvador",
     "iso2": "SV",
-    "dialCode": "+5"
+    "dialCode": "+503"
   },
   {
     "name": "Equatorial Guinea",
     "iso2": "GQ",
-    "dialCode": "+2"
+    "dialCode": "+240"
   },
   {
     "name": "Eritrea",
     "iso2": "ER",
-    "dialCode": "+2"
+    "dialCode": "+291"
   },
   {
     "name": "Estonia",
     "iso2": "EE",
-    "dialCode": "+3"
+    "dialCode": "+372"
   },
   {
     "name": "Eswatini",
     "iso2": "SZ",
-    "dialCode": "+2"
+    "dialCode": "+268"
   },
   {
     "name": "Ethiopia",
     "iso2": "ET",
-    "dialCode": "+2"
+    "dialCode": "+251"
   },
   {
     "name": "Falkland Islands",
     "iso2": "FK",
-    "dialCode": "+5"
+    "dialCode": "+500"
   },
   {
     "name": "Faroe Islands",
     "iso2": "FO",
-    "dialCode": "+2"
+    "dialCode": "+298"
   },
   {
     "name": "Fiji",
     "iso2": "FJ",
-    "dialCode": "+6"
+    "dialCode": "+679"
   },
   {
     "name": "Finland",
     "iso2": "FI",
-    "dialCode": "+3"
+    "dialCode": "+358"
   },
   {
     "name": "France",
     "iso2": "FR",
-    "dialCode": "+3"
+    "dialCode": "+33"
   },
   {
     "name": "French Guiana",
     "iso2": "GF",
-    "dialCode": "+5"
+    "dialCode": "+594"
   },
   {
     "name": "French Polynesia",
     "iso2": "PF",
-    "dialCode": "+6"
+    "dialCode": "+689"
   },
   {
     "name": "French Southern and Antarctic Lands",
     "iso2": "TF",
-    "dialCode": "+2"
+    "dialCode": "+262"
   },
   {
     "name": "Gabon",
     "iso2": "GA",
-    "dialCode": "+2"
+    "dialCode": "+241"
   },
   {
     "name": "Gambia",
     "iso2": "GM",
-    "dialCode": "+2"
+    "dialCode": "+220"
   },
   {
     "name": "Georgia",
     "iso2": "GE",
-    "dialCode": "+9"
+    "dialCode": "+995"
   },
   {
     "name": "Germany",
     "iso2": "DE",
-    "dialCode": "+4"
+    "dialCode": "+49"
   },
   {
     "name": "Ghana",
     "iso2": "GH",
-    "dialCode": "+2"
+    "dialCode": "+233"
   },
   {
     "name": "Gibraltar",
     "iso2": "GI",
-    "dialCode": "+3"
+    "dialCode": "+350"
   },
   {
     "name": "Greece",
     "iso2": "GR",
-    "dialCode": "+3"
+    "dialCode": "+30"
   },
   {
     "name": "Greenland",
     "iso2": "GL",
-    "dialCode": "+2"
+    "dialCode": "+299"
   },
   {
     "name": "Grenada",
     "iso2": "GD",
-    "dialCode": "+1"
+    "dialCode": "+1473"
   },
   {
     "name": "Guadeloupe",
     "iso2": "GP",
-    "dialCode": "+5"
+    "dialCode": "+590"
   },
   {
     "name": "Guam",
     "iso2": "GU",
-    "dialCode": "+1"
+    "dialCode": "+1671"
   },
   {
     "name": "Guatemala",
     "iso2": "GT",
-    "dialCode": "+5"
+    "dialCode": "+502"
   },
   {
     "name": "Guernsey",
     "iso2": "GG",
-    "dialCode": "+4"
+    "dialCode": "+44"
   },
   {
     "name": "Guinea",
     "iso2": "GN",
-    "dialCode": "+2"
+    "dialCode": "+224"
   },
   {
     "name": "Guinea-Bissau",
     "iso2": "GW",
-    "dialCode": "+2"
+    "dialCode": "+245"
   },
   {
     "name": "Guyana",
     "iso2": "GY",
-    "dialCode": "+5"
+    "dialCode": "+592"
   },
   {
     "name": "Haiti",
     "iso2": "HT",
-    "dialCode": "+5"
+    "dialCode": "+509"
   },
   {
     "name": "Honduras",
     "iso2": "HN",
-    "dialCode": "+5"
+    "dialCode": "+504"
   },
   {
     "name": "Hong Kong",
     "iso2": "HK",
-    "dialCode": "+8"
+    "dialCode": "+852"
   },
   {
     "name": "Hungary",
     "iso2": "HU",
-    "dialCode": "+3"
+    "dialCode": "+36"
   },
   {
     "name": "Iceland",
     "iso2": "IS",
-    "dialCode": "+3"
+    "dialCode": "+354"
   },
   {
     "name": "India",
     "iso2": "IN",
-    "dialCode": "+9"
+    "dialCode": "+91"
   },
   {
     "name": "Indonesia",
     "iso2": "ID",
-    "dialCode": "+6"
+    "dialCode": "+62"
   },
   {
     "name": "Iran",
     "iso2": "IR",
-    "dialCode": "+9"
+    "dialCode": "+98"
   },
   {
     "name": "Iraq",
     "iso2": "IQ",
-    "dialCode": "+9"
+    "dialCode": "+964"
   },
   {
     "name": "Ireland",
     "iso2": "IE",
-    "dialCode": "+3"
+    "dialCode": "+353"
   },
   {
     "name": "Isle of Man",
     "iso2": "IM",
-    "dialCode": "+4"
+    "dialCode": "+44"
   },
   {
     "name": "Israel",
     "iso2": "IL",
-    "dialCode": "+9"
+    "dialCode": "+972"
   },
   {
     "name": "Italy",
     "iso2": "IT",
-    "dialCode": "+3"
+    "dialCode": "+39"
   },
   {
     "name": "Ivory Coast",
     "iso2": "CI",
-    "dialCode": "+2"
+    "dialCode": "+225"
   },
   {
     "name": "Jamaica",
     "iso2": "JM",
-    "dialCode": "+1"
+    "dialCode": "+1658"
+  },
+  {
+    "name": "Jamaica",
+    "iso2": "JM",
+    "dialCode": "+1876"
   },
   {
     "name": "Japan",
     "iso2": "JP",
-    "dialCode": "+8"
+    "dialCode": "+81"
   },
   {
     "name": "Jersey",
     "iso2": "JE",
-    "dialCode": "+4"
+    "dialCode": "+44"
   },
   {
     "name": "Jordan",
     "iso2": "JO",
-    "dialCode": "+9"
+    "dialCode": "+962"
   },
   {
     "name": "Kazakhstan",
     "iso2": "KZ",
-    "dialCode": "+7"
+    "dialCode": "+76"
+  },
+  {
+    "name": "Kazakhstan",
+    "iso2": "KZ",
+    "dialCode": "+77"
   },
   {
     "name": "Kenya",
     "iso2": "KE",
-    "dialCode": "+2"
+    "dialCode": "+254"
   },
   {
     "name": "Kiribati",
     "iso2": "KI",
-    "dialCode": "+6"
+    "dialCode": "+686"
   },
   {
     "name": "Kosovo",
     "iso2": "XK",
-    "dialCode": "+3"
+    "dialCode": "+383"
   },
   {
     "name": "Kuwait",
     "iso2": "KW",
-    "dialCode": "+9"
+    "dialCode": "+965"
   },
   {
     "name": "Kyrgyzstan",
     "iso2": "KG",
-    "dialCode": "+9"
+    "dialCode": "+996"
   },
   {
     "name": "Laos",
     "iso2": "LA",
-    "dialCode": "+8"
+    "dialCode": "+856"
   },
   {
     "name": "Latvia",
     "iso2": "LV",
-    "dialCode": "+3"
+    "dialCode": "+371"
   },
   {
     "name": "Lebanon",
     "iso2": "LB",
-    "dialCode": "+9"
+    "dialCode": "+961"
   },
   {
     "name": "Lesotho",
     "iso2": "LS",
-    "dialCode": "+2"
+    "dialCode": "+266"
   },
   {
     "name": "Liberia",
     "iso2": "LR",
-    "dialCode": "+2"
+    "dialCode": "+231"
   },
   {
     "name": "Libya",
     "iso2": "LY",
-    "dialCode": "+2"
+    "dialCode": "+218"
   },
   {
     "name": "Liechtenstein",
     "iso2": "LI",
-    "dialCode": "+4"
+    "dialCode": "+423"
   },
   {
     "name": "Lithuania",
     "iso2": "LT",
-    "dialCode": "+3"
+    "dialCode": "+370"
   },
   {
     "name": "Luxembourg",
     "iso2": "LU",
-    "dialCode": "+3"
+    "dialCode": "+352"
   },
   {
     "name": "Macau",
     "iso2": "MO",
-    "dialCode": "+8"
+    "dialCode": "+853"
   },
   {
     "name": "Madagascar",
     "iso2": "MG",
-    "dialCode": "+2"
+    "dialCode": "+261"
   },
   {
     "name": "Malawi",
     "iso2": "MW",
-    "dialCode": "+2"
+    "dialCode": "+265"
   },
   {
     "name": "Malaysia",
     "iso2": "MY",
-    "dialCode": "+6"
+    "dialCode": "+60"
   },
   {
     "name": "Maldives",
     "iso2": "MV",
-    "dialCode": "+9"
+    "dialCode": "+960"
   },
   {
     "name": "Mali",
     "iso2": "ML",
-    "dialCode": "+2"
+    "dialCode": "+223"
   },
   {
     "name": "Malta",
     "iso2": "MT",
-    "dialCode": "+3"
+    "dialCode": "+356"
   },
   {
     "name": "Marshall Islands",
     "iso2": "MH",
-    "dialCode": "+6"
+    "dialCode": "+692"
   },
   {
     "name": "Martinique",
     "iso2": "MQ",
-    "dialCode": "+5"
+    "dialCode": "+596"
   },
   {
     "name": "Mauritania",
     "iso2": "MR",
-    "dialCode": "+2"
+    "dialCode": "+222"
   },
   {
     "name": "Mauritius",
     "iso2": "MU",
-    "dialCode": "+2"
+    "dialCode": "+230"
   },
   {
     "name": "Mayotte",
     "iso2": "YT",
-    "dialCode": "+2"
+    "dialCode": "+262"
   },
   {
     "name": "Mexico",
     "iso2": "MX",
-    "dialCode": "+5"
+    "dialCode": "+52"
   },
   {
     "name": "Micronesia",
     "iso2": "FM",
-    "dialCode": "+6"
+    "dialCode": "+691"
   },
   {
     "name": "Moldova",
     "iso2": "MD",
-    "dialCode": "+3"
+    "dialCode": "+373"
   },
   {
     "name": "Monaco",
     "iso2": "MC",
-    "dialCode": "+3"
+    "dialCode": "+377"
   },
   {
     "name": "Mongolia",
     "iso2": "MN",
-    "dialCode": "+9"
+    "dialCode": "+976"
   },
   {
     "name": "Montenegro",
     "iso2": "ME",
-    "dialCode": "+3"
+    "dialCode": "+382"
   },
   {
     "name": "Montserrat",
     "iso2": "MS",
-    "dialCode": "+1"
+    "dialCode": "+1664"
   },
   {
     "name": "Morocco",
     "iso2": "MA",
-    "dialCode": "+2"
+    "dialCode": "+212"
   },
   {
     "name": "Mozambique",
     "iso2": "MZ",
-    "dialCode": "+2"
+    "dialCode": "+258"
   },
   {
     "name": "Myanmar",
     "iso2": "MM",
-    "dialCode": "+9"
+    "dialCode": "+95"
   },
   {
     "name": "Namibia",
     "iso2": "NA",
-    "dialCode": "+2"
+    "dialCode": "+264"
   },
   {
     "name": "Nauru",
     "iso2": "NR",
-    "dialCode": "+6"
+    "dialCode": "+674"
   },
   {
     "name": "Nepal",
     "iso2": "NP",
-    "dialCode": "+9"
+    "dialCode": "+977"
   },
   {
     "name": "Netherlands",
     "iso2": "NL",
-    "dialCode": "+3"
+    "dialCode": "+31"
   },
   {
     "name": "New Caledonia",
     "iso2": "NC",
-    "dialCode": "+6"
+    "dialCode": "+687"
   },
   {
     "name": "New Zealand",
     "iso2": "NZ",
-    "dialCode": "+6"
+    "dialCode": "+64"
   },
   {
     "name": "Nicaragua",
     "iso2": "NI",
-    "dialCode": "+5"
+    "dialCode": "+505"
   },
   {
     "name": "Niger",
     "iso2": "NE",
-    "dialCode": "+2"
+    "dialCode": "+227"
   },
   {
     "name": "Nigeria",
     "iso2": "NG",
-    "dialCode": "+2"
+    "dialCode": "+234"
   },
   {
     "name": "Niue",
     "iso2": "NU",
-    "dialCode": "+6"
+    "dialCode": "+683"
   },
   {
     "name": "Norfolk Island",
     "iso2": "NF",
-    "dialCode": "+6"
+    "dialCode": "+672"
   },
   {
     "name": "North Korea",
     "iso2": "KP",
-    "dialCode": "+8"
+    "dialCode": "+850"
   },
   {
     "name": "North Macedonia",
     "iso2": "MK",
-    "dialCode": "+3"
+    "dialCode": "+389"
   },
   {
     "name": "Northern Cyprus",
     "iso2": "XC",
-    "dialCode": "+9"
+    "dialCode": "+90392"
   },
   {
     "name": "Northern Mariana Islands",
     "iso2": "MP",
-    "dialCode": "+1"
+    "dialCode": "+1670"
   },
   {
     "name": "Norway",
     "iso2": "NO",
-    "dialCode": "+4"
+    "dialCode": "+47"
   },
   {
     "name": "Oman",
     "iso2": "OM",
-    "dialCode": "+9"
+    "dialCode": "+968"
   },
   {
     "name": "Pakistan",
     "iso2": "PK",
-    "dialCode": "+9"
+    "dialCode": "+92"
   },
   {
     "name": "Palau",
     "iso2": "PW",
-    "dialCode": "+6"
+    "dialCode": "+680"
   },
   {
     "name": "Palestine",
     "iso2": "PS",
-    "dialCode": "+9"
+    "dialCode": "+970"
   },
   {
     "name": "Panama",
     "iso2": "PA",
-    "dialCode": "+5"
+    "dialCode": "+507"
   },
   {
     "name": "Papua New Guinea",
     "iso2": "PG",
-    "dialCode": "+6"
+    "dialCode": "+675"
   },
   {
     "name": "Paraguay",
     "iso2": "PY",
-    "dialCode": "+5"
+    "dialCode": "+595"
   },
   {
     "name": "Peru",
     "iso2": "PE",
-    "dialCode": "+5"
+    "dialCode": "+51"
   },
   {
     "name": "Philippines",
     "iso2": "PH",
-    "dialCode": "+6"
+    "dialCode": "+63"
   },
   {
     "name": "Pitcairn Islands",
     "iso2": "PN",
-    "dialCode": "+6"
+    "dialCode": "+64"
   },
   {
     "name": "Poland",
     "iso2": "PL",
-    "dialCode": "+4"
+    "dialCode": "+48"
   },
   {
     "name": "Portugal",
     "iso2": "PT",
-    "dialCode": "+3"
+    "dialCode": "+351"
   },
   {
     "name": "Puerto Rico",
     "iso2": "PR",
-    "dialCode": "+1"
+    "dialCode": "+1787"
+  },
+  {
+    "name": "Puerto Rico",
+    "iso2": "PR",
+    "dialCode": "+1939"
   },
   {
     "name": "Qatar",
     "iso2": "QA",
-    "dialCode": "+9"
+    "dialCode": "+974"
   },
   {
     "name": "Réunion",
     "iso2": "RE",
-    "dialCode": "+2"
+    "dialCode": "+262"
   },
   {
     "name": "Romania",
     "iso2": "RO",
-    "dialCode": "+4"
+    "dialCode": "+40"
   },
   {
     "name": "Russia",
     "iso2": "RU",
-    "dialCode": "+7"
+    "dialCode": "+73"
+  },
+  {
+    "name": "Russia",
+    "iso2": "RU",
+    "dialCode": "+74"
+  },
+  {
+    "name": "Russia",
+    "iso2": "RU",
+    "dialCode": "+75"
+  },
+  {
+    "name": "Russia",
+    "iso2": "RU",
+    "dialCode": "+78"
+  },
+  {
+    "name": "Russia",
+    "iso2": "RU",
+    "dialCode": "+79"
   },
   {
     "name": "Rwanda",
     "iso2": "RW",
-    "dialCode": "+2"
+    "dialCode": "+250"
   },
   {
     "name": "Saint Barthélemy",
     "iso2": "BL",
-    "dialCode": "+5"
+    "dialCode": "+590"
   },
   {
     "name": "Saint Helena, Ascension and Tristan da Cunha",
     "iso2": "SH",
-    "dialCode": "+2"
+    "dialCode": "+290"
+  },
+  {
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "iso2": "SH",
+    "dialCode": "+247"
   },
   {
     "name": "Saint Kitts and Nevis",
     "iso2": "KN",
-    "dialCode": "+1"
+    "dialCode": "+1869"
   },
   {
     "name": "Saint Lucia",
     "iso2": "LC",
-    "dialCode": "+1"
+    "dialCode": "+1758"
   },
   {
     "name": "Saint Martin",
     "iso2": "MF",
-    "dialCode": "+5"
+    "dialCode": "+590"
   },
   {
     "name": "Saint Pierre and Miquelon",
     "iso2": "PM",
-    "dialCode": "+5"
+    "dialCode": "+508"
   },
   {
     "name": "Saint Vincent and the Grenadines",
     "iso2": "VC",
-    "dialCode": "+1"
+    "dialCode": "+1784"
   },
   {
     "name": "Samoa",
     "iso2": "WS",
-    "dialCode": "+6"
+    "dialCode": "+685"
   },
   {
     "name": "San Marino",
     "iso2": "SM",
-    "dialCode": "+3"
+    "dialCode": "+378"
   },
   {
     "name": "São Tomé and Príncipe",
     "iso2": "ST",
-    "dialCode": "+2"
+    "dialCode": "+239"
   },
   {
     "name": "Saudi Arabia",
     "iso2": "SA",
-    "dialCode": "+9"
+    "dialCode": "+966"
   },
   {
     "name": "Senegal",
     "iso2": "SN",
-    "dialCode": "+2"
+    "dialCode": "+221"
   },
   {
     "name": "Serbia",
     "iso2": "RS",
-    "dialCode": "+3"
+    "dialCode": "+381"
   },
   {
     "name": "Seychelles",
     "iso2": "SC",
-    "dialCode": "+2"
+    "dialCode": "+248"
   },
   {
     "name": "Sierra Leone",
     "iso2": "SL",
-    "dialCode": "+2"
+    "dialCode": "+232"
   },
   {
     "name": "Singapore",
     "iso2": "SG",
-    "dialCode": "+6"
+    "dialCode": "+65"
   },
   {
     "name": "Sint Maarten",
     "iso2": "SX",
-    "dialCode": "+1"
+    "dialCode": "+1721"
   },
   {
     "name": "Slovakia",
     "iso2": "SK",
-    "dialCode": "+4"
+    "dialCode": "+421"
   },
   {
     "name": "Slovenia",
     "iso2": "SI",
-    "dialCode": "+3"
+    "dialCode": "+386"
   },
   {
     "name": "Solomon Islands",
     "iso2": "SB",
-    "dialCode": "+6"
+    "dialCode": "+677"
   },
   {
     "name": "Somalia",
     "iso2": "SO",
-    "dialCode": "+2"
+    "dialCode": "+252"
   },
   {
     "name": "South Africa",
     "iso2": "ZA",
-    "dialCode": "+2"
+    "dialCode": "+27"
   },
   {
     "name": "South Georgia",
     "iso2": "GS",
-    "dialCode": "+5"
+    "dialCode": "+500"
   },
   {
     "name": "South Korea",
     "iso2": "KR",
-    "dialCode": "+8"
+    "dialCode": "+82"
   },
   {
     "name": "South Ossetia",
     "iso2": "XO",
-    "dialCode": "+9"
+    "dialCode": "+99534"
   },
   {
     "name": "South Sudan",
     "iso2": "SS",
-    "dialCode": "+2"
+    "dialCode": "+211"
   },
   {
     "name": "Spain",
     "iso2": "ES",
-    "dialCode": "+3"
+    "dialCode": "+34"
   },
   {
     "name": "Sri Lanka",
     "iso2": "LK",
-    "dialCode": "+9"
+    "dialCode": "+94"
   },
   {
     "name": "Sudan",
     "iso2": "SD",
-    "dialCode": "+2"
+    "dialCode": "+249"
   },
   {
     "name": "Suriname",
     "iso2": "SR",
-    "dialCode": "+5"
+    "dialCode": "+597"
   },
   {
     "name": "Svalbard and Jan Mayen",
     "iso2": "SJ",
-    "dialCode": "+4"
+    "dialCode": "+4779"
   },
   {
     "name": "Sweden",
     "iso2": "SE",
-    "dialCode": "+4"
+    "dialCode": "+46"
   },
   {
     "name": "Switzerland",
     "iso2": "CH",
-    "dialCode": "+4"
+    "dialCode": "+41"
   },
   {
     "name": "Syria",
     "iso2": "SY",
-    "dialCode": "+9"
+    "dialCode": "+963"
   },
   {
     "name": "Taiwan",
     "iso2": "TW",
-    "dialCode": "+8"
+    "dialCode": "+886"
   },
   {
     "name": "Tajikistan",
     "iso2": "TJ",
-    "dialCode": "+9"
+    "dialCode": "+992"
   },
   {
     "name": "Tanzania",
     "iso2": "TZ",
-    "dialCode": "+2"
+    "dialCode": "+255"
   },
   {
     "name": "Thailand",
     "iso2": "TH",
-    "dialCode": "+6"
+    "dialCode": "+66"
   },
   {
     "name": "Timor-Leste",
     "iso2": "TL",
-    "dialCode": "+6"
+    "dialCode": "+670"
   },
   {
     "name": "Togo",
     "iso2": "TG",
-    "dialCode": "+2"
+    "dialCode": "+228"
   },
   {
     "name": "Tokelau",
     "iso2": "TK",
-    "dialCode": "+6"
+    "dialCode": "+690"
   },
   {
     "name": "Tonga",
     "iso2": "TO",
-    "dialCode": "+6"
+    "dialCode": "+676"
   },
   {
     "name": "Trinidad and Tobago",
     "iso2": "TT",
-    "dialCode": "+1"
+    "dialCode": "+1868"
   },
   {
     "name": "Tunisia",
     "iso2": "TN",
-    "dialCode": "+2"
+    "dialCode": "+216"
   },
   {
     "name": "Türkiye",
     "iso2": "TR",
-    "dialCode": "+9"
+    "dialCode": "+90"
   },
   {
     "name": "Turkmenistan",
     "iso2": "TM",
-    "dialCode": "+9"
+    "dialCode": "+993"
   },
   {
     "name": "Turks and Caicos Islands",
     "iso2": "TC",
-    "dialCode": "+1"
+    "dialCode": "+1649"
   },
   {
     "name": "Tuvalu",
     "iso2": "TV",
-    "dialCode": "+6"
+    "dialCode": "+688"
   },
   {
     "name": "Uganda",
     "iso2": "UG",
-    "dialCode": "+2"
+    "dialCode": "+256"
   },
   {
     "name": "Ukraine",
     "iso2": "UA",
-    "dialCode": "+3"
+    "dialCode": "+380"
   },
   {
     "name": "United Arab Emirates",
     "iso2": "AE",
-    "dialCode": "+9"
+    "dialCode": "+971"
   },
   {
     "name": "United Kingdom",
     "iso2": "GB",
-    "dialCode": "+4"
+    "dialCode": "+44"
   },
   {
     "name": "United States",
     "iso2": "US",
-    "dialCode": "+1"
+    "dialCode": "+1201"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1202"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1203"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1205"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1206"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1207"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1208"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1209"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1210"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1212"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1213"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1214"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1215"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1216"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1217"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1218"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1219"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1220"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1223"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1224"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1225"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1227"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1228"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1229"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1231"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1234"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1235"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1239"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1240"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1248"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1251"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1252"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1253"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1254"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1256"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1260"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1262"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1267"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1269"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1270"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1272"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1274"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1276"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1279"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1281"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1283"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1301"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1302"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1303"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1304"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1305"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1307"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1308"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1309"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1310"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1312"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1313"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1314"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1315"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1316"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1317"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1318"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1319"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1320"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1321"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1323"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1324"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1325"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1326"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1327"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1329"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1330"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1331"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1332"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1334"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1336"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1337"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1339"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1341"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1346"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1347"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1350"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1351"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1352"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1353"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1357"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1360"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1361"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1363"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1364"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1369"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1380"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1385"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1386"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1401"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1402"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1404"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1405"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1406"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1407"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1408"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1409"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1410"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1412"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1413"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1414"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1415"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1417"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1419"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1423"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1424"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1425"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1430"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1432"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1434"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1435"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1436"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1440"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1442"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1443"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1445"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1447"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1448"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1457"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1458"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1463"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1464"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1465"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1469"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1470"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1471"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1472"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1475"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1478"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1479"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1480"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1483"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1484"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1500"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1501"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1502"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1503"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1504"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1505"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1507"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1508"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1509"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1510"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1512"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1513"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1515"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1516"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1517"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1518"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1520"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1521"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1522"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1523"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1524"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1525"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1526"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1527"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1528"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1529"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1530"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1531"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1532"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1533"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1534"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1535"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1538"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1539"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1540"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1541"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1542"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1543"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1544"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1545"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1546"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1547"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1549"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1550"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1551"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1552"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1553"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1554"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1556"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1557"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1558"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1559"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1561"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1562"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1563"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1564"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1566"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1567"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1569"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1570"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1571"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1572"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1573"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1574"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1575"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1577"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1578"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1580"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1582"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1585"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1586"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1588"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1589"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1601"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1602"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1603"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1605"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1606"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1607"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1608"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1609"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1610"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1612"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1614"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1615"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1616"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1617"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1618"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1619"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1620"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1621"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1623"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1624"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1626"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1628"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1629"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1630"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1631"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1636"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1640"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1641"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1645"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1646"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1650"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1651"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1656"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1657"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1659"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1660"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1661"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1662"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1667"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1669"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1678"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1679"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1680"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1681"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1682"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1686"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1689"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1700"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1701"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1702"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1703"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1704"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1706"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1707"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1708"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1710"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1712"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1713"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1714"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1715"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1716"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1717"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1718"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1719"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1720"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1724"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1725"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1726"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1727"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1728"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1729"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1730"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1731"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1732"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1734"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1737"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1738"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1740"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1743"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1747"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1748"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1754"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1757"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1760"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1762"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1763"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1765"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1769"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1770"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1771"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1772"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1773"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1774"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1775"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1779"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1781"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1785"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1786"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1801"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1802"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1803"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1804"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1805"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1806"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1808"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1810"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1812"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1813"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1814"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1815"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1816"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1817"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1818"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1820"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1821"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1826"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1828"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1830"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1831"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1832"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1835"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1837"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1838"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1839"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1840"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1843"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1845"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1847"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1848"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1850"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1854"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1856"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1857"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1858"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1859"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1860"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1861"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1862"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1863"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1864"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1865"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1870"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1872"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1878"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1901"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1903"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1904"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1906"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1907"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1908"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1909"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1910"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1912"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1913"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1914"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1915"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1916"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1917"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1918"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1919"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1920"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1924"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1925"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1928"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1929"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1930"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1931"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1934"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1936"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1937"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1938"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1940"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1941"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1943"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1945"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1947"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1948"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1949"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1951"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1952"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1954"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1956"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1959"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1970"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1971"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1972"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1973"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1975"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1978"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1979"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1980"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1983"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1984"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1985"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1986"
+  },
+  {
+    "name": "United States",
+    "iso2": "US",
+    "dialCode": "+1989"
   },
   {
     "name": "United States Minor Outlying Islands",
     "iso2": "UM",
-    "dialCode": "+1"
+    "dialCode": "+1808"
   },
   {
     "name": "United States Virgin Islands",
     "iso2": "VI",
-    "dialCode": "+1"
+    "dialCode": "+1340"
   },
   {
     "name": "Uruguay",
     "iso2": "UY",
-    "dialCode": "+5"
+    "dialCode": "+598"
   },
   {
     "name": "Uzbekistan",
     "iso2": "UZ",
-    "dialCode": "+9"
+    "dialCode": "+998"
   },
   {
     "name": "Vanuatu",
     "iso2": "VU",
-    "dialCode": "+6"
+    "dialCode": "+678"
   },
   {
     "name": "Vatican City",
     "iso2": "VA",
-    "dialCode": "+3"
+    "dialCode": "+3906698"
+  },
+  {
+    "name": "Vatican City",
+    "iso2": "VA",
+    "dialCode": "+379"
   },
   {
     "name": "Venezuela",
     "iso2": "VE",
-    "dialCode": "+5"
+    "dialCode": "+58"
   },
   {
     "name": "Vietnam",
     "iso2": "VN",
-    "dialCode": "+8"
+    "dialCode": "+84"
   },
   {
     "name": "Wallis and Futuna",
     "iso2": "WF",
-    "dialCode": "+6"
+    "dialCode": "+681"
   },
   {
     "name": "Western Sahara",
     "iso2": "EH",
-    "dialCode": "+2"
+    "dialCode": "+2125288"
+  },
+  {
+    "name": "Western Sahara",
+    "iso2": "EH",
+    "dialCode": "+2125289"
   },
   {
     "name": "Yemen",
     "iso2": "YE",
-    "dialCode": "+9"
+    "dialCode": "+967"
   },
   {
     "name": "Zambia",
     "iso2": "ZM",
-    "dialCode": "+2"
+    "dialCode": "+260"
   },
   {
     "name": "Zimbabwe",
     "iso2": "ZW",
-    "dialCode": "+2"
+    "dialCode": "+263"
   }
 ]
