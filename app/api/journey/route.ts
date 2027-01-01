@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const email = session?.user?.email?.trim().toLowerCase() || submittedEmail;
     const name = session?.user?.name?.trim().slice(0, 120) || submittedName;
 
-    const guests = typeof body.guests === "number" ? body.guests : typeof body.guests === "string" && /^\\d+$/.test(body.guests) ? Number(body.guests) : Number.NaN;
+    const guests = typeof body.guests === "number" ? body.guests : typeof body.guests === "string" && /^\d+$/.test(body.guests) ? Number(body.guests) : Number.NaN;
     const normalizedGuests = Number.isInteger(guests) && guests > 0 && guests <= 100 ? guests : undefined;
     const startDate = parseDate(body.startDate ?? body.arrival);
     const endDate = parseDate(body.endDate ?? body.departure);
