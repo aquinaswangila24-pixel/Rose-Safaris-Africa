@@ -390,45 +390,91 @@ export const pageContent: Record<string, PageContent> = {
   },
 
   "experiences/nightlife-and-party": {
-    eyebrow: "NIGHTLIFE PLANNING GUIDE",
-    heading: "Kenya nightlife: Nairobi, the coast and staying safe",
+    eyebrow: "PRIVATE NIGHTLIFE & CITY EXPERIENCE",
+    heading: "A considered guide to nightlife in Nairobi and Kenya’s coast",
     sections: [
       {
-        h2: "Nairobi after dark",
-        p: ["Nairobi has a lively food, music and bar scene, with areas such as Westlands and Kilimani known for restaurants, rooftop bars and clubs, and quieter dining areas such as Karen. Evenings usually start with dinner, and venues get busy late. Ask us for current suggestions that match your group’s taste."],
-      },
-      {
-        h2: "Nights on the coast",
-        p: ["Diani and Mombasa offer beach bars, seafood restaurants and live music, with a more relaxed feel than the capital. Diani is a good base for a mix of beach days and evenings out."],
-      },
-      {
-        h2: "Make it a journey",
-        ul: [
-          "Add a daytime wildlife stop, such as Nairobi National Park or the Giraffe Centre",
-          "Include museums, galleries, craft markets or food tours",
-          "End with a quiet beach chapter to recover",
-          "Add a short safari if your group wants wildlife as well",
+        h2: "A night out should be planned around your group",
+        p: [
+          "Kenya’s nightlife is not one single scene. Nairobi offers a broad mix of restaurants, rooftop venues, lounges, live music and clubs, while the coast brings a more relaxed blend of beach settings, dining and music. The right plan depends on where you are staying, the atmosphere you enjoy, the size of your group and how late you want to be out.",
+          "Rose Safaris Africa coordinates the practical parts of the experience around those preferences. We can help plan the evening sequence, arrange the agreed transport, discuss food and drinks and coordinate a return journey. We do not assume every guest wants the same venues or pace, and we confirm venue suitability and availability for the actual travel date."
         ],
       },
       {
-        h2: "Staying safe on a night out",
-        ul: [
-          "Use pre-arranged or trusted transport, and avoid walking at night",
-          "Keep valuables, passports and large amounts of cash secured",
-          "Drink responsibly and look after your own drinks",
-          "Stay with your group and share your plans with your host",
-          "Follow your government’s current travel advice",
+        h2: "Published nightlife package starting points",
+        table: {
+          head: ["Package", "Starting rate", "Starting arrangement"],
+          rows: [
+            ["Essential night out", "From US$200 per day", "Uber to the selected club and return Uber journey, with food and drinks as agreed"],
+            ["Private nightlife", "From US$500 per day", "Private car, personal driver, food and drinks as agreed"],
+            ["Tailored / VIP", "Quotation on request", "Custom venue plan, additional coordination and optional personal security arrangements"]
+          ],
+        },
+        after: [
+          "The published amounts are starting rates. Before confirmation, we agree the date, group size, pickup and return locations, service duration, venue plan, food and drinks scope and any additional requirements. The package does not mean unlimited rides, meals or drinks. Any agreed limits, substitutions or additional charges are set out in the written proposal.",
+          "The US$200 option is designed for guests who are comfortable using Uber for the planned journey. Ride availability, traffic, surge pricing and pickup conditions can change. The US$500 option provides a private car and personal driver for the agreed service period; vehicle type, passenger capacity, route and hours are confirmed in advance."
         ],
       },
+      {
+        h2: "Nairobi: restaurants, rooftops, live music and clubs",
+        p: [
+          "Nairobi is the most varied nightlife base in the country. An evening can begin with dinner, move to a rooftop or lounge for conversation and continue to a club or live-music venue if that suits the group. Westlands and Kilimani are commonly explored by visitors looking for restaurants and nightlife, while Karen and other neighbourhoods can suit a quieter dinner or private occasion.",
+          "Rather than publish a fixed list that may become outdated, we discuss the music, atmosphere, dress expectations, location and type of venue you prefer. We then shape a practical route and confirm opening schedules and reservations as part of the booking process."
+        ],
+      },
+      {
+        h2: "Diani, Mombasa, Watamu and Malindi",
+        p: [
+          "The coast has a different rhythm. Diani and Mombasa can suit guests looking for a combination of dinner, beach bars, music and busier social venues. Watamu and Malindi can offer a more relaxed coastal evening, often paired with a seafood dinner or a low-key night out. The best plan depends on the exact area of your accommodation and the distance between venues.",
+          "For coastal stays, we plan transport around your hotel or villa and the venues you choose. If your group wants a private driver, we confirm the agreed collection time, return arrangement and any waiting-time requirements. A journey between separate coastal towns should be planned as a transfer, not assumed to be a short local ride."
+        ],
+      },
+      {
+        h2: "Private car, driver and group arrangements",
+        p: [
+          "A private car and personal driver can make an evening easier for groups who want to visit more than one venue or prefer to keep transport coordinated. We agree passenger numbers, luggage or event requirements, vehicle type, route and service hours before confirming. If the group size changes, the transport plan may need to change too.",
+          "For birthdays, anniversaries, corporate hosting and other private celebrations, the evening can be designed around a dinner reservation, a chosen venue, multiple stops or a more relaxed schedule. Tell us what matters most and we will build the proposal around it rather than add activities simply to fill the itinerary."
+        ],
+      },
+      {
+        h2: "Personal bodyguards and additional security",
+        p: [
+          "Guests who need additional personal support can ask about bodyguard or security arrangements. These are not automatically included in the US$200 or US$500 starting packages. They require advance notice, a separate assessment of the locations and schedule, and confirmation of the provider, service scope, availability and price.",
+          "Where appropriate, Rose Safaris Africa can discuss coordinating vetted personal security providers. The written proposal will state what has actually been arranged. Security support does not replace venue admission rules, responsible behaviour or ordinary precautions when travelling in a large city."
+        ],
+      },
+      {
+        h2: "Responsible planning and practical safety",
+        ul: [
+          "Use the transport and pickup arrangements confirmed for your booking, and communicate before changing the destination or return point.",
+          "Keep your phone charged and the coordinator or driver's contact details accessible.",
+          "Carry only the valuables you need for the evening and keep passports and spare cash secured at your accommodation.",
+          "Stay with your group, keep your drink in sight and drink responsibly.",
+          "Follow venue staff instructions and respect admission, dress and identification requirements.",
+          "Alcohol is only available to guests of legal drinking age; individual venues may apply their own entry requirements."
+        ],
+        after: ["We can share practical local guidance for your itinerary, but no transport or security arrangement can remove every risk. Follow current official travel advice and use sound judgement throughout the evening."],
+      },
+      {
+        h2: "What to include in your enquiry",
+        p: ["Tell us the date, city or coastal area, number of guests, preferred atmosphere, approximate start and finish time, and whether you want the Uber-based package, a private car and driver or a tailored arrangement. Mention any food preferences, celebration plans, venue ideas or request for additional personal security. We will confirm what can be arranged and provide a written scope before you commit."],
+      }
     ],
     faqs: [
-      { q: "Is Nairobi nightlife safe for tourists?", a: "Many visitors enjoy it, particularly with arranged transport and local advice. Normal big-city precautions apply." },
-      { q: "Can I combine nightlife with a safari?", a: "Yes. A short safari or Nairobi National Park visit fits well with a city-and-coast itinerary." },
-      { q: "When is the best time for a party trip?", a: "The festive season and December to March bring the busiest atmosphere, while other months are quieter and can cost less." },
+      { q: "What is included in the US$200 nightlife package?", a: "The starting package is from US$200 per day and includes Uber transport to the selected club and a return Uber journey, together with food and drinks as agreed. The route, service duration and food and drinks scope are confirmed before booking." },
+      { q: "What is included in the US$500 private nightlife package?", a: "The starting package is from US$500 per day and includes a private car, personal driver, food and drinks as agreed. Vehicle type, passenger capacity, route and service hours are confirmed in writing." },
+      { q: "Are personal bodyguards included?", a: "No. Personal bodyguards and additional security are optional arrangements that require advance discussion, provider availability, a defined service scope and a separate quotation." },
+      { q: "Can you arrange nightlife outside Nairobi?", a: "Yes. We can discuss arrangements in Diani, Mombasa, Watamu and Malindi, subject to local venue and transport availability." },
+      { q: "Can you plan a birthday or private group evening?", a: "Yes. Share the group size, date, preferred atmosphere and any special requirements. We can discuss dining, venues, transport and optional additional support." },
+      { q: "Are drinks unlimited in the published packages?", a: "No unlimited allowance is implied. The food and drinks arrangement and any limits are agreed and recorded in the written proposal before confirmation." },
+      { q: "Can I combine nightlife with a safari or beach holiday?", a: "Yes. We can sequence a city evening or coastal night around safari drives, transfers and beach time, allowing for realistic travel distances and early starts." }
     ],
     links: [
-      { label: "Nairobi guide", href: "/destinations/nairobi" },
-      { label: "Diani guide", href: "/destinations/diani" },
+      { label: "Nairobi destination guide", href: "/destinations/nairobi" },
+      { label: "Diani Coast guide", href: "/destinations/diani" },
+      { label: "Watamu guide", href: "/destinations/watamu" },
+      { label: "Malindi guide", href: "/destinations/malindi" },
+      { label: "Safari and beach journeys", href: "/experiences/safari-and-beach" },
       trip,
     ],
   },
