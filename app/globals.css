@@ -440,6 +440,14 @@
 .park-packages .feature-grid{margin-top:45px}
 .feature-grid .package-length{margin:0;font-size:12px;letter-spacing:.08em;color:var(--muted)}
 .park-packages .package-length+h3{margin-top:8px}
+.package-intro{max-width:680px;margin:22px 0 0;font-size:18px;line-height:1.7;color:#66635b}
+.nightlife-packages>div{display:flex;flex-direction:column;align-items:flex-start}
+.nightlife-packages .button{margin-top:auto}
+.nightlife-packages strong+p{margin-top:12px}
+.nightlife-packages+.fine{margin-top:36px}
+.nightlife-packages .package-includes-label{margin:6px 0 0;font-weight:700;color:var(--ink)}
+.package-includes{width:100%;margin:10px 0 6px;padding:0;list-style:none;color:#66635b;line-height:1.55}
+.package-includes li{padding:10px 0;border-top:1px solid var(--line)}
 .nightlife-feature{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
 .nightlife-feature img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .nightlife-feature p:not(.eyebrow){font-size:18px;line-height:1.7;color:rgba(244,240,231,.8);max-width:520px}
