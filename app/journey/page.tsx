@@ -199,7 +199,7 @@ export default function Journey() {
           {selectedPackage ? (
             <div className="form-section journey-selected-package">
               <label>Selected Rose journey</label>
-              <div className="journey-selection-line"><strong>{selectedJourney?.title}</strong><span>{selectedJourney?.showPrice&&selectedJourney.priceMinor!==null?"$"+(selectedJourney.priceMinor / 100).toLocaleString("en-US")+" pp":"Request a quotation"}</span></div>
+              <div className="journey-selection-line"><strong>{selectedJourney?.title}</strong><span>{selectedJourney?.showPrice&&selectedJourney.priceMinor!==null?"$"+(selectedJourney.priceMinor / 100).toLocaleString("en-US"):"Request a quotation"}</span></div>
               <input type="hidden" name="startDate" value={selectedDeparture.split("|")[0]} />
               <input type="hidden" name="endDate" value={selectedDeparture.split("|")[1]} />
             </div>
