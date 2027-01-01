@@ -1,9 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm run db:migrate && npm run build"
   publish = ".next"
 
   [build.environment]
-    SECRETS_SCAN_OMIT_KEYS = "BETTER_AUTH_URL,BETTER_AUTH_TRUSTED_ORIGINS"
+    # Non-sensitive settings only. PAYPAL_ENVIRONMENT is "live" or "sandbox", and
+    # "live" matches ordinary text in the build (e.g. "olive", "delivery").
+    # Never add real credentials here.
+    SECRETS_SCAN_OMIT_KEYS = "BETTER_AUTH_URL,BETTER_AUTH_TRUSTED_ORIGINS,PAYPAL_ENVIRONMENT"
     NETLIFY_NEXT_SKEW_PROTECTION = "true"
 
 [functions]
