@@ -17,7 +17,26 @@ import { prisma } from "@/lib/prisma";
 import { queueNotification } from "@/lib/notifications";
 import { sendEmail } from "@/lib/email";
 
+// Read deployment credentials through a runtime lookup. A literal
+// process.env.NAME expression can be substituted into Next.js server bundles
+// during compilation, which causes Netlify's secret scanner to find the
+// credential in generated artifacts. Keep these values server-side and
+// resolve them only when the server initializes the auth handler.
+function runtimeEnv(name: string): string | undefined {
+  return process.env[name];
+}
+
+const authSecret = runtimeEnv("BETTER_AUTH_SECRET");
+const authBaseUrl = runtimeEnv("BETTER_AUTH_URL");
+const trustedOriginsValue = runtimeEnv("BETTER_AUTH_TRUSTED_ORIGINS");
+
+if (process.env.NODE_ENV === "production" && !authSecret) {
+  throw new Error("BETTER_AUTH_SECRET must be configured in the production runtime");
+}
+
 export const auth = betterAuth({
+  secret: authSecret,
+  baseURL: authBaseUrl,
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   emailAndPassword: {
     enabled: true,
@@ -32,7 +51,7 @@ export const auth = betterAuth({
           to: user.email,
           subject: "Reset your Rose Safaris Africa password",
           html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto"><h2>ROSE SAFARIS AFRICA</h2><p>Dear ${safeName},</p><p>We received a request to reset your Rose Safaris Africa password.</p><p><a href="${safeUrl}">Reset your password</a></p><p>If you did not request this, you can ignore this email.</p><p>Regards,<br>Rose Safaris Africa</p></div>`,
-          text: `Dear ${user.name},\n\nWe received a request to reset your Rose Safaris Africa password.\n\nReset your password: ${url}\n\nIf you did not request this, you can ignore this email.\n\nRose Safaris Africa`,
+          text: `Dear ${user.name},\\n\\nWe received a request to reset your Rose Safaris Africa password.\\n\\nReset your password: ${url}\\n\\nIf you did not request this, you can ignore this email.\\n\\nRose Safaris Africa`,
         });
       } catch (error) {
         console.error("Password reset direct email failed; queuing fallback", error);
@@ -59,7 +78,7 @@ export const auth = betterAuth({
           to: user.email,
           subject: "Verify your Rose Safaris Africa email",
           html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto"><h2>ROSE SAFARIS AFRICA</h2><p>Dear ${safeName},</p><p>Please verify your email address to activate your private Rose Safaris Africa journey portal.</p><p><a href="${safeUrl}">Verify your email address</a></p><p>This verification link expires in one hour.</p><p>Regards,<br>Rose Safaris Africa</p></div>`,
-          text: `Dear ${user.name},\n\nPlease verify your email address to activate your private Rose Safaris Africa journey portal.\n\nVerify your email address: ${url}\n\nThis verification link expires in one hour.\n\nRose Safaris Africa`,
+          text: `Dear ${user.name},\\n\\nPlease verify your email address to activate your private Rose Safaris Africa journey portal.\\n\\nVerify your email address: ${url}\\n\\nThis verification link expires in one hour.\\n\\nRose Safaris Africa`,
         });
       } catch (error) {
         console.error("Email verification direct email failed; queuing fallback", error);
@@ -104,7 +123,7 @@ export const auth = betterAuth({
       "/reset-password": { window: 300, max: 5 },
     },
   },
-  trustedOrigins: process.env.BETTER_AUTH_TRUSTED_ORIGINS
-    ? process.env.BETTER_AUTH_TRUSTED_ORIGINS.split(",").map((v) => v.trim()).filter(Boolean)
+  trustedOrigins: trustedOriginsValue
+    ? trustedOriginsValue.split(",").map((v) => v.trim()).filter(Boolean)
     : undefined,
 });
