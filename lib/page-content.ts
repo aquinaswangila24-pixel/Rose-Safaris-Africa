@@ -529,3 +529,236 @@ export const pageContent: Record<string, PageContent> = {
       { label: "Kenya safari cost guide", href: "/travel-guides/kenya-safari-cost" },
       { label: "All destinations", href: "/destinations" },
       trip,
+    ],
+  },
+
+  about: {
+    eyebrow: "HOW WE WORK",
+    heading: "How we plan a private Kenya journey",
+    sections: [
+      {
+        h2: "From first message to departure",
+        ul: [
+          "Enquire: tell us your dates, travellers and what you want from Kenya",
+          "Design: we suggest a route, stays and pace, with honest advice on seasons and travel times",
+          "Refine: you review the itinerary and quote and we adjust it together",
+          "Book: confirm your journey and we coordinate transfers, flights, stays and activities",
+          "Travel: you receive practical information before you go and local support while you are in Kenya",
+        ],
+      },
+      {
+        h2: "Who we plan for",
+        p: ["Our journeys suit travellers who want a safari shaped around them: couples, families, groups of friends and first-time and returning visitors. We can combine wildlife, the coast, culture, food and photography in one route."],
+      },
+      {
+        h2: "What we need from you",
+        ul: [
+          "Your approximate dates and how flexible they are",
+          "The number of travellers and their ages",
+          "Interests and must-sees",
+          "A rough budget and the style of stay you prefer",
+          "Any mobility, dietary or medical needs that affect the plan",
+        ],
+      },
+      {
+        h2: "Responsible travel in Kenya",
+        p: ["We encourage respectful wildlife viewing, support for local communities and conservation, and avoiding single-use plastics, which are restricted in Kenya. Ask us how particular camps contribute locally."],
+      },
+    ],
+    faqs: [
+      { q: "How do I start planning a safari with Rose Safaris Africa?", a: "Use the journey planner or contact us with your dates, party size and interests, and we will prepare a tailored itinerary." },
+      { q: "Do you only plan Kenya safaris?", a: "Kenya is our focus, and we also plan journeys that include other parts of Africa. Ask us about your idea." },
+      { q: "Can I change my itinerary after I receive it?", a: "Yes. Itineraries are shaped together, and we revise them until they suit your plans." },
+    ],
+    links: [
+      { label: "Kenya Safaris overview", href: "/kenya-safaris" },
+      { label: "Contact us", href: "/contact" },
+      trip,
+    ],
+  },
+
+  "travel-information": {
+    eyebrow: "KENYA TRAVEL ESSENTIALS",
+    heading: "Practical Kenya travel information",
+    sections: [
+      {
+        h2: "Quick facts",
+        table: {
+          head: ["Topic", "Information"],
+          rows: [
+            ["Currency", "Kenyan shilling (KES). US dollars and cards are widely accepted in tourist areas, and some cash helps for tips and small purchases"],
+            ["Language", "English and Swahili are the official languages"],
+            ["Time zone", "East Africa Time (UTC+3), with no daylight saving"],
+            ["Electricity", "240V, 50Hz, with UK-style three-pin (Type G) sockets"],
+            ["Connectivity", "Good mobile coverage in towns, patchier in parks and remote camps"],
+            ["Entry", "Most visitors need an eTA. See our entry requirements guide"],
+          ],
+        },
+      },
+      {
+        h2: "Useful Swahili",
+        ul: [
+          "Jambo or Habari: hello",
+          "Asante (sana): thank you (very much)",
+          "Karibu: welcome",
+          "Pole pole: slowly, slowly",
+          "Tafadhali: please",
+        ],
+      },
+      {
+        h2: "Money and tipping",
+        p: ["Tipping is customary for driver-guides and camp staff, and we give guidance before you travel. Carry some small notes in US dollars or Kenyan shillings, and check whether your card works at your destinations."],
+      },
+      {
+        h2: "Health and safety basics",
+        ul: [
+          "Speak to a travel clinic about vaccinations and malaria prevention well before you travel",
+          "Use insect repellent and cover up in the evenings",
+          "Drink bottled or filtered water",
+          "Follow your guide’s instructions around wildlife",
+          "Take out comprehensive travel insurance, including medical evacuation",
+        ],
+      },
+      {
+        h2: "Altitude and weather",
+        p: ["Nairobi, the highlands and many camps sit between about 1,500 and 2,000 metres, so mornings and evenings can be cool even near the equator. Bring layers, and expect hotter, more humid conditions on the coast."],
+      },
+    ],
+    faqs: [
+      { q: "Can I use my phone in Kenya?", a: "Yes. Coverage is good in towns and often limited in parks. Check roaming costs or buy a local SIM on arrival." },
+      { q: "What plug do I need in Kenya?", a: "Kenya uses UK-style Type G sockets at 240V. Bring an adapter if your devices use a different plug." },
+      { q: "Is the tap water safe to drink?", a: "Visitors are generally advised to drink bottled or filtered water. Camps provide drinking water." },
+    ],
+    links: [
+      { label: "Kenya entry requirements", href: "/travel-guides/kenya-entry-requirements" },
+      { label: "Packing list", href: "/travel-guides/kenya-safari-packing-list" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+
+  journey: {
+    eyebrow: "BEFORE YOU START",
+    heading: "How the Kenya journey planner works",
+    sections: [
+      {
+        h2: "What to expect",
+        ul: [
+          "Share your dates, travellers, interests and the places you are considering",
+          "We prepare a tailored itinerary and quote around your answers",
+          "You review it, ask for changes and we refine it together",
+          "Once you are happy, we coordinate your bookings and travel details",
+        ],
+      },
+      {
+        h2: "Not sure where to start?",
+        p: ["Choose the “help me choose” option and tell us what you enjoy. First-time visitors often start with the Maasai Mara, add Amboseli for elephants and Kilimanjaro views, and finish on the coast. Our sample itineraries and destination guides show how regions fit together."],
+      },
+      {
+        h2: "Helpful details",
+        ul: [
+          "Approximate dates and how flexible they are",
+          "Number of adults and children, and the children’s ages",
+          "A rough budget range and preferred style of stay",
+          "Anything that affects planning, such as mobility, dietary or medical needs",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is the journey planner a booking?", a: "No. It is a way to share your ideas so we can prepare an itinerary and quote. A booking is made once you confirm a proposal." },
+      { q: "Can I plan if I do not know my exact dates?", a: "Yes. Give us a month or season and we can suggest what is best at that time." },
+      { q: "How do I choose between regions?", a: "Start with the experience you want, then check the season for each region. Our destination and best-time guides explain the trade-offs." },
+    ],
+    links: [
+      { label: "Sample itineraries", href: "/travel-guides/kenya-safari-itineraries" },
+      { label: "All destinations", href: "/destinations" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+
+  contact: {
+    eyebrow: "BEFORE YOU ENQUIRE",
+    heading: "What to include in your Kenya safari enquiry",
+    sections: [
+      {
+        h2: "Helpful details to share",
+        ul: [
+          "Your preferred dates, and whether they are flexible",
+          "How many adults and children are travelling, and the children’s ages",
+          "Places or experiences you most want, such as the migration, big cats, elephants or the beach",
+          "Your approximate budget and your preferred style of accommodation",
+          "Whether you want to fly between regions or travel by road",
+          "Special occasions, dietary needs or mobility considerations",
+        ],
+      },
+      {
+        h2: "What happens after you enquire",
+        ul: [
+          "We review your ideas and prepare a suggested route and quote",
+          "We discuss options and refine the plan with you",
+          "When you confirm, we coordinate your bookings and give you travel guidance",
+        ],
+      },
+      {
+        h2: "Already travelling with us?",
+        p: ["Sign in to your portal to review quotes, bookings, payments and itinerary details, or contact the team about your existing journey."],
+      },
+    ],
+    faqs: [
+      { q: "Do I need to know exactly where I want to go?", a: "No. Tell us your interests and time of year, and we will suggest routes." },
+    ],
+    links: [
+      { label: "Kenya Safaris overview", href: "/kenya-safaris" },
+      { label: "FAQ", href: "/faq" },
+      trip,
+    ],
+  },
+};
+
+export const siteFaqGroups: { title: string; items: FaqItem[] }[] = [
+  {
+    title: "Planning and booking",
+    items: [
+      { q: "How far in advance should I book a Kenya safari?", a: "Six to twelve months ahead for July to October and the festive season, and a few months for other periods. Earlier booking gives the best choice of camps." },
+      { q: "How long should a Kenya safari be?", a: "Five to seven days suits a first safari covering one or two regions, and eight to ten days lets you add a third region or a beach stay." },
+      { q: "What is included in the price of a private safari?", a: "Typically accommodation, meals, game drives, driver-guide, park fees and transfers, with international flights, insurance, tips and personal spending separate. Your quote itemises what is included." },
+      { q: "Can I customise my itinerary?", a: "Yes. A private safari is built around your dates, interests, pace and budget." },
+      { q: "Do you offer honeymoon and family journeys?", a: "Yes. We plan honeymoon, family, friends’ group and photography-focused journeys." },
+    ],
+  },
+  {
+    title: "When to go",
+    items: [
+      { q: "What is the best time to visit Kenya?", a: "Kenya can be visited all year. July to October is best for the Great Migration, and January–February and June are good for game viewing with fewer vehicles." },
+      { q: "When is the Great Migration in Kenya?", a: "Typically July to October in the Maasai Mara, with river crossings often at their best in August and September." },
+      { q: "Is it worth travelling in the rainy season?", a: "Yes, if you are flexible. The scenery is green and the parks quieter, though some roads are muddy and some camps close." },
+      { q: "When is the best time for the beach?", a: "December to March and July to October. April and May are the wettest months at the coast." },
+    ],
+  },
+  {
+    title: "Costs and money",
+    items: [
+      { q: "How much does a Kenya safari cost?", a: "It depends on accommodation level, season, route, group size and length. Our cost guide explains the main factors and gives indicative ranges." },
+      { q: "Do I need to tip?", a: "Tipping is customary for driver-guides and camp staff, and we give guidance before you travel." },
+      { q: "What currency should I carry?", a: "Kenyan shillings are the local currency, and US dollars and cards are widely accepted in tourist areas. Carry some small notes for tips." },
+    ],
+  },
+  {
+    title: "Entry, health and safety",
+    items: [
+      { q: "Do I need a visa for Kenya?", a: "Most visitors apply online for an Electronic Travel Authorisation (eTA) before travelling. Check the official portal for your nationality." },
+      { q: "Do I need vaccinations?", a: "Requirements depend on where you travel from and your health. A yellow fever certificate may be required if you arrive from an affected country, and a doctor or travel clinic can advise on malaria prevention and routine vaccinations." },
+      { q: "Is Kenya safe?", a: "Safari tourism is well established and most visitors have trouble-free trips. Check your government’s travel advice and use trusted transport." },
+      { q: "Do I need travel insurance?", a: "Yes, we strongly recommend comprehensive insurance covering medical treatment, evacuation, cancellation and baggage." },
+    ],
+  },
+  {
+    title: "On safari",
+    items: [
+      { q: "What should I pack?", a: "Layers in neutral colours, a warm jacket for early mornings, a hat, sunscreen, repellent, comfortable shoes and binoculars. See our packing list." },
+      { q: "What is the luggage limit on safari flights?", a: "Often around 15 kg per person in a soft bag, though limits vary by airline. We confirm the limit for your flights." },
+      { q: "Can I see the Big Five in Kenya?", a: "Yes, though sightings are never guaranteed. Combining the Maasai Mara with Lake Nakuru or Laikipia gives a good chance." },
+      { q: "Can children go on safari?", a: "Many camps welcome children, and some have minimum ages for activities. We check policies for your family." },
+      { q: "Are drones allowed?", a: "Drones need a permit in Kenya and are not allowed in national parks." },
+    ],
+  },
+];
