@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={title:"Kenya Family Safaris | Private Family Journeys",description:"Plan a private Kenya family safari with flexible pacing, wildlife, coast and experiences designed around the people travelling.",alternates:{canonical:"/experiences/family-safaris"}};
 
 export default function FamilySafaris(){const breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},{"@type":"ListItem",position:2,name:"Experiences",item:siteUrl+"/experiences"},{"@type":"ListItem",position:3,name:"Family Safaris",item:siteUrl+"/experiences/family-safaris"}]};return <main><SiteNav variant="full"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumb)}}/>
