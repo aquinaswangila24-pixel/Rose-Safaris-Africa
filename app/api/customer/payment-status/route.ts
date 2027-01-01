@@ -11,8 +11,7 @@ import { serializableTransaction } from "@/lib/serializable-transaction";
 import { CANCELLATION_POLICY_PATH, CURRENT_CANCELLATION_POLICY_VERSION, CURRENT_TERMS_VERSION, TERMS_PATH } from "@/lib/policies";
 
 export async function GET(request: Request) {
-  const requestedReference = new URL(request.url).searchParams.get("reference")?.trim().slice(0, 200);
-  console.info("Customer Paystack reconciliation checkpoint");
+  console.info("Customer payment status reconciliation checkpoint");
   const limit = await enforceRateLimit(`payment-status:${requestIp(request)}`, 30, 60);
   if (!limit.allowed) {
     return NextResponse.json(
@@ -31,7 +30,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Payment reference is required." }, { status: 400 });
   }
 
-  console.info("Customer Paystack reconciliation checkpoint");
+  console.info("Customer payment status reconciliation checkpoint");
 
   try {
     let customer = await prisma.customer.findUnique({
@@ -283,7 +282,7 @@ export async function GET(request: Request) {
       },
     });
   } catch (error) {
-    console.error("Customer Paystack reconciliation failed", { errorName: error instanceof Error ? error.name : "UnknownError" });
+    console.error("Customer payment status reconciliation failed", { errorName: error instanceof Error ? error.name : "UnknownError" });
     const message = error instanceof Error ? error.message : "";
     if (
       message === "BOOKING_NOT_FOUND" ||
