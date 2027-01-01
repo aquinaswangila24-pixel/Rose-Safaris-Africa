@@ -69,6 +69,7 @@ export async function GET(request: Request) {
             balanceMinor: true,
             currency: true,
             travelStart: true,
+            payments: { where: { status: "PAID" }, orderBy: { createdAt: "desc" }, select: { provider: true, status: true } },
             customer: { select: { name: true, email: true } },
           },
         },
