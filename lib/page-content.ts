@@ -1,0 +1,531 @@
+import type { FaqItem } from "@/components/faq";
+import type { GuideSection } from "@/lib/guides";
+
+export type PageContent = {
+  eyebrow: string;
+  heading: string;
+  sections: GuideSection[];
+  faqs: FaqItem[];
+  links: { label: string; href: string }[];
+};
+
+const trip = { label: "Plan your journey", href: "/journey" };
+
+export const pageContent: Record<string, PageContent> = {
+  "kenya-safaris": {
+    eyebrow: "PRIVATE KENYA SAFARI GUIDE",
+    heading: "Everything to know before you book a private Kenya safari",
+    sections: [
+      {
+        h2: "What a private Kenya safari usually includes",
+        ul: [
+          "Your own 4×4 safari vehicle and a professional driver-guide for the whole trip",
+          "Accommodation in lodges, tented camps or private villas chosen for your style and budget",
+          "Meals, and usually drinking water, during the safari portion",
+          "Game drives, park or conservancy fees and airport transfers, which are listed in the quote",
+          "Domestic flights between regions, where the route needs them",
+          "Optional extras such as a hot-air balloon flight, walking safaris, cultural visits and beach days",
+        ],
+        after: ["Exactly what is included varies by journey, so we show each item in a written quote. International flights, insurance, eTA fees, tips and personal spending are normally separate."],
+      },
+      {
+        h2: "Private safari vs group tour",
+        table: {
+          head: ["", "Private safari", "Group departure"],
+          rows: [
+            ["Vehicle", "Only your party", "Shared with other travellers"],
+            ["Itinerary", "Built around your dates and interests", "Fixed route and dates"],
+            ["Pace", "You decide when to start, stop and rest", "Set by the group timetable"],
+            ["Cost per person", "Higher, but shared by your party", "Usually lower"],
+            ["Best for", "Couples, families, photographers, special occasions", "Budget-focused solo travellers"],
+          ],
+        },
+      },
+      {
+        h2: "What a typical safari day looks like",
+        ul: [
+          "Around dawn: tea or coffee and an early game drive, when animals are most active",
+          "Mid-morning: breakfast in camp, or a bush breakfast in the field",
+          "Midday: rest, swim or have lunch while the heat peaks",
+          "Mid-afternoon: second game drive, often through to sunset",
+          "Evening: sundowners where permitted, dinner and stargazing at camp",
+        ],
+        after: ["Some days include a full-day game drive with a packed lunch, and balloon-safari mornings start well before sunrise."],
+      },
+      {
+        h2: "How to choose the right Kenya safari",
+        ul: [
+          "Pick your priorities: big cats, elephants, the migration, photography, family time or the beach",
+          "Check the season for each region, using our best-time guide",
+          "Set a realistic length. Two nights per place is a sensible minimum",
+          "Choose a style of stay, from tented camps to private conservancies",
+          "Decide whether to fly or drive between regions, because flights save time and drives show more countryside",
+        ],
+      },
+      {
+        h2: "Popular private Kenya safari routes",
+        ul: [
+          "Maasai Mara for 3–4 nights: the classic first safari",
+          "Amboseli and the Maasai Mara: elephants plus big cats in 6–7 days",
+          "Maasai Mara, Amboseli and the coast: safari and beach in 9–10 days",
+          "Laikipia and Samburu: private conservancies and northern species",
+          "Nairobi, Lake Nakuru and the Maasai Mara: Rift Valley and the plains",
+        ],
+        after: ["See our sample 5, 7, 10 and 14-day itineraries for day-by-day outlines."],
+      },
+      {
+        h2: "Travelling responsibly",
+        p: ["Good safari operators keep a respectful distance from wildlife, never feed animals, follow park rules and support local communities and conservation through the places they use. When you compare options, ask how a camp supports conservation and local employment."],
+      },
+    ],
+    faqs: [
+      { q: "How far ahead should I book a Kenya safari?", a: "For July to October and the festive period, six to twelve months ahead gives the best choice of camps. For quieter months, a few months is usually enough." },
+      { q: "Is Kenya safe for safari travellers?", a: "Safari tourism is well established and most visitors have trouble-free trips. We recommend checking your government's travel advice and arranging transport through trusted providers." },
+      { q: "What kind of vehicle will we use?", a: "Safari vehicles are typically 4×4 vehicles such as Land Cruisers or safari vans with pop-up roofs for game viewing. In a private safari, your party usually has the vehicle to itself." },
+      { q: "Can I customise a private safari?", a: "Yes. Dates, regions, accommodation style, pace and activities can all be adjusted, and that flexibility is the main advantage of travelling privately." },
+      { q: "What should I tell you when I enquire?", a: "Your dates, how many people are travelling and their ages, the places or animals you most want to see, your approximate budget and the type of stay you prefer." },
+    ],
+    links: [
+      { label: "Kenya safari cost guide", href: "/travel-guides/kenya-safari-cost" },
+      { label: "Best time to visit Kenya", href: "/travel-guides/best-time-to-visit-kenya" },
+      { label: "Sample itineraries", href: "/travel-guides/kenya-safari-itineraries" },
+      trip,
+    ],
+  },
+
+  experiences: {
+    eyebrow: "CHOOSE YOUR KIND OF JOURNEY",
+    heading: "Kenya experiences, and how to choose between them",
+    sections: [
+      {
+        h2: "Five ways to experience Kenya",
+        p: ["Every journey is private and built around you, but most start from one of these themes. You can also combine them."],
+        ul: [
+          "Private Kenya safaris: a flexible route with your own vehicle and guide",
+          "Wildlife safaris: more time in the field, with a focus on animals and photography",
+          "Honeymoon safaris: romantic stays, quiet time and a beach chapter",
+          "Family safaris: a flexible pace that works for different ages",
+          "Safari and beach: wildlife first, then the Indian Ocean coast",
+          "Nightlife and party trips: Nairobi and coastal nights, with optional daytime culture",
+        ],
+      },
+      {
+        h2: "Which experience is right for you?",
+        table: {
+          head: ["If you want…", "Start with"],
+          rows: [
+            ["A flexible first safari", "Private Kenya safaris"],
+            ["Maximum wildlife time and photography", "Wildlife safaris"],
+            ["Romance and relaxation", "Honeymoon safaris"],
+            ["A trip that suits children and adults", "Family safaris"],
+            ["Wildlife followed by a beach", "Safari and beach"],
+            ["City energy plus the coast", "Nightlife and party"],
+          ],
+        },
+      },
+      {
+        h2: "How long should you plan for?",
+        p: ["Five to seven days works for a first safari, and eight to ten days allows a beach stay or a third region. Our guide on how many days you need explains the trade-offs between travel time and time in the field."],
+      },
+    ],
+    faqs: [
+      { q: "Can I combine different experiences?", a: "Yes. Many journeys combine a wildlife safari with a beach stay, and honeymoon or family trips often include both." },
+      { q: "Do you offer group departures?", a: "Our focus is private travel for your own party. Tell us the size of your group and we will plan around it." },
+      { q: "Which experience is best for a first visit to Kenya?", a: "Most first-time visitors choose a private safari in the Maasai Mara, often with Amboseli or the coast." },
+    ],
+    links: [
+      { label: "First-time safari guide", href: "/travel-guides/first-time-kenya-safari" },
+      { label: "How many days you need", href: "/travel-guides/how-many-days-kenya-safari" },
+      trip,
+    ],
+  },
+
+  "experiences/private-kenya-safaris": {
+    eyebrow: "PRIVATE SAFARI DETAILS",
+    heading: "What private travel means in practice",
+    sections: [
+      {
+        h2: "What “private” means",
+        p: ["A private Kenya safari means you travel as your own party. You have your own vehicle and driver-guide, and you set the daily rhythm: when to start, how long to stay at a sighting, and when to stop for rest or photographs. Accommodation can be selected to suit your group, from intimate tented camps to larger villas."],
+      },
+      {
+        h2: "Who private safaris suit",
+        ul: [
+          "Couples who want a slower, more personal trip",
+          "Families who need flexibility around children’s energy and interests",
+          "Photographers who want to wait for light and animal behaviour",
+          "Friends travelling together who want one shared vehicle and group dining",
+          "Anyone marking a special occasion, such as an anniversary or milestone birthday",
+        ],
+      },
+      {
+        h2: "How we plan a private journey",
+        ul: [
+          "Share your dates, party size, interests and budget through the journey planner",
+          "We suggest a route and accommodation style, with realistic travel times",
+          "You review the itinerary and quote, and we adjust it with you",
+          "Once you confirm, we coordinate transfers, flights, stays and activities",
+          "You receive travel details and practical guidance before departure",
+        ],
+      },
+      {
+        h2: "Questions to ask any safari operator",
+        ul: [
+          "Is the vehicle private, and does every guest have a window seat?",
+          "What are the guide’s qualifications and experience in the area?",
+          "What exactly is included in the price, and what is extra?",
+          "How are park fees and conservancy fees handled?",
+          "What is the cancellation policy, and what support is available during the trip?",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How many people can travel in one safari vehicle?", a: "Standard safari vehicles often seat six or fewer guests, so that every guest has a window seat. Larger groups can use more than one vehicle." },
+      { q: "Can I choose my own accommodation?", a: "Yes, you can tell us your preferred style and budget, and we recommend options that fit the route and dates." },
+      { q: "Is a private safari suitable for solo travellers?", a: "Yes. It costs more per person than sharing, but it gives a bespoke itinerary. Some travellers keep costs down by travelling in the shoulder season." },
+    ],
+    links: [
+      { label: "Kenya safari cost guide", href: "/travel-guides/kenya-safari-cost" },
+      { label: "Kenya Safaris overview", href: "/kenya-safaris" },
+      trip,
+    ],
+  },
+
+  "experiences/wildlife-safaris": {
+    eyebrow: "WILDLIFE VIEWING GUIDE",
+    heading: "Kenya wildlife: where to go and what to see",
+    sections: [
+      {
+        h2: "Wildlife by region",
+        table: {
+          head: ["Region", "Known for"],
+          rows: [
+            ["Maasai Mara", "Lion, leopard, cheetah, elephant, buffalo and the Great Migration (July–October)"],
+            ["Amboseli", "Large elephant herds and Kilimanjaro views"],
+            ["Samburu", "Grevy’s zebra, reticulated giraffe, Somali ostrich, Beisa oryx and gerenuk"],
+            ["Laikipia", "Rhino, wild dog and walking safaris on private conservancies"],
+            ["Lake Nakuru", "Black and white rhino, Rothschild’s giraffe, birdlife"],
+            ["Tsavo", "Red-dust elephants and vast open landscapes"],
+          ],
+        },
+      },
+      {
+        h2: "Game drive times",
+        p: ["Most animals are more active in the cooler hours, so the best game drives start around sunrise and run again in the late afternoon. Midday is better for rest or for areas with water. A private vehicle lets you adjust these times to suit weather and animal behaviour."],
+      },
+      {
+        h2: "Wildlife photography tips",
+        ul: [
+          "Bring a zoom lens of 200mm or longer, and a beanbag to steady it on the vehicle",
+          "Shoot in the soft light of early morning and late afternoon",
+          "Be patient. The best images come from waiting for behaviour, not chasing animals",
+          "Pack spare batteries and memory cards, and protect gear from dust",
+          "Ask your guide to position the vehicle for light and background",
+        ],
+      },
+      {
+        h2: "Responsible wildlife viewing",
+        ul: [
+          "Keep a respectful distance and never encourage animals to approach",
+          "Stay inside the vehicle in national parks unless your guide says otherwise",
+          "Keep voices low and never feed or touch wildlife",
+          "Follow park rules and off-road restrictions",
+          "Choose operators and camps that support conservation and local people",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Where is the best place to see big cats in Kenya?", a: "The Maasai Mara is the best-known area for lion, leopard and cheetah, with Amboseli, Samburu and Laikipia also offering good sightings." },
+      { q: "Can wildlife sightings be guaranteed?", a: "No. Wildlife is wild. Spending enough nights in each area, travelling with an experienced guide and going out at the best times improve your chances." },
+      { q: "When is the best time for wildlife in Kenya?", a: "The dry months from June to October and January to February concentrate animals near water, and July to October brings the migration to the Mara." },
+    ],
+    links: [
+      { label: "Where to see the Big Five", href: "/travel-guides/big-five-kenya" },
+      { label: "Great Migration guide", href: "/travel-guides/great-migration-kenya" },
+      trip,
+    ],
+  },
+
+  "experiences/honeymoon-safaris": {
+    eyebrow: "HONEYMOON PLANNING GUIDE",
+    heading: "Planning a Kenya honeymoon: what to know",
+    sections: [
+      {
+        h2: "Romantic experiences in Kenya",
+        ul: [
+          "Sunrise hot-air balloon flights over the Maasai Mara, usually followed by a bush breakfast",
+          "Private sundowners and candle-lit dinners at camp, where the property offers them",
+          "Boutique tented camps and lodges with private decks and wide views",
+          "Beachfront villas and boutique hotels on the Diani, Watamu and Malindi coast",
+          "Dhow trips, snorkelling and spa time on the coast",
+        ],
+      },
+      {
+        h2: "The classic honeymoon shape: safari first, beach second",
+        p: ["Most couples start with four to six nights on safari and finish with four to six nights on the coast. The early starts and long days of safari come first, and the beach gives you time to rest and enjoy being newly married."],
+      },
+      {
+        h2: "Best time for a Kenya honeymoon",
+        p: ["The coast is best from December to March and from July to October, and those months suit safari too. If you marry in April or May, you can still travel, with fewer visitors and some rain, and a boutique beach stay works well."],
+      },
+      {
+        h2: "Practical tips",
+        ul: [
+          "Tell us the dates and that it is a honeymoon, because some camps offer special touches",
+          "Keep transfers short and avoid changing camps every night",
+          "Check the passport names against your flight tickets after the wedding",
+          "Ask about private vehicles and secluded accommodation",
+          "Check the entry requirements and any health advice well ahead",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How many days do you need for a Kenya honeymoon?", a: "Eight to ten days works well for a safari and beach combination, and ten to twelve days allows a slower pace." },
+      { q: "Is safari romantic?", a: "Yes, particularly in small camps with private decks, sunrise game drives and quiet evenings. A beach stay adds a relaxed second chapter." },
+      { q: "Should we do the safari or the beach first?", a: "Most couples do safari first and finish on the beach, so the trip ends on rest." },
+    ],
+    links: [
+      { label: "Safari and beach", href: "/experiences/safari-and-beach" },
+      { label: "Diani vs Watamu vs Malindi", href: "/travel-guides/kenya-beach-guide-diani-watamu-malindi" },
+      trip,
+    ],
+  },
+
+  "experiences/family-safaris": {
+    eyebrow: "FAMILY SAFARI GUIDE",
+    heading: "Planning a Kenya family safari: ages, pace and practicalities",
+    sections: [
+      {
+        h2: "Is Kenya good for family safaris?",
+        p: ["Yes. Kenya has many camps and lodges that welcome children, short game drives suit young children, and the coast offers easy beach time to balance the safari. A private vehicle lets you adjust the day when children are tired or excited."],
+      },
+      {
+        h2: "Age considerations",
+        p: ["Policies vary by property. Many camps welcome young children, though some set a minimum age for game drives, walking safaris or conservancy activities, and some do not take very young children at all. We check each camp’s policy for your family before suggesting it."],
+      },
+      {
+        h2: "Family-friendly destinations",
+        ul: [
+          "Amboseli: open views and large elephant herds, easy for children to see",
+          "Lake Nakuru: compact park with rhino, giraffe and birdlife",
+          "Lake Naivasha: boat trips, cycling at Hell’s Gate and relaxed lakeside lodges",
+          "Maasai Mara: big cats and, in season, the migration",
+          "Diani Coast: beach time, snorkelling and family-friendly resorts",
+        ],
+      },
+      {
+        h2: "Keeping children engaged",
+        ul: [
+          "Give children binoculars and a wildlife checklist to tick off",
+          "Plan shorter game drives with breaks, and avoid long days of travel",
+          "Choose camps with a pool and space to play",
+          "Mix wildlife with cultural activities and beach days",
+          "Bring snacks, hats, sunscreen and entertainment for transfers",
+        ],
+      },
+      {
+        h2: "Health and safety",
+        p: ["Speak to a doctor or travel clinic well before you travel about malaria prevention and vaccinations for every member of the family, including children. Follow guides’ instructions around wildlife, and keep children close in camps that are unfenced."],
+      },
+    ],
+    faqs: [
+      { q: "What is the best age for a first safari?", a: "There is no single answer. Many families travel with children from around primary-school age, when they can enjoy longer drives, though younger children can go to camps that welcome them." },
+      { q: "How many days is right for a family safari?", a: "Seven to ten days, with two or three regions and a few days at the coast, works for most families." },
+      { q: "Are there family-friendly camps with pools?", a: "Yes. Many lodges and camps in the Mara, Amboseli and Rift Valley have pools, and we can recommend options to match your children’s ages." },
+    ],
+    links: [
+      { label: "How many days you need", href: "/travel-guides/how-many-days-kenya-safari" },
+      { label: "Packing list", href: "/travel-guides/kenya-safari-packing-list" },
+      trip,
+    ],
+  },
+
+  "experiences/safari-and-beach": {
+    eyebrow: "SAFARI AND BEACH PLANNING",
+    heading: "How to combine a Kenya safari with a beach holiday",
+    sections: [
+      {
+        h2: "How to split your nights",
+        table: {
+          head: ["Total trip", "Safari", "Beach"],
+          rows: [
+            ["7 days", "3–4 nights", "2–3 nights"],
+            ["10 days", "5–6 nights", "3–4 nights"],
+            ["14 days", "7–8 nights", "5–6 nights"],
+          ],
+        },
+        after: ["If time is short, shorten the safari rather than the beach so that each part feels worthwhile."],
+      },
+      {
+        h2: "Getting from the safari to the coast",
+        ul: [
+          "Fly from the Maasai Mara or Amboseli to Nairobi, then take a flight to Mombasa, Ukunda (Diani) or Malindi",
+          "Drive from Amboseli through Tsavo to the coast if you want a road journey with a safari stop on the way",
+          "Allow a buffer for connections, and avoid scheduling an international flight on the same day as a safari flight",
+        ],
+      },
+      {
+        h2: "Choosing your beach",
+        ul: [
+          "Diani: long beach, water sports and the widest choice of hotels",
+          "Watamu: quiet, with a marine park and turtle conservation",
+          "Malindi: historic town, restaurants and day trips",
+        ],
+      },
+      {
+        h2: "Best season for the combination",
+        p: ["December to March and July to October suit both safari and beach. April to May is the wettest period at the coast."],
+      },
+    ],
+    faqs: [
+      { q: "How long should the beach part be?", a: "Three to five nights lets you relax properly after safari, and longer if you want diving or kitesurfing." },
+      { q: "Can I fly directly from the Mara to the coast?", a: "Most routes connect through Nairobi, though some scheduled and charter options exist. We plan the best connection for your dates." },
+      { q: "Is it better to do the beach first or last?", a: "Most travellers do the beach last, so the trip ends in rest and the early flight home is easier." },
+    ],
+    links: [
+      { label: "Beach guide: Diani vs Watamu vs Malindi", href: "/travel-guides/kenya-beach-guide-diani-watamu-malindi" },
+      { label: "Sample itineraries", href: "/travel-guides/kenya-safari-itineraries" },
+      trip,
+    ],
+  },
+
+  "experiences/nightlife-and-party": {
+    eyebrow: "NIGHTLIFE PLANNING GUIDE",
+    heading: "Kenya nightlife: Nairobi, the coast and staying safe",
+    sections: [
+      {
+        h2: "Nairobi after dark",
+        p: ["Nairobi has a lively food, music and bar scene, with areas such as Westlands and Kilimani known for restaurants, rooftop bars and clubs, and quieter dining areas such as Karen. Evenings usually start with dinner, and venues get busy late. Ask us for current suggestions that match your group’s taste."],
+      },
+      {
+        h2: "Nights on the coast",
+        p: ["Diani and Mombasa offer beach bars, seafood restaurants and live music, with a more relaxed feel than the capital. Diani is a good base for a mix of beach days and evenings out."],
+      },
+      {
+        h2: "Make it a journey",
+        ul: [
+          "Add a daytime wildlife stop, such as Nairobi National Park or the Giraffe Centre",
+          "Include museums, galleries, craft markets or food tours",
+          "End with a quiet beach chapter to recover",
+          "Add a short safari if your group wants wildlife as well",
+        ],
+      },
+      {
+        h2: "Staying safe on a night out",
+        ul: [
+          "Use pre-arranged or trusted transport, and avoid walking at night",
+          "Keep valuables, passports and large amounts of cash secured",
+          "Drink responsibly and look after your own drinks",
+          "Stay with your group and share your plans with your host",
+          "Follow your government’s current travel advice",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is Nairobi nightlife safe for tourists?", a: "Many visitors enjoy it, particularly with arranged transport and local advice. Normal big-city precautions apply." },
+      { q: "Can I combine nightlife with a safari?", a: "Yes. A short safari or Nairobi National Park visit fits well with a city-and-coast itinerary." },
+      { q: "When is the best time for a party trip?", a: "The festive season and December to March bring the busiest atmosphere, while other months are quieter and can cost less." },
+    ],
+    links: [
+      { label: "Nairobi guide", href: "/destinations/nairobi" },
+      { label: "Diani guide", href: "/destinations/diani" },
+      trip,
+    ],
+  },
+
+  destinations: {
+    eyebrow: "CHOOSING A DESTINATION",
+    heading: "Which Kenya destinations should you visit?",
+    sections: [
+      {
+        h2: "Kenya destinations at a glance",
+        table: {
+          head: ["Destination", "Best for", "Suggested stay"],
+          rows: [
+            ["Maasai Mara", "Big cats and the migration", "3–4 nights"],
+            ["Amboseli", "Elephants and Kilimanjaro views", "2–3 nights"],
+            ["Samburu", "Northern species and fewer visitors", "2–3 nights"],
+            ["Laikipia", "Private conservancies and walking", "3 nights"],
+            ["Tsavo", "Open landscapes and red elephants", "2–3 nights"],
+            ["Lake Nakuru", "Rhino and birdlife", "1–2 nights"],
+            ["Lake Naivasha", "Boat trips and Hell’s Gate", "1–2 nights"],
+            ["Nairobi", "Culture, food and Nairobi National Park", "1–3 nights"],
+            ["Diani", "Beach and water sports", "4–7 nights"],
+            ["Watamu", "Marine park and quiet beaches", "3–6 nights"],
+            ["Malindi", "History and dining", "3–5 nights"],
+          ],
+        },
+      },
+      {
+        h2: "How to combine destinations",
+        ul: [
+          "Classic first safari: Maasai Mara plus Amboseli",
+          "Rift Valley route: Nairobi, Lake Naivasha, Lake Nakuru and the Maasai Mara",
+          "Northern route: Laikipia and Samburu",
+          "Safari and beach: Amboseli or Tsavo followed by Diani or Watamu",
+        ],
+      },
+      {
+        h2: "How far apart are they?",
+        p: ["Distances in Kenya are larger than they look on a map and some roads are slow. We suggest flights for the longest legs and a minimum of two nights per place so that you spend your time on safari rather than in a vehicle."],
+      },
+    ],
+    faqs: [
+      { q: "Which Kenya destination is best for a first trip?", a: "The Maasai Mara is the classic choice, often paired with Amboseli or the coast." },
+      { q: "How many destinations should I visit?", a: "Two or three regions in a week to ten days is comfortable. More than that tends to mean too much travel." },
+      { q: "Can I see everything in one trip?", a: "Kenya is large and varied, and most travellers return to see other regions on a second trip." },
+    ],
+    links: [
+      { label: "Sample itineraries", href: "/travel-guides/kenya-safari-itineraries" },
+      { label: "Best time to visit Kenya", href: "/travel-guides/best-time-to-visit-kenya" },
+      trip,
+    ],
+  },
+
+  "luxury-lodges": {
+    eyebrow: "CHOOSING WHERE TO STAY",
+    heading: "Kenya safari accommodation explained",
+    sections: [
+      {
+        h2: "Types of safari accommodation",
+        table: {
+          head: ["Type", "What it is", "Best for"],
+          rows: [
+            ["Tented camp", "Canvas tents with real beds and private bathrooms, close to the landscape", "Atmosphere and a sense of being in the wild"],
+            ["Safari lodge", "Permanent buildings with more space and facilities", "Families and travellers wanting comfort and services"],
+            ["Conservancy camp", "Small camps on private land with extra activities such as walking and night drives", "Privacy and flexible activities"],
+            ["Private villa", "Self-contained house, often with staff", "Large families and groups"],
+            ["Beach hotel or villa", "Coastal stays from boutique to resort", "Relaxing after safari"],
+          ],
+        },
+      },
+      {
+        h2: "What to look for in a safari camp",
+        ul: [
+          "Location: inside a park, on a conservancy, or on the edge of a reserve",
+          "Number of tents or rooms, because smaller camps are quieter",
+          "Policy on vehicles at sightings, and whether your party has a private vehicle",
+          "Activities offered, such as walking safaris or night drives",
+          "Conservation and community practices",
+          "Child policy, if you are travelling with children",
+        ],
+      },
+      {
+        h2: "What “luxury” means on safari",
+        p: ["In Kenya, luxury usually means exceptional location, privacy and guiding, along with comfort and food. The most expensive camps often have only a few tents, private guides and exclusive access to conservancy land."],
+      },
+      {
+        h2: "Understanding what you pay for",
+        p: ["Most safari camps charge per person per night and include meals, drinks and game drives, with park and conservancy fees either included or added. Ask what is included so you can compare properly."],
+      },
+    ],
+    faqs: [
+      { q: "What is the difference between a lodge and a tented camp?", a: "A lodge is a permanent building with more facilities, while a tented camp uses canvas tents with proper beds and bathrooms and a closer feeling of being in nature." },
+      { q: "Are safari camps fenced?", a: "Many are unfenced, so wildlife can pass through. Staff escort guests to and from their tents after dark." },
+      { q: "Do camps have electricity and Wi-Fi?", a: "Most have solar or generator power with charging points. Wi-Fi is often limited to public areas and can be slow." },
+      { q: "Can you arrange a stay for a large group?", a: "Yes, private villas and exclusive-use camps suit larger families and friends travelling together." },
+    ],
+    links: [
+      { label: "Kenya safari cost guide", href: "/travel-guides/kenya-safari-cost" },
+      { label: "All destinations", href: "/destinations" },
+      trip,
