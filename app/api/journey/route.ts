@@ -202,7 +202,6 @@ export async function POST(request: Request) {
           customerName: name,
           customerEmail: email,
           customerPhone: submittedPhone || customer.phone || "Not provided",
-          customerPhone: submittedPhone || "Not provided",
           destinations: stringArray(body.destinations).join(", ") || "Not specified",
           travelDates,
           guests: normalizedGuests ?? "Not specified",
