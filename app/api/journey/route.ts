@@ -68,6 +68,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Choose both your arrival and departure dates." }, { status: 400 });
     }
 
+    const todayInNairobi = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Nairobi",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    const todayInNairobiDate = parseDate(todayInNairobi);
+
+    if (todayInNairobiDate && startDate < todayInNairobiDate) {
+      return NextResponse.json({ error: "Travel start date must be today or later." }, { status: 400 });
+    }
+
     if (endDate < startDate) {
       return NextResponse.json({ error: "Travel end date cannot be before the start date." }, { status: 400 });
     }
