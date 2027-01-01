@@ -135,7 +135,7 @@ export default function Journey() {
             const departures = fixedDepartures.filter((departure) => departure.packageCode === journey.packageCode);
             const isSelected = selectedPackage === journey.packageCode;
             return <article className={isSelected ? "journey-proposition selected" : "journey-proposition"} key={journey.packageCode}>
-              <div className="journey-proposition-top"><span>{journey.category}</span><strong>{journey.showPrice&&journey.priceMinor!==null?<>${(journey.priceMinor / 100).toLocaleString("en-US")} <small>PP</small></>:"Request a quotation"}</strong></div>
+              <div className="journey-proposition-top"><span>{journey.category}</span><strong>{journey.showPrice&&journey.priceMinor!==null?<>From ${(journey.priceMinor / 100).toLocaleString("en-US")}</>:"Request a quotation"}</strong></div>
               <h3>{journey.title}</h3>
               <p>{journey.summary}</p>
               <div className="journey-proposition-route">{journey.route}</div>
@@ -143,7 +143,7 @@ export default function Journey() {
                 <div className="journey-inclusions-heading">
                   <span className="eyebrow dark">{journey.showPrice?"ONE CLEAR PRICE":"A PRIVATE JOURNEY"}</span>
                   <strong>Journey details</strong>
-                  <p>{journey.showPrice?"Review what is included in this per-person journey price before making an enquiry.":"Explore the journey details, then request a personal quotation from our team."}</p>
+                  <p>{journey.showPrice?"Review the published starting price and what is included before making an enquiry.":"Explore the journey details, then request a personal quotation from our team."}</p>
                 </div>
                 <details>
                   <summary>View inclusions &amp; exclusions</summary>
