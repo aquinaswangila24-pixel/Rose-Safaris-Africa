@@ -15,6 +15,12 @@ const guides = [
   ["How many days do you need for a Kenya safari?","Work out a realistic length for your route, wildlife time, coast and time to slow down.","/travel-guides/how-many-days-kenya-safari"],
   ["Kenya safari packing list","A practical guide to clothing, luggage, outdoor essentials and what to bring.","/travel-guides/kenya-safari-packing-list"],
   ["Planning your first Kenya safari","Start with the experience you want and turn it into a realistic private journey.","/travel-guides/first-time-kenya-safari"],
+  ["The Great Migration in Kenya","Understand migration timing, what river crossings involve and how to plan around a natural event.","/travel-guides/great-migration-kenya"],
+  ["Where to see the Big Five in Kenya","Explore the habitats and regions associated with Kenya’s iconic large mammals.","/travel-guides/big-five-kenya"],
+  ["Kenya or Tanzania for safari?","Compare the two destinations by landscapes, travel style, seasons and logistics.","/travel-guides/kenya-vs-tanzania-safari"],
+  ["Kenya entry requirements","A starting point for checking travel documents and entry authorisation before departure.","/travel-guides/kenya-entry-requirements"],
+  ["Kenya safari itineraries","Explore route ideas and how to balance travel time, wildlife areas and the coast.","/travel-guides/kenya-safari-itineraries"],
+  ["Kenya beach guide: Diani, Watamu and Malindi","Compare Kenya’s coastal destinations and consider how to pair the beach with a safari.","/travel-guides/kenya-beach-guide-diani-watamu-malindi"],
 ];
 
 export default function TravelGuidesPage() {
