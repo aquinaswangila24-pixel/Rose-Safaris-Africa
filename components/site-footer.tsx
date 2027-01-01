@@ -5,6 +5,7 @@ const exploreLinks=[
   ["/destinations","Destinations"],
   ["/experiences","Experiences"],
   ["/travel-guides","Travel Guides"],
+  ["/faq","Frequently Asked Questions"],
   ["/about","About Rose Safaris"],
   ["/contact","Contact Us"],
 ] as const;
