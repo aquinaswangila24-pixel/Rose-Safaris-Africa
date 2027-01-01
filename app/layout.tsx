@@ -3,10 +3,11 @@ import Script from "next/script";
 import "./globals.css";
 import AdminAwareSiteFooter from "@/components/admin-site-footer";
 
-const siteUrl = (process.env.BETTER_AUTH_URL || process.env.URL || "https://rosesafarisafrica.com").replace(/\/$/, "");
+const siteUrl = "https://rosesafarisafrica.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: {
     default: "Rose Safaris Africa | Private Kenya Safaris & Bespoke Journeys",
     template: "%s | Rose Safaris Africa",
