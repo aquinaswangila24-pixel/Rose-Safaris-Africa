@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     }
 
     const result = await prisma.$transaction(async (tx) => {
-      const current = await tx.refund.findUnique({ where: { id: refundId }, include: { allocations: true } });
+      const current = await tx.refund.findUnique({ where: { id: refundId }, include: { allocations: true, cancellationRequest: true } });
       if (!current) throw new Error("REFUND_NOT_FOUND");
       const statuses = current.allocations.map((item) => item.status);
       const status = statuses.length && statuses.every((item) => item === "PROCESSED") ? "PROCESSED"
