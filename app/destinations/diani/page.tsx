@@ -4,8 +4,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import DestinationGuide from "@/components/destination-guide";
 
-const siteUrl=(process.env.BETTER_AUTH_URL||process.env.URL||"https://rosesafarisafrica.com").replace(/\/$/,"");
-
+const siteUrl = "https://rosesafarisafrica.com";
 export const metadata:Metadata={
   title:"Luxury Diani Beach Holidays | Private Kenya Coast Journeys",
   description:"Plan a privately arranged Diani journey with carefully considered coastal stays, Indian Ocean time, coastal culture and a Kenya safari.",
